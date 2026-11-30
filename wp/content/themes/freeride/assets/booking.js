@@ -27,6 +27,12 @@
   var want = null;      // день, на якому треба лишитися після оновлення
   var keep = false;     // не ховати форму: людина вже заповнила поля
 
+  /* Людина могла прийти зі сторінки інструктора: ?instructor=29863.
+     Тоді показуємо лише його вільні години — пропонувати час, коли
+     саме його немає, означає привести її не туди, куди вона йшла. */
+  var only = +((location.search.match(/[?&]instructor=(\d+)/) || [])[1] || 0);
+  var note = null;
+
   var dayFmt = new Intl.DateTimeFormat('uk-UA', { weekday: 'short' });
   var numFmt = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'short' });
 
@@ -80,12 +86,41 @@
       .catch(fail);
   }
 
+  /* Години обраного дня з урахуванням фільтра по інструктору. */
+  function hoursOf(iso) {
+    var all = DATA.days[iso] || {};
+    if (!only) return all;
+    var out = {};
+    Object.keys(all).forEach(function (hh) {
+      if (all[hh].map(Number).indexOf(only) !== -1) out[hh] = all[hh];
+    });
+    return out;
+  }
+
+  /* Рядок про фільтр і спосіб його зняти. Малюється скриптом, бо без
+     ?instructor= його не має бути взагалі. */
+  function renderNote(empty) {
+    if (!only) { if (note) { note.remove(); note = null; } return; }
+    if (!note) {
+      note = document.createElement('p');
+      note.className = 'bk-note';
+      body.insertBefore(note, body.firstChild);
+    }
+    var who = DATA.instructors[only] || 'обраного інструктора';
+    note.innerHTML = (empty ? 'У ' + who + ' вільних годин поки немає. '
+                            : 'Показано вільні години: <b>' + who + '</b>. ') +
+                     '<button type="button" class="bk-all">показати всіх</button>';
+  }
+
   function renderDays() {
-    var keys = Object.keys(DATA.days).sort();
+    var keys = Object.keys(DATA.days).filter(function (iso) {
+      return Object.keys(hoursOf(iso)).length > 0;
+    }).sort();
     daysB.innerHTML = '';
+    renderNote(!keys.length);
 
     keys.forEach(function (iso) {
-      var n = Object.keys(DATA.days[iso]).length;
+      var n = Object.keys(hoursOf(iso)).length;
       if (!n) return;
       var b = document.createElement('button');
       b.type = 'button';
@@ -112,7 +147,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
 
-    var hours = DATA.days[iso] || {};
+    var hours = hoursOf(iso);
     timeB.innerHTML = '';
     Object.keys(hours).sort().forEach(function (hh) {
       var b = document.createElement('button');
@@ -170,9 +205,10 @@
   function selectTime(hh) {
     var ids = (DATA.days[pick.date][hh] || []).map(Number);
     pick.time = hh;
-    // Коли вільний один — він і є вибором. Коли кілька — «будь-хто»,
-    // бо нав'язувати першого зі списку означає завантажувати його одного.
-    pick.who = ids.length === 1 ? ids[0] : 0;
+    // Прийшли по конкретного — його й беремо. Інакше: вільний один —
+    // він і є вибором; кілька — «будь-хто», бо нав'язувати першого
+    // зі списку означає завантажувати його одного.
+    pick.who = (only && ids.indexOf(only) !== -1) ? only : (ids.length === 1 ? ids[0] : 0);
 
     Array.prototype.forEach.call(timeB.children, function (b) {
       var on = b.dataset.time === hh;
@@ -180,7 +216,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
 
-    renderWho(ids);
+    renderWho(only ? [] : ids);
     describe();
 
     show(errBox, false);
@@ -190,6 +226,12 @@
     var first = form.querySelector('input[name="name"]');
     if (first) first.focus({ preventScroll: true });
   }
+
+  body.addEventListener('click', function (e) {
+    if (!e.target.closest('.bk-all')) return;
+    only = 0;
+    load(pick.date, false);
+  });
 
   daysB.addEventListener('click', function (e) {
     var b = e.target.closest('.bk-day');

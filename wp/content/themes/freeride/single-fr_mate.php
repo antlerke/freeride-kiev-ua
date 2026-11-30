@@ -1,0 +1,135 @@
+<?php
+/**
+ * Сторінка інструктора.
+ *
+ * Людина обирає не школу, а того, з ким поїде. Тому тут усе про одного:
+ * фото, хто він, скільки років у сідлі — і відгуки тих, хто вже з ним їздив.
+ * Оцінки й тексти приходять із Appointer, де їх лишають після заняття:
+ * вигадати такий відгук ніхто не може, він привʼязаний до оплаченого уроку.
+ */
+
+declare( strict_types = 1 );
+get_header();
+
+while ( have_posts() ) :
+	the_post();
+	$mid    = get_the_ID();
+	$role   = (string) get_field( 'role', $mid );
+	$exp    = (string) get_field( 'experience', $mid );
+	$quote  = (string) get_field( 'quote', $mid );
+	$tags   = (array) ( get_field( 'specialties', $mid ) ?: [] );
+	$gen    = (string) get_field( 'name_gen', $mid );
+	$apid   = (int) get_field( 'appointer_id', $mid );
+	$rating = ( $apid && function_exists( 'fr_ap_rating' ) ) ? fr_ap_rating( $apid ) : null;
+	$fb     = ( $apid && function_exists( 'fr_ap_feedback' ) ) ? fr_ap_feedback( $apid ) : [];
+	$own    = function_exists( 'fr_reviews' ) ? fr_reviews( [ 'mate' => $mid, 'kind' => 'text' ] ) : [];
+
+	// Кнопка веде на пробний урок із уже обраним інструктором:
+	// людина прийшла по конкретну людину, не треба змушувати її шукати
+	// це саме імʼя ще раз у списку.
+	$trial = get_posts( [ 'post_type' => FR_COURSE, 'name' => 'probnyj', 'numberposts' => 1 ] );
+	$book  = $trial ? add_query_arg( 'instructor', $apid, (string) get_permalink( $trial[0] ) ) . '#booking' : '';
+	?>
+	<section class="hero hero-page">
+		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
+			<?php echo has_post_thumbnail()
+				? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] )
+				: '[ФОТО: інструктор ' . esc_html( get_the_title() ) . ']'; ?>
+		</div>
+		<div class="hero-veil"></div>
+		<div class="wrap hero-in">
+			<?php fr_breadcrumbs(); ?>
+			<h1><span class="slash"><i></i><i></i></span><?php the_title(); ?></h1>
+			<?php if ( $role ) : ?>
+				<p class="lede"><?php echo esc_html( $role ); ?></p>
+			<?php endif; ?>
+		</div>
+	</section>
+
+	<section class="wrap mate-page" style="padding: 36px 24px 48px">
+		<div class="mate-head">
+			<?php if ( $rating ) : ?>
+				<?php
+				$n    = (int) $rating['count'];
+				$word = ( 1 === $n % 10 && 11 !== $n % 100 ) ? 'відгук'
+					: ( ( $n % 10 >= 2 && $n % 10 <= 4 && ( $n % 100 < 10 || $n % 100 >= 20 ) ) ? 'відгуки' : 'відгуків' );
+				$full = (int) round( (float) $rating['rate'] );
+				?>
+				<p class="mate-score">
+					<b><?php echo esc_html( number_format_i18n( $rating['rate'], 1 ) ); ?></b>
+					<span class="mate-stars" role="img" aria-label="<?php echo esc_attr( sprintf( 'Оцінка %s з 5', number_format_i18n( $rating['rate'], 1 ) ) ); ?>">
+						<?php for ( $i = 1; $i <= 5; $i++ ) : ?>
+							<i class="<?php echo $i <= $full ? 'is-on' : ''; ?>" aria-hidden="true"><?php echo fr_icon( 'i-star', 17 ); ?></i>
+						<?php endfor; ?>
+					</span>
+					<s><?php echo esc_html( $n . ' ' . $word . ' після занять' ); ?></s>
+				</p>
+			<?php endif; ?>
+
+			<?php if ( $exp ) : ?>
+				<p class="mate-exp"><?php echo fr_icon( 'i-medal', 18 ); ?><?php echo esc_html( $exp ); ?></p>
+			<?php endif; ?>
+
+			<?php if ( $tags ) : ?>
+				<ul class="mate-tags">
+					<?php foreach ( $tags as $t ) : ?>
+						<?php $t = is_array( $t ) ? ( $t['tag'] ?? '' ) : (string) $t; ?>
+						<?php if ( $t ) : ?><li><?php echo esc_html( $t ); ?></li><?php endif; ?>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+		</div>
+
+		<?php if ( get_the_content() ) : ?>
+			<div class="entry mate-text"><?php the_content(); ?></div>
+		<?php elseif ( $quote ) : ?>
+			<p class="mate-text mate-quote"><?php echo esc_html( $quote ); ?></p>
+		<?php endif; ?>
+
+		<?php if ( $book ) : ?>
+			<p class="mate-cta">
+				<a class="btn btn-go btn-xl" href="<?php echo esc_url( $book ); ?>">
+					<?php echo fr_icon( 'i-cal', 21 ); ?>
+					<span><b><?php echo esc_html( $gen ? 'Записатися до ' . $gen : 'Записатися на заняття' ); ?></b></span>
+					<?php echo fr_icon( 'i-arrow', 20 ); ?>
+				</a>
+			</p>
+		<?php endif; ?>
+	</section>
+
+	<?php if ( $fb || $own ) : ?>
+		<section class="wrap mate-page" style="padding: 0 24px 56px">
+			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span>Що кажуть учні</h2>
+
+			<?php if ( $fb ) : ?>
+				<div class="fbs">
+					<?php foreach ( $fb as $f ) : ?>
+						<article class="fb">
+							<p class="fb-stars" role="img" aria-label="<?php echo esc_attr( $f['rate'] . ' з 5' ); ?>">
+								<?php for ( $i = 1; $i <= 5; $i++ ) : ?>
+									<i class="<?php echo $i <= (int) $f['rate'] ? 'is-on' : ''; ?>" aria-hidden="true"><?php echo fr_icon( 'i-star', 14 ); ?></i>
+								<?php endfor; ?>
+							</p>
+							<?php if ( $f['text'] ) : ?>
+								<p class="fb-text"><?php echo esc_html( $f['text'] ); ?></p>
+							<?php endif; ?>
+							<?php if ( $f['date'] ) : ?>
+								<p class="fb-date"><?php echo esc_html( mb_strtolower( date_i18n( 'j F Y', (int) strtotime( $f['date'] ) ) ) ); ?></p>
+							<?php endif; ?>
+						</article>
+					<?php endforeach; ?>
+				</div>
+				<p class="fb-note">Відгуки лишають учні після оплаченого заняття — інакше їх не залишити.</p>
+			<?php endif; ?>
+
+			<?php if ( $own ) : ?>
+				<div class="revs" style="margin-top: 22px">
+					<?php foreach ( $own as $r ) { get_template_part( 'parts/review-card', null, [ 'review' => $r ] ); } ?>
+				</div>
+			<?php endif; ?>
+		</section>
+	<?php endif; ?>
+<?php
+endwhile;
+
+get_footer();

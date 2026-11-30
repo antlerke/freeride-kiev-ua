@@ -18,6 +18,9 @@ $apid   = (int) get_field( 'appointer_id', $m->ID );
 $rating = ( $apid && function_exists( 'fr_ap_rating' ) ) ? fr_ap_rating( $apid ) : null;
 ?>
 <article class="mate">
+	<a class="mate-link" href="<?php echo esc_url( (string) get_permalink( $m ) ); ?>">
+		<span class="sr">Сторінка інструктора <?php echo esc_html( get_the_title( $m ) ); ?></span>
+	</a>
 	<div class="mate-photo<?php echo has_post_thumbnail( $m->ID ) ? '' : ' ph'; ?>">
 		<?php echo has_post_thumbnail( $m->ID )
 			? get_the_post_thumbnail( $m->ID, 'fr-card', [ 'alt' => '', 'loading' => 'lazy' ] )

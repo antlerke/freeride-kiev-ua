@@ -283,3 +283,56 @@
 .mate-body .mate-stars i.is-on { color: #E8A317; }
 .mate-body .mate-rate b { display: inline; font-weight: 800; color: var(--ink); }
 .mate-body .mate-rate s { display: inline; text-decoration: none; color: var(--ink-3); }
+
+/* ── Сторінка одного інструктора ─────────────────────────────── */
+
+.mate-page { max-width: 820px; }
+
+.mate-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0 0 20px; }
+
+.mate-score { display: flex; align-items: center; gap: 9px; margin: 0; }
+.mate-score b { font-size: 26px; font-weight: 800; line-height: 1; }
+.mate-score s { text-decoration: none; font-size: 14px; color: var(--ink-3); }
+
+/* Зірки спільні для картки й сторінки */
+.mate-stars { display: inline-flex; gap: 2px; }
+.mate-stars i { display: inline-flex; color: var(--line); }
+.mate-stars i.is-on { color: #E8A317; }
+
+.mate-exp { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; color: var(--ink-2); }
+.mate-exp svg { color: var(--accent-mid); }
+
+.mate-tags { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.mate-tags li {
+  padding: 6px 13px; border-radius: var(--r-pill); font-size: 13px; font-weight: 700;
+  background: var(--accent-soft); color: var(--accent-ink);
+}
+
+.mate-text { font-size: 17px; line-height: 1.65; color: var(--ink-2); margin: 0 0 22px; }
+.mate-quote { font-style: italic; }
+.mate-cta { margin: 0; }
+
+/* Відгуки з Appointer. Навмисно сухо: зірки, текст, дата — без вигаданих
+   аватарок і без прикрас, бо цінність тут саме в тому, що вони справжні. */
+.fbs { display: grid; gap: 12px; }
+.fb { background: var(--ground); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.fb-stars { display: flex; gap: 2px; margin: 0 0 8px; }
+.fb-stars i { display: inline-flex; color: var(--line); }
+.fb-stars i.is-on { color: #E8A317; }
+.fb-text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink); }
+.fb-date { margin: 8px 0 0; font-size: 13px; color: var(--ink-3); }
+.fb-note { margin: 12px 0 0; font-size: 13px; color: var(--ink-3); }
+
+@media (max-width: 560px) {
+  .mate-head { gap: 8px 16px; }
+  .mate-score b { font-size: 22px; }
+  .mate-text { font-size: 16px; }
+}
+
+/* Уся картка інструктора — посилання. Накладка замість обгортання
+   всього в <a>: інакше зірки й підписи всередині посилання читалися б
+   екранним читачем як одне довге імʼя. */
+.mate { position: relative; }
+.mate-link { position: absolute; inset: 0; z-index: 2; border-radius: 18px; }
+.mate:hover .mate-go { background: var(--accent); color: var(--accent-on); }
+.mate-link:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 3px; }

@@ -83,6 +83,10 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 	if ( is_page_template( [ 'page-about.php', 'page-reviews.php', 'page-team.php' ] ) ) {
 		fr_style( 'fr-pages', 'pages.css', [ 'fr-base' ] );
 	}
+	// Сторінка інструктора: там і картки відгуків, і зірки
+	if ( is_singular( FR_MATE ) ) {
+		fr_style( 'fr-pages', 'pages.css', [ 'fr-base' ] );
+	}
 	if ( is_page_template( [ 'page-certificate.php', 'page-bikepick.php', 'page-legal.php' ] ) ) {
 		fr_style( 'fr-services', 'services.css', [ 'fr-base' ] );
 	}

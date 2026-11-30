@@ -404,6 +404,13 @@ function fr_ap_refresh_ratings(): array {
 	// Кеш тримаємо довше за період оновлення: якщо чергове завдання
 	// не спрацює, на сторінці лишаться вчорашні зірки, а не порожнеча.
 	set_transient( 'fr_ap_ratings', $out, DAY_IN_SECONDS );
+
+	// Тексти беремо лише в тих, у кого взагалі є відгуки: решті нема
+	// чого віддавати, а зайвий запит коштує стільки ж, скільки потрібний.
+	foreach ( array_keys( $out ) as $uid ) {
+		fr_ap_refresh_feedback( (int) $uid );
+	}
+
 	return $out;
 }
 
@@ -418,4 +425,51 @@ add_action( 'init', static function (): void {
 /** Оцінка одного інструктора або null, якщо відгуків ще немає. */
 function fr_ap_rating( int $companyUserId ): ?array {
 	return fr_ap_ratings()[ $companyUserId ] ?? null;
+}
+
+/** Відгуки одного інструктора з кешу. Порожньо — значить ще не збирали або їх немає. */
+function fr_ap_feedback( int $companyUserId ): array {
+	$cached = get_transient( 'fr_ap_fb_' . $companyUserId );
+	return is_array( $cached ) ? $cached : [];
+}
+
+/**
+ * Тексти відгуків про інструктора.
+ *
+ * Той самий недокументований ендпоінт, яким користується їхній віджет.
+ * Віддає лише опубліковані: поки відгук «на модерації», його тут немає,
+ * тож рішення школи, що показувати людям, лишається за школою.
+ *
+ * Тексти пишуть клієнти — це чужий ввід, і поводимося з ним відповідно:
+ * чистимо на вході, екрануємо на виході.
+ */
+function fr_ap_refresh_feedback( int $companyUserId ): array {
+	$url = add_query_arg( [
+		'for'           => (string) apply_filters( 'fr_appointer_widget_slug', 'motoshkolafreeride' ),
+		'companyId'     => (int) apply_filters( 'fr_appointer_company_id', 5285 ),
+		'companyUserId' => $companyUserId,
+	], 'https://client.appointer.ua/uk/api/v3/feedback' );
+
+	$res  = wp_remote_get( $url, [ 'timeout' => 8 ] );
+	$data = is_wp_error( $res ) ? null : json_decode( (string) wp_remote_retrieve_body( $res ), true );
+	if ( ! is_array( $data ) ) {
+		return fr_ap_feedback( $companyUserId );   // мережа мовчить — лишаємо, що було
+	}
+
+	$out = [];
+	foreach ( $data as $f ) {
+		$text = sanitize_textarea_field( (string) ( $f['text'] ?? '' ) );
+		$rate = (int) ( $f['rate'] ?? 0 );
+		if ( $rate < 1 || $rate > 5 ) {
+			continue;
+		}
+		$out[] = [
+			'rate' => $rate,
+			'text' => mb_substr( $text, 0, 1200 ),
+			'date' => (string) ( $f['addingTimestamp'] ?? '' ),
+		];
+	}
+
+	set_transient( 'fr_ap_fb_' . $companyUserId, $out, DAY_IN_SECONDS );
+	return $out;
 }

@@ -27,16 +27,19 @@ add_action( 'init', static function (): void {
 			'menu_name'     => 'Інструктори',
 			'not_found'     => 'Інструкторів немає',
 		],
-		'public'          => false,
+		// Публічний: у кожного інструктора є своя сторінка з відгуками.
+		// Архіву немає навмисно — перелік уже є на «Команді», другий
+		// список із тим самим вмістом лише розмив би пошукову видачу.
+		'public'          => true,
 		'show_ui'         => true,
 		'show_in_menu'    => true,
 		'show_in_rest'    => true,
 		'menu_icon'       => 'dashicons-groups',
 		'menu_position'   => 22,
-		'supports'        => [ 'title', 'editor', 'thumbnail', 'page-attributes' ],
+		'supports'        => [ 'title', 'editor', 'thumbnail', 'page-attributes', 'excerpt' ],
 		'capability_type' => 'post',
 		'has_archive'     => false,
-		'rewrite'         => false,
+		'rewrite'         => [ 'slug' => 'instruktor', 'with_front' => false ],
 	] );
 } );
 
@@ -65,6 +68,14 @@ add_action( 'acf/init', static function (): void {
 		'fields'   => [
 			[ 'key' => 'field_fr_m_role', 'name' => 'role', 'label' => 'Посада', 'type' => 'text', 'required' => 1, 'wrapper' => [ 'width' => 50 ], 'instructions' => 'Наприклад: Головний інструктор' ],
 			[ 'key' => 'field_fr_m_exp',  'name' => 'experience', 'label' => 'Досвід', 'type' => 'text', 'wrapper' => [ 'width' => 50 ], 'instructions' => 'Наприклад: 10+ років у навчанні' ],
+			[
+				'key' => 'field_fr_m_gen', 'name' => 'name_gen', 'label' => 'Імʼя у родовому відмінку',
+				'type' => 'text', 'wrapper' => [ 'width' => 50 ],
+				// Без цього кнопка каже «Записатися до Андрій». Автоматично
+				// відмінювати українські імена — спосіб помилитися на Ігорі
+				// чи Олексії, тож просто питаємо форму в людини.
+				'instructions' => 'До кого записатися: «Андрія», «Олексія», «Марії». Порожньо — кнопка буде без імені.',
+			],
 			[ 'key' => 'field_fr_m_quote','name' => 'quote', 'label' => 'Коротко про себе', 'type' => 'textarea', 'rows' => 3, 'new_lines' => '' ],
 			[
 				'key' => 'field_fr_m_apid', 'name' => 'appointer_id', 'label' => 'Номер у CRM',

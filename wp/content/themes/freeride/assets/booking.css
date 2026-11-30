@@ -88,3 +88,14 @@
 @media (prefers-reduced-motion: reduce) {
   .bk-day, .bk-time { transition: none; }
 }
+
+/* Підказка про фільтр по інструктору — коли прийшли з його сторінки */
+.bk-note {
+  margin: 0 0 16px; padding: 11px 15px; border-radius: 14px;
+  background: var(--accent-soft); color: var(--accent-ink); font-size: 14px;
+}
+.bk-note b { font-weight: 800; }
+.bk-all {
+  margin-left: 6px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; color: var(--accent-ink); text-decoration: underline;
+}
