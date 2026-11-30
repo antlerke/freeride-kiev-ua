@@ -289,6 +289,7 @@ $pages = [
 	[ 'podbor-motoczikla',         'Підбір мотоцикла',            'page-bikepick.php' ],
 	[ 'sertifikat',                'Подарунковий сертифікат',     'page-certificate.php' ],
 	[ 'kontakty',                  'Контакти',                    'page-contacts.php' ],
+	[ 'zapys',                     'Записатися на заняття',       'page-booking.php' ],
 	[ 'polityka-konfidencijnosti', 'Політика конфіденційності',   'page-legal.php' ],
 ];
 
