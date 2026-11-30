@@ -377,15 +377,22 @@ function fr_ap_refresh_ratings(): array {
 
 	$out = [];
 	foreach ( (array) ( $data['companyUserList'] ?? [] ) as $id => $u ) {
-		$count = (int) ( $u['feedback']['count'] ?? 0 );
-		$total = (float) ( $u['feedback']['totalRate'] ?? 0 );
-		if ( $count < 1 || $total <= 0 ) {
+		$f     = (array) ( $u['feedback'] ?? [] );
+		$count = (int) ( $f['count'] ?? 0 );
+		if ( $count < 1 ) {
 			continue;
 		}
-		// `totalRate` у них без опису. Коли він більший за п'ятірку — це
-		// очевидно сума оцінок, і її треба поділити; коли ні — вже середнє.
-		// Обидва тлумачення збігаються, поки відгук один.
-		$rate = $total > 5 ? $total / $count : $total;
+		// Їхній власний віджет малює зірки з `averageRate` — видно в його
+		// коді. У відповіді це поле з'являється не завжди, тож `totalRate`
+		// лишається запасним: якщо він більший за п'ятірку, це сума оцінок.
+		$rate = (float) ( $f['averageRate'] ?? 0 );
+		if ( $rate <= 0 ) {
+			$total = (float) ( $f['totalRate'] ?? 0 );
+			if ( $total <= 0 ) {
+				continue;
+			}
+			$rate = $total > 5 ? $total / $count : $total;
+		}
 		$out[ (int) $id ] = [
 			'count' => $count,
 			'rate'  => round( min( 5, $rate ), 1 ),
