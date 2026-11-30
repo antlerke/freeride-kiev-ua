@@ -355,10 +355,18 @@ function fr_ap_event( int $customer, int $instructor, string $date, string $time
  */
 function fr_ap_ratings(): array {
 	$cached = get_transient( 'fr_ap_ratings' );
-	if ( is_array( $cached ) ) {
-		return $cached;
-	}
+	return is_array( $cached ) ? $cached : [];
+}
 
+/**
+ * Оновлення рейтингів. Ходить у мережу — тому лише за розкладом.
+ *
+ * Сторінка команди не має права чекати на чужий сервер: варто тому
+ * підвиснути на вісім секунд, і наша сторінка висить разом із ним,
+ * та ще й у того відвідувача, якому просто не пощастило з таймінгом.
+ * Тож показ читає тільки кеш, а наповнює його ось це завдання.
+ */
+function fr_ap_refresh_ratings(): array {
 	$url = add_query_arg( [
 		'for'       => (string) apply_filters( 'fr_appointer_widget_slug', 'motoshkolafreeride' ),
 		'companyId' => (int) apply_filters( 'fr_appointer_company_id', 5285 ),
@@ -386,9 +394,19 @@ function fr_ap_ratings(): array {
 
 	// Кеш короткий, але не хвилинний: оцінки міняються рідко, а ходити
 	// по чужий недокументований ендпоінт на кожен показ сторінки не варто.
-	set_transient( 'fr_ap_ratings', $out, 15 * MINUTE_IN_SECONDS );
+	// Кеш тримаємо довше за період оновлення: якщо чергове завдання
+	// не спрацює, на сторінці лишаться вчорашні зірки, а не порожнеча.
+	set_transient( 'fr_ap_ratings', $out, DAY_IN_SECONDS );
 	return $out;
 }
+
+add_action( 'fr_ap_ratings_refresh', 'fr_ap_refresh_ratings' );
+
+add_action( 'init', static function (): void {
+	if ( ! wp_next_scheduled( 'fr_ap_ratings_refresh' ) ) {
+		wp_schedule_event( time() + 60, 'hourly', 'fr_ap_ratings_refresh' );
+	}
+} );
 
 /** Оцінка одного інструктора або null, якщо відгуків ще немає. */
 function fr_ap_rating( int $companyUserId ): ?array {
