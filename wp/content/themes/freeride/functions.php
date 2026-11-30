@@ -108,6 +108,23 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 }, 10 );
 
 /**
+ * Який курс можна записати онлайн.
+ *
+ * Пробний урок — рівно одна година в календарі Appointer, тож людина
+ * здатна вибрати й зайняти її сама. Решта курсів це пакети на 5–20 годин:
+ * там розклад складають з інструктором, і сітка вільних годин радше
+ * заплутала б, ніж допомогла.
+ */
+function fr_booking_course(): string {
+	return (string) apply_filters( 'fr_booking_course_slug', 'probnyj' );
+}
+
+function fr_is_bookable_course( int $id ): bool {
+	return FR_COURSE === get_post_type( $id )
+		&& fr_booking_course() === get_post_field( 'post_name', $id );
+}
+
+/**
  * Чи є на сторінці форма запису.
  *
  * Шукаємо і шаблон, і короткий код: форму ставлять і окремою сторінкою,
@@ -116,6 +133,9 @@ add_action( 'wp_enqueue_scripts', static function (): void {
  */
 function fr_has_booking(): bool {
 	if ( is_page_template( 'page-booking.php' ) ) {
+		return true;
+	}
+	if ( is_singular( FR_COURSE ) && fr_is_bookable_course( get_queried_object_id() ) ) {
 		return true;
 	}
 	$post = get_post();

@@ -29,6 +29,11 @@ while ( have_posts() ) :
 	$hours  = fr_course_hours( $cid );
 	$docs   = (array) ( get_field( 'docs', $cid ) ?: [] );
 	$doctxt = implode( ' та ', array_map( $doc_label, $docs ) );
+
+	// Пробний урок — єдиний курс, що лягає в одну годину календаря,
+	// тож лише він записується онлайн. Решта це пакети на кілька занять:
+	// їх узгоджують із інструктором, і форма слотів тут тільки збила б.
+	$bookable = fr_is_bookable_course( $cid );
 	?>
 	<section class="chero">
 		<div class="chero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
@@ -91,7 +96,9 @@ while ( have_posts() ) :
 					<?php echo esc_html( (string) $hours ); ?> <?php echo esc_html( _n( 'година', 'годин', $hours, 'freeride' ) ); ?> практики<?php
 					echo $doctxt ? ' · документи ' . esc_html( $doctxt ) . ' включені' : ''; ?>
 				</p>
-				<a class="btn btn-go" href="#final"><?php echo fr_icon( 'i-cal', 19 ); ?>Записатися на курс</a>
+				<a class="btn btn-go" href="<?php echo $bookable ? '#booking' : '#final'; ?>">
+					<?php echo fr_icon( 'i-cal', 19 ); ?><?php echo $bookable ? 'Вибрати час' : 'Записатися на курс'; ?>
+				</a>
 				<?php $calc = get_page_by_path( 'kalkulyator' ); ?>
 				<?php if ( $calc ) : ?>
 					<a class="btn btn-ghost" href="<?php echo esc_url( (string) get_permalink( $calc ) ); ?>"><?php echo fr_icon( 'i-calc', 19 ); ?>Розрахувати свій курс</a>
@@ -250,6 +257,19 @@ while ( have_posts() ) :
 		<section class="wrap" style="padding: 0 24px 48px"><div class="entry"><?php the_content(); ?></div></section>
 	<?php endif; ?>
 
+	<?php if ( $bookable ) : ?>
+		<?php // Форма стоїть просто на сторінці курсу: зайвий перехід на
+		      // окрему сторінку втрачає частину людей на рівному місці. ?>
+		<section class="wrap" style="padding: 0 24px 56px; max-width: 760px">
+			<?php
+			get_template_part( 'parts/booking', null, [
+				'title' => 'Виберіть час',
+				'intro' => 'Одна година з інструктором. Передоплати немає — платите на місці.',
+			] );
+			?>
+		</section>
+	<?php endif; ?>
+
 	<section class="final" id="final">
 		<?php // Той самий механізм, що й на сторінках: є кадр — ставимо, немає — заглушка ?>
 		<?php $fi = (int) get_field( 'final_image', $cid ); ?>
@@ -262,7 +282,17 @@ while ( have_posts() ) :
 			<?php if ( $ft = get_field( 'final_text', $cid ) ) : ?>
 				<p><?php echo esc_html( $ft ); ?></p>
 			<?php endif; ?>
-			<?php get_template_part( 'parts/cta-trial' ); ?>
+			<?php if ( $bookable ) : ?>
+				<?php // На самій сторінці пробного уроку кнопка «Пробний урок»
+				      // вела б сама на себе — замість неї дорога до форми вище. ?>
+				<a class="btn btn-go btn-xl" href="#booking">
+					<?php echo fr_icon( 'i-cal', 21 ); ?>
+					<span><b>Вибрати час</b></span>
+					<?php echo fr_icon( 'i-arrow', 20 ); ?>
+				</a>
+			<?php else : ?>
+				<?php get_template_part( 'parts/cta-trial' ); ?>
+			<?php endif; ?>
 		</div>
 	</section>
 	<?php
