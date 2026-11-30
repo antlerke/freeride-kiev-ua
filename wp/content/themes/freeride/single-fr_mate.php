@@ -102,14 +102,21 @@ while ( have_posts() ) :
 			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span>Що кажуть учні</h2>
 
 			<?php if ( $fb ) : ?>
+				<?php if ( $own ) : ?>
+					<h3 class="fb-group">Після занять</h3>
+				<?php endif; ?>
 				<div class="fbs">
 					<?php foreach ( $fb as $f ) : ?>
 						<article class="fb">
-							<p class="fb-stars" role="img" aria-label="<?php echo esc_attr( $f['rate'] . ' з 5' ); ?>">
-								<?php for ( $i = 1; $i <= 5; $i++ ) : ?>
-									<i class="<?php echo $i <= (int) $f['rate'] ? 'is-on' : ''; ?>" aria-hidden="true"><?php echo fr_icon( 'i-star', 14 ); ?></i>
-								<?php endfor; ?>
-							</p>
+							<div class="fb-head">
+								<p class="fb-stars" role="img" aria-label="<?php echo esc_attr( $f['rate'] . ' з 5' ); ?>">
+									<?php for ( $i = 1; $i <= 5; $i++ ) : ?>
+										<i class="<?php echo $i <= (int) $f['rate'] ? 'is-on' : ''; ?>" aria-hidden="true"><?php echo fr_icon( 'i-star', 14 ); ?></i>
+									<?php endfor; ?>
+								</p>
+								<?php // Не прикраса: це єдине, що пояснює відсутність імені ?>
+								<span class="fb-ok"><?php echo fr_icon( 'i-shield', 14 ); ?>Перевірений</span>
+							</div>
 							<?php if ( $f['text'] ) : ?>
 								<p class="fb-text"><?php echo esc_html( $f['text'] ); ?></p>
 							<?php endif; ?>
@@ -119,11 +126,15 @@ while ( have_posts() ) :
 						</article>
 					<?php endforeach; ?>
 				</div>
-				<p class="fb-note">Відгуки лишають учні після оплаченого заняття — інакше їх не залишити.</p>
+				<p class="fb-note">Запрошення лишити відгук приходить лише тому, хто був на занятті.
+					Тому ці оцінки без імен — і тому їх неможливо написати збоку.</p>
 			<?php endif; ?>
 
 			<?php if ( $own ) : ?>
-				<div class="revs" style="margin-top: 22px">
+				<?php if ( $fb ) : ?>
+					<h3 class="fb-group">Історії випускників</h3>
+				<?php endif; ?>
+				<div class="revs">
 					<?php foreach ( $own as $r ) { get_template_part( 'parts/review-card', null, [ 'review' => $r ] ); } ?>
 				</div>
 			<?php endif; ?>
