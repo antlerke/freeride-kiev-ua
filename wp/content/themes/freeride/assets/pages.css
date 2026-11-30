@@ -269,3 +269,17 @@
   .mate, .vid, .pill-btn { transition: none; }
   .mate:hover, .vid:hover, .pill-btn:hover { transform: none; }
 }
+
+/* Оцінка учнів на картці інструктора. Приходить із Appointer; якщо
+   відгуків немає, блоку немає зовсім — порожні зірки гірші за тишу.
+   Селектор із .mate-body навмисно: там `span { display:block }`,
+   і без цього зірки стали б у стовпчик. */
+.mate-body .mate-rate {
+  display: flex; align-items: center; gap: 7px;
+  margin: 6px 0 0; font-size: 13px; line-height: 1;
+}
+.mate-body .mate-stars { display: inline-flex; gap: 2px; }
+.mate-body .mate-stars i { display: inline-flex; color: var(--line); }
+.mate-body .mate-stars i.is-on { color: #E8A317; }
+.mate-body .mate-rate b { display: inline; font-weight: 800; color: var(--ink); }
+.mate-body .mate-rate s { display: inline; text-decoration: none; color: var(--ink-3); }

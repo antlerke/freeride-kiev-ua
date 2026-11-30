@@ -338,3 +338,59 @@ function fr_ap_event( int $customer, int $instructor, string $date, string $time
 	$id = (int) ( $made['eventId'] ?? 0 );
 	return $id ? $made : new WP_Error( 'fr_ap_event', 'CRM не повернула запис.' );
 }
+
+/* ------------------------------------------------------------------ *
+ *  Оцінки учнів
+ * ------------------------------------------------------------------ */
+
+/**
+ * Рейтинг інструкторів.
+ *
+ * Документованого ендпоінта для відгуків у REST API немає зовсім, тож
+ * беремо те саме джерело, з якого малює зірки їхній власний віджет:
+ * `/uk/api/v3/order`. Він недокументований і може змінитися без
+ * попередження — тому тут це припустимо, а в розрахунку слотів ні.
+ * Якщо він відпаде, зірок на сайті просто не буде: сторінка не зламається
+ * і нічого не збреше. Авторизація не потрібна, це публічні дані віджета.
+ */
+function fr_ap_ratings(): array {
+	$cached = get_transient( 'fr_ap_ratings' );
+	if ( is_array( $cached ) ) {
+		return $cached;
+	}
+
+	$url = add_query_arg( [
+		'for'       => (string) apply_filters( 'fr_appointer_widget_slug', 'motoshkolafreeride' ),
+		'companyId' => (int) apply_filters( 'fr_appointer_company_id', 5285 ),
+	], 'https://client.appointer.ua/uk/api/v3/order' );
+
+	$res  = wp_remote_get( $url, [ 'timeout' => 8 ] );
+	$data = is_wp_error( $res ) ? null : json_decode( (string) wp_remote_retrieve_body( $res ), true );
+
+	$out = [];
+	foreach ( (array) ( $data['companyUserList'] ?? [] ) as $id => $u ) {
+		$count = (int) ( $u['feedback']['count'] ?? 0 );
+		$total = (float) ( $u['feedback']['totalRate'] ?? 0 );
+		if ( $count < 1 || $total <= 0 ) {
+			continue;
+		}
+		// `totalRate` у них без опису. Коли він більший за п'ятірку — це
+		// очевидно сума оцінок, і її треба поділити; коли ні — вже середнє.
+		// Обидва тлумачення збігаються, поки відгук один.
+		$rate = $total > 5 ? $total / $count : $total;
+		$out[ (int) $id ] = [
+			'count' => $count,
+			'rate'  => round( min( 5, $rate ), 1 ),
+		];
+	}
+
+	// Кеш короткий, але не хвилинний: оцінки міняються рідко, а ходити
+	// по чужий недокументований ендпоінт на кожен показ сторінки не варто.
+	set_transient( 'fr_ap_ratings', $out, 15 * MINUTE_IN_SECONDS );
+	return $out;
+}
+
+/** Оцінка одного інструктора або null, якщо відгуків ще немає. */
+function fr_ap_rating( int $companyUserId ): ?array {
+	return fr_ap_ratings()[ $companyUserId ] ?? null;
+}

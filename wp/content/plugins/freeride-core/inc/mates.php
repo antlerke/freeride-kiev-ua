@@ -67,6 +67,13 @@ add_action( 'acf/init', static function (): void {
 			[ 'key' => 'field_fr_m_exp',  'name' => 'experience', 'label' => 'Досвід', 'type' => 'text', 'wrapper' => [ 'width' => 50 ], 'instructions' => 'Наприклад: 10+ років у навчанні' ],
 			[ 'key' => 'field_fr_m_quote','name' => 'quote', 'label' => 'Коротко про себе', 'type' => 'textarea', 'rows' => 3, 'new_lines' => '' ],
 			[
+				'key' => 'field_fr_m_apid', 'name' => 'appointer_id', 'label' => 'Номер у CRM',
+				'type' => 'number', 'min' => 0, 'wrapper' => [ 'width' => 50 ],
+				// Звʼязок із Appointer навмисно явний, а не за збігом імені:
+				// двох Андріїв достатньо, щоб оцінки роз'їхалися по чужих картках.
+				'instructions' => 'companyUserId з Appointer. Потрібен, щоб на картці показувалася оцінка учнів. Порожньо — оцінки не буде.',
+			],
+			[
 				'key' => 'field_fr_m_tags', 'name' => 'specialties', 'label' => 'Спеціалізація',
 				'type' => 'repeater', 'layout' => 'table', 'button_label' => 'Додати',
 				'sub_fields' => [ [ 'key' => 'field_fr_m_tag', 'name' => 'tag', 'label' => 'Напрям', 'type' => 'text', 'required' => 1 ] ],
