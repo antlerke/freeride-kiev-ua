@@ -1,0 +1,90 @@
+/* FreeRide — запис на заняття.
+   Спирається на contacts.css: поля, кнопка й повідомлення там уже є,
+   тут лише вибір дня й години. */
+
+.bk { background: var(--ground); border-radius: var(--r-card); padding: 28px; }
+.bk-intro { margin: -10px 0 20px; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+.bk-wait { margin: 0; font-size: 15px; color: var(--ink-3); }
+.bk-small { margin: 12px 0 0; font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+
+.bk-step { margin: 0 0 22px; }
+.bk-lbl {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 11px; font-size: 13px; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+.bk-lbl svg { color: var(--accent-mid); }
+
+/* Лінійка днів. На вузькому екрані гортається пальцем — календаря на
+   місяць тут не треба: графік усе одно на сорок п'ять днів наперед. */
+.bk-days {
+  display: flex; gap: 9px; overflow-x: auto; padding: 2px 2px 8px;
+  scroll-snap-type: x proximity; scrollbar-width: thin;
+}
+.bk-day {
+  flex: none; width: 92px; scroll-snap-align: start;
+  display: grid; gap: 2px; padding: 11px 8px;
+  background: var(--surface); border: 1.5px solid var(--line);
+  border-radius: var(--r-btn); cursor: pointer; text-align: center;
+  font: inherit; color: var(--ink);
+  transition: border-color .15s, background .15s, color .15s;
+}
+.bk-day s { text-decoration: none; font-size: 12px; color: var(--ink-3); text-transform: lowercase; }
+.bk-day b { font-size: 15px; font-weight: 700; }
+.bk-day i { font-style: normal; font-size: 11px; color: var(--accent-ink); }
+.bk-day:hover { border-color: var(--accent-mid); }
+.bk-day.is-on {
+  background: var(--accent); border-color: var(--go-edge); color: var(--accent-on);
+}
+.bk-day.is-on s, .bk-day.is-on i { color: rgba(30,31,28,.72); }
+
+/* Години. Сітка, що сама добирає кількість колонок: о десятій ранку
+   їх дев'ять, а ввечері може лишитися одна. */
+.bk-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 9px; }
+.bk-time {
+  padding: 13px 10px; font: inherit; font-weight: 700; font-variant-numeric: tabular-nums;
+  background: var(--ground); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: var(--r-btn);
+  cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+}
+.bk-time:hover { border-color: var(--accent-mid); color: var(--accent-ink); }
+.bk-time.is-on { background: var(--accent); border-color: var(--go-edge); color: var(--accent-on); }
+
+.bk-day:focus-visible, .bk-time:focus-visible {
+  outline: 3px solid var(--accent-mid); outline-offset: 2px;
+}
+
+/* Інструктори. Таблетки, а не список: їх троє-четверо, і вибір
+   має читатися як вибір, а не як ще одне поле форми. */
+.bk-whos { display: flex; flex-wrap: wrap; gap: 9px; }
+.bk-who {
+  padding: 10px 16px; font: inherit; font-weight: 700; font-size: 15px;
+  background: var(--ground); color: var(--ink);
+  border: 1.5px solid var(--line); border-radius: var(--r-pill);
+  cursor: pointer; transition: border-color .15s, background .15s, color .15s;
+}
+.bk-who:hover { border-color: var(--accent-mid); color: var(--accent-ink); }
+.bk-who.is-on { background: var(--accent); border-color: var(--go-edge); color: var(--accent-on); }
+.bk-who:focus-visible { outline: 3px solid var(--accent-mid); outline-offset: 2px; }
+
+.bk-form { margin-top: 4px; }
+.bk-chosen {
+  margin: 0 0 14px; padding: 12px 15px; border-radius: 14px;
+  background: var(--accent-soft); color: var(--accent-ink);
+  font-weight: 700; font-size: 15px;
+}
+
+.bk-done { text-align: center; padding: 10px 0 4px; }
+.bk-done-ic { margin: 0 0 8px; color: var(--accent-mid); }
+.bk-done-h { margin: 0 0 6px; font-size: 22px; }
+.bk-done-t { margin: 0; font-size: 15px; color: var(--ink-2); }
+
+@media (max-width: 560px) {
+  .bk { padding: 20px 16px; }
+  .bk-day { width: 84px; }
+  .bk-times { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-day, .bk-time { transition: none; }
+}

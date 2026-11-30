@@ -21,10 +21,12 @@
   },
 
   "courses": {
-    "gorod":       { "thumbnail": "stage-pad" },
-    "intensiv":    { "thumbnail": "stage-drills" },
-    "bazovyj":     { "thumbnail": "stage-city" },
-    "polnyj-kurs": { "thumbnail": "stage-road" }
+    "gorod":       { "thumbnail": "stage-pad",    "final_image": "band-serpentine" },
+    "intensiv":    { "thumbnail": "stage-drills", "final_image": "band-serpentine" },
+    "bazovyj":     { "thumbnail": "stage-city",   "final_image": "band-serpentine" },
+    "polnyj-kurs": { "thumbnail": "stage-road",   "final_image": "band-serpentine" },
+    "probnyj":     { "thumbnail": "hero-probnyj", "final_image": "band-serpentine",
+                     "why_0_image": "trial-keys", "why_1_image": "trial-assess" }
   },
 
   "gallery": ["stage-pad", "stage-drills", "stage-city", "stage-road",

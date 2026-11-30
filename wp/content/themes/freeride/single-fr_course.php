@@ -251,7 +251,11 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<section class="final" id="final">
-		<div class="final-media ph">[ФОТО: мотоцикліст на серпантині, захід сонця]</div>
+		<?php // Той самий механізм, що й на сторінках: є кадр — ставимо, немає — заглушка ?>
+		<?php $fi = (int) get_field( 'final_image', $cid ); ?>
+		<div class="final-media<?php echo $fi ? '' : ' ph'; ?>">
+			<?php echo $fi ? wp_get_attachment_image( $fi, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО: мотоцикліст на серпантині, захід сонця]'; ?>
+		</div>
 		<div class="final-veil"></div>
 		<div class="wrap final-in">
 			<h2>Готові почати?</h2>

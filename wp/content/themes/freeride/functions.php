@@ -96,10 +96,38 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 	if ( is_page_template( 'page-contacts.php' ) ) {
 		fr_style( 'fr-contacts', 'contacts.css', [ 'fr-base' ] );
 	}
+	// Запис на заняття: і на своїй сторінці, і будь-де через [fr_booking]
+	if ( fr_has_booking() ) {
+		fr_style( 'fr-contacts', 'contacts.css', [ 'fr-base' ] );   // поля й кнопка
+		fr_style( 'fr-booking', 'booking.css', [ 'fr-contacts' ] );
+		fr_script( 'fr-booking', 'booking.js' );
+	}
 	if ( is_page_template( 'page-reviews.php' ) ) {
 		fr_script( 'fr-reviews', 'reviews.js' );
 	}
 }, 10 );
+
+/**
+ * Чи є на сторінці форма запису.
+ *
+ * Шукаємо і шаблон, і короткий код: форму ставлять і окремою сторінкою,
+ * і блоком усередині іншої — а вантажити скрипт календаря на всіх
+ * сторінках сайту не варто.
+ */
+function fr_has_booking(): bool {
+	if ( is_page_template( 'page-booking.php' ) ) {
+		return true;
+	}
+	$post = get_post();
+	return $post instanceof WP_Post && has_shortcode( (string) $post->post_content, 'fr_booking' );
+}
+
+add_shortcode( 'fr_booking', static function ( $atts ): string {
+	$atts = shortcode_atts( [ 'title' => '', 'intro' => '' ], $atts, 'fr_booking' );
+	ob_start();
+	get_template_part( 'parts/booking', null, array_filter( $atts ) );
+	return (string) ob_get_clean();
+} );
 
 /** Клас js на <html> — щоб сторінка без скриптів не ховала вміст. */
 add_action( 'wp_head', static function (): void {

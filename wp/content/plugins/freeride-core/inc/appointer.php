@@ -1,0 +1,340 @@
+<?php
+/**
+ * Appointer: серверний клієнт.
+ *
+ * Єдине місце, де сайт торкається CRM. Ключ дає повний доступ до бази
+ * клієнтів компанії, тож він живе лише в оточенні контейнера і ніколи
+ * не потрапляє ні у віддану сторінку, ні в базу WordPress, ні в репозиторій.
+ * Усе, що треба браузеру, він дістає через наші власні ендпоінти —
+ * вони віддають тільки вільні години, без жодних персональних даних.
+ *
+ * Вільні слоти рахуємо самі з графіка й записів. У віджета Appointer є
+ * недокументований ендпоінт із готовими `freeTimeList`, але він
+ * недокументований: зміниться без попередження — і сайт перестане
+ * продавати. Розрахунок за документованим API — тридцять рядків нижче.
+ */
+
+declare( strict_types = 1 );
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+const FR_AP_BASE = 'https://client.appointer.ua/api/public/v1';
+
+/** Часовий пояс компанії. Не беремо з налаштувань WordPress: там його можуть змінити. */
+function fr_ap_tz(): DateTimeZone {
+	static $tz = null;
+	return $tz ??= new DateTimeZone( 'Europe/Kyiv' );
+}
+
+function fr_ap_now(): DateTimeImmutable {
+	return new DateTimeImmutable( 'now', fr_ap_tz() );
+}
+
+/**
+ * Ключ приходить змінною оточення (docker-compose → .env).
+ * Константа в wp-config.php лишається другим шляхом — для хостингу без Docker.
+ */
+function fr_ap_key(): string {
+	$k = (string) getenv( 'FR_APPOINTER_KEY' );
+	if ( '' === $k && defined( 'FR_APPOINTER_KEY' ) ) {
+		$k = (string) constant( 'FR_APPOINTER_KEY' );
+	}
+	return trim( $k );
+}
+
+function fr_ap_ready(): bool {
+	return '' !== fr_ap_key();
+}
+
+/** У лог іде причина, але не ключ і не телефони. */
+function fr_ap_log( string $msg ): void {
+	if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+		error_log( '[appointer] ' . $msg );
+	}
+}
+
+/**
+ * Запит до API.
+ *
+ * GET повторюємо раз при обриві звʼязку — мережа між Hetzner і Appointer
+ * іноді відвалюється на секунду. POST не повторюємо ніколи: другий
+ * такий самий запит створить другий запис.
+ */
+function fr_ap( string $method, string $path, ?array $body = null, array $query = [] ): array|WP_Error {
+	if ( ! fr_ap_ready() ) {
+		return new WP_Error( 'fr_ap_no_key', 'Ключ Appointer не налаштований.' );
+	}
+
+	$url = FR_AP_BASE . $path . ( $query ? '?' . http_build_query( $query ) : '' );
+	$args = [
+		'method'  => $method,
+		'timeout' => 12,
+		'headers' => [
+			'Authorization' => 'Bearer ' . fr_ap_key(),
+			'Accept'        => 'application/json',
+		],
+	];
+	if ( null !== $body ) {
+		$args['headers']['Content-Type'] = 'application/json';
+		$args['body']                    = wp_json_encode( $body, JSON_UNESCAPED_UNICODE );
+	}
+
+	$res = wp_remote_request( $url, $args );
+	if ( is_wp_error( $res ) && 'GET' === $method ) {
+		$res = wp_remote_request( $url, $args );
+	}
+	if ( is_wp_error( $res ) ) {
+		fr_ap_log( $method . ' ' . $path . ' — ' . $res->get_error_message() );
+		return new WP_Error( 'fr_ap_network', 'CRM не відповідає.' );
+	}
+
+	$code = (int) wp_remote_retrieve_response_code( $res );
+	$data = json_decode( (string) wp_remote_retrieve_body( $res ), true );
+
+	if ( $code < 200 || $code > 299 ) {
+		$why = is_array( $data ) ? (string) ( $data['message'] ?? '' ) : '';
+		fr_ap_log( $method . ' ' . $path . ' → ' . $code . ' ' . $why );
+		return new WP_Error( 'fr_ap_http_' . $code, $why ?: 'CRM відмовила.', [ 'status' => $code ] );
+	}
+
+	return is_array( $data ) ? $data : [];
+}
+
+/** Межі доби в поясі компанії, у форматі, який розуміє API (ISO зі зсувом). */
+function fr_ap_day_bounds( string $date ): array {
+	$d = new DateTimeImmutable( $date . ' 00:00:00', fr_ap_tz() );
+	return [ $d->format( 'c' ), $d->modify( '+1 day -1 second' )->format( 'c' ) ];
+}
+
+/** Активні послуги: потрібні як білий список цін і тривалостей. */
+function fr_ap_services(): array {
+	$cached = get_transient( 'fr_ap_services' );
+	if ( is_array( $cached ) ) {
+		return $cached;
+	}
+
+	$list = fr_ap( 'GET', '/services' );
+	if ( is_wp_error( $list ) ) {
+		return [];
+	}
+
+	$out = [];
+	foreach ( $list as $s ) {
+		if ( empty( $s['isActive'] ) ) {
+			continue;
+		}
+		$id         = (int) ( $s['productId'] ?? 0 );
+		$out[ $id ] = [
+			'id'       => $id,
+			'name'     => (string) ( $s['nameML']['nameUk'] ?? $s['nameML']['nameEn'] ?? 'Заняття' ),
+			'price'    => (float) ( $s['price'] ?? 0 ),
+			'duration' => max( 15, (int) ( $s['duration'] ?? 60 ) ),
+		];
+	}
+
+	set_transient( 'fr_ap_services', $out, HOUR_IN_SECONDS );
+	return $out;
+}
+
+/** Інструктори. Власницький акаунт у списку є, але графіка в нього немає, тож у слоти він не потрапить. */
+function fr_ap_instructors( bool $fresh = false ): array {
+	$cached = get_transient( 'fr_ap_users' );
+	if ( ! $fresh && is_array( $cached ) ) {
+		return $cached;
+	}
+
+	$list = fr_ap( 'GET', '/company-users' );
+	if ( is_wp_error( $list ) ) {
+		return [];
+	}
+
+	$out = [];
+	foreach ( $list as $u ) {
+		if ( 'active' !== ( $u['status'] ?? '' ) ) {
+			continue;
+		}
+		$id         = (int) ( $u['companyUserId'] ?? 0 );
+		$out[ $id ] = [
+			'id'   => $id,
+			'name' => (string) ( $u['widgetName'] ?: $u['firstName'] ?: 'Інструктор' ),
+			'role' => (string) ( $u['position'] ?? '' ),
+		];
+	}
+
+	set_transient( 'fr_ap_users', $out, HOUR_IN_SECONDS );
+	return $out;
+}
+
+/**
+ * Вільні години.
+ *
+ * Беремо робочі інтервали з графіка, ріжемо їх кроком у тривалість заняття
+ * і викидаємо те, що перетинається з наявними записами. Заняття йдуть
+ * годину без перерв, тож крок дорівнює тривалості.
+ *
+ * $fresh обходить кеш: перед самим створенням запису ми перевіряємо слот
+ * ще раз і вже не маємо права дивитися в кеш шістдесятисекундної давнини.
+ */
+function fr_ap_slots_key( string $from, string $to, int $duration ): string {
+	// Покоління в ключі замінює обхід таблиці транзієнтів: створили запис —
+	// підкрутили лічильник, і всі попередні відповіді стали недійсні.
+	$gen = (int) get_option( 'fr_ap_slots_gen', 0 );
+	return 'fr_ap_slots_' . md5( $gen . '|' . $from . '|' . $to . '|' . $duration );
+}
+
+function fr_ap_slots_forget(): void {
+	update_option( 'fr_ap_slots_gen', (int) get_option( 'fr_ap_slots_gen', 0 ) + 1, false );
+}
+
+function fr_ap_slots( string $from, string $to, int $duration = 60, bool $fresh = false ): array {
+	$key = fr_ap_slots_key( $from, $to, $duration );
+	if ( ! $fresh ) {
+		$cached = get_transient( $key );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+	}
+
+	[ $start ] = fr_ap_day_bounds( $from );
+	[ , $end ] = fr_ap_day_bounds( $to );
+
+	// Графік беремо з запасом в добу з обох боків: інтервал може початися
+	// звечора попереднього дня, а API фільтрує за початком інтервалу.
+	$sched = fr_ap( 'GET', '/company-user-schedules', null, [
+		'from' => ( new DateTimeImmutable( $start ) )->modify( '-1 day' )->format( 'c' ),
+		'to'   => ( new DateTimeImmutable( $end ) )->modify( '+1 day' )->format( 'c' ),
+	] );
+	$events = fr_ap( 'GET', '/events', null, [ 'from' => $start, 'to' => $end ] );
+
+	if ( is_wp_error( $sched ) || is_wp_error( $events ) ) {
+		return [];
+	}
+
+	// Зайняте: усе, крім скасованого й видаленого. Чернетку віджета
+	// (isDraft) теж вважаємо зайнятою — вона тримає слот до expiresAt.
+	$busy = [];
+	foreach ( $events as $e ) {
+		if ( ! empty( $e['isDeleted'] ) || 'cancelled' === ( $e['status'] ?? '' ) ) {
+			continue;
+		}
+		foreach ( (array) ( $e['companyUserId'] ?? [] ) as $uid ) {
+			$busy[ (int) $uid ][] = [
+				strtotime( (string) $e['startTimestamp'] ),
+				strtotime( (string) $e['endTimestamp'] ),
+			];
+		}
+	}
+
+	$lead  = (int) apply_filters( 'fr_booking_lead_hours', 3 );
+	$edge  = fr_ap_now()->modify( '+' . $lead . ' hours' )->getTimestamp();
+	$step  = $duration * 60;
+	$slots = [];
+
+	foreach ( $sched as $iv ) {
+		$uid = (int) ( $iv['companyUserId'] ?? 0 );
+		$s   = strtotime( (string) ( $iv['startTimestamp'] ?? '' ) );
+		$e   = strtotime( (string) ( $iv['endTimestamp'] ?? '' ) );
+		if ( ! $uid || ! $s || ! $e ) {
+			continue;
+		}
+
+		for ( $t = $s; $t + $step <= $e; $t += $step ) {
+			if ( $t < $edge ) {
+				continue;
+			}
+			$day = ( new DateTimeImmutable( '@' . $t ) )->setTimezone( fr_ap_tz() );
+			if ( $day->format( 'Y-m-d' ) < $from || $day->format( 'Y-m-d' ) > $to ) {
+				continue;
+			}
+			foreach ( $busy[ $uid ] ?? [] as [ $bs, $be ] ) {
+				if ( $t < $be && $t + $step > $bs ) {
+					continue 2;
+				}
+			}
+			$slots[ $day->format( 'Y-m-d' ) ][ $day->format( 'H:i' ) ][] = $uid;
+		}
+	}
+
+	ksort( $slots );
+	foreach ( $slots as &$day ) {
+		ksort( $day );
+	}
+	unset( $day );
+
+	set_transient( $key, $slots, MINUTE_IN_SECONDS );
+	return $slots;
+}
+
+/** Телефон у вигляді, однаковому для пошуку й для запису. */
+function fr_ap_phone( string $raw ): string {
+	$d = preg_replace( '/\D+/', '', $raw ) ?? '';
+	$d = preg_replace( '/^0+/', '', $d ) ?? $d;        // 0ХХ… → ХХ…
+	if ( 9 === strlen( $d ) ) {
+		$d = '380' . $d;                               // без коду країни
+	}
+	return 12 === strlen( $d ) && str_starts_with( $d, '380' ) ? '+' . $d : '';
+}
+
+/**
+ * Клієнт за телефоном, інакше новий.
+ *
+ * Телефон у компанії унікальний: повторне створення падає з
+ * `400 Phone must be unique`. Тому спершу шукаємо.
+ */
+function fr_ap_customer( string $phone, string $name, string $email = '' ): int|WP_Error {
+	$found = fr_ap( 'GET', '/customers', null, [ 'fullSearch' => $phone, 'limit' => 20 ] );
+	if ( ! is_wp_error( $found ) ) {
+		$tail = substr( preg_replace( '/\D+/', '', $phone ) ?? '', -9 );
+		foreach ( $found as $c ) {
+			if ( $tail && str_ends_with( preg_replace( '/\D+/', '', (string) ( $c['phone'] ?? '' ) ) ?? '', $tail ) ) {
+				return (int) $c['customerId'];
+			}
+		}
+	}
+
+	$made = fr_ap( 'POST', '/customers', array_filter( [
+		'firstName' => $name !== '' ? $name : 'Гість сайту',
+		'phone'     => $phone,
+		'email'     => $email ?: null,
+	] ) );
+	if ( is_wp_error( $made ) ) {
+		return $made;
+	}
+
+	$id = (int) ( $made['customerId'] ?? 0 );
+	return $id ?: new WP_Error( 'fr_ap_customer', 'CRM не повернула клієнта.' );
+}
+
+/**
+ * Створення запису.
+ *
+ * `customColor` передаємо завжди: без нього API падає з внутрішньою
+ * помилкою assertCustomColor() — це баг на їхньому боці.
+ */
+function fr_ap_event( int $customer, int $instructor, string $date, string $time, array $service, string $note = '' ): array|WP_Error {
+	$start = new DateTimeImmutable( $date . ' ' . $time, fr_ap_tz() );
+	$end   = $start->modify( '+' . $service['duration'] . ' minutes' );
+
+	$made = fr_ap( 'POST', '/events', [
+		'companyUserId'      => $instructor,
+		'customerId'         => $customer,
+		'startTimestamp'     => $start->format( 'c' ),
+		'endTimestamp'       => $end->format( 'c' ),
+		'productInEvent'     => [ [ 'productSelect' => $service['id'], 'quantity' => 1 ] ],
+		'status'             => 'waiting',
+		'customColor'        => 'default',
+		'comment'            => trim( 'Запис із сайту. ' . $note ),
+		'isFeedbackEnabled'  => 1,
+		// Повідомлення клієнту лишаємо за Appointer: поки не під'єднано
+		// Telegram-бота, це все одно нічого не надсилає, а SMS платні.
+		'sendSmsAfterSubmit' => (int) apply_filters( 'fr_booking_notify_customer', 0 ),
+	] );
+	if ( is_wp_error( $made ) ) {
+		return $made;
+	}
+
+	$id = (int) ( $made['eventId'] ?? 0 );
+	return $id ? $made : new WP_Error( 'fr_ap_event', 'CRM не повернула запис.' );
+}

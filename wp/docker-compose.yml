@@ -33,6 +33,12 @@ services:
       WORDPRESS_DB_USER: ${DB_USER:-freeride}
       WORDPRESS_DB_PASSWORD: ${DB_PASS:-freeride}
       WORDPRESS_DEBUG: ${WP_DEBUG:-0}
+      # Ключі Appointer. Навмисно змінними оточення, а не в wp-config і не
+      # в базі: у базу лазить адмінка й бекапи, а оточення лишається в
+      # контейнері. У віддану сторінку вони не потрапляють ніколи —
+      # браузер говорить лише з нашими ендпоінтами /wp-json/freeride/v1.
+      FR_APPOINTER_KEY: ${APPOINTER_API_KEY:-}
+      FR_APPOINTER_WEBHOOK_SECRET: ${APPOINTER_WEBHOOK_SECRET:-}
       WORDPRESS_CONFIG_EXTRA: |
         /* Адреса сайту приходить з оточення: за проксі WordPress сам її
            не вгадає й почне переписувати посилання на внутрішні. */
@@ -66,6 +72,9 @@ services:
       WORDPRESS_DB_NAME: ${DB_NAME:-freeride}
       WORDPRESS_DB_USER: ${DB_USER:-freeride}
       WORDPRESS_DB_PASSWORD: ${DB_PASS:-freeride}
+      # Тим самим ключем користується wp-cli: ним запускається звірка з CRM
+      FR_APPOINTER_KEY: ${APPOINTER_API_KEY:-}
+      FR_APPOINTER_WEBHOOK_SECRET: ${APPOINTER_WEBHOOK_SECRET:-}
       HOME: /tmp
     volumes:
       - wp:/var/www/html
