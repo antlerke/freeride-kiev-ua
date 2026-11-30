@@ -13,6 +13,7 @@
     "komanda":    { "thumbnail": "hero-team" },
     "otzyvy":     { "thumbnail": "hero-kyiv" },
     "kontakty":   { "thumbnail": "hero-kyiv" },
+    "zapys":      { "thumbnail": "hero-courses" },
     "galereya":   { "thumbnail": "hero-kyiv", "cta_image": "band-serpentine" },
     "kalkulyator":{ "thumbnail": "hero-calc" },
     "sertifikat": { "thumbnail": "hero-certificate" },
