@@ -23,10 +23,20 @@ else:
 raw = dump.read_text('utf-8')
 try:
     data = json.loads(raw)
-    text = ''.join(p.get('text', '') for p in data) if isinstance(data, list) else str(data)
+    parts = [p.get('text', '') for p in data] if isinstance(data, list) else [str(data)]
 except json.JSONDecodeError:
-    text = raw
-b64 = re.sub(r'[^A-Za-z0-9+/=]', '', text.strip().strip('"'))
+    parts = [raw]
+
+# Дамп приходить кількома частинами: сама базова64 і службова примітка
+# інструмента про вкладку. Склеювати їх не можна — букви з примітки
+# мовчки домішуються в картинку й вона не декодується. Беремо найдовший
+# суцільний шматок базової64 і нічого більше.
+runs = []
+for part in parts:
+    runs += re.findall(r'[A-Za-z0-9+/]{512,}={0,2}', part)
+if not runs:
+    sys.exit('У дампі немає базової64')
+b64 = max(runs, key=len)
 blob = base64.b64decode(b64)
 if blob[:2] != b'\xff\xd8':
     sys.exit('Це не JPEG (перші байти %r)' % blob[:8])
