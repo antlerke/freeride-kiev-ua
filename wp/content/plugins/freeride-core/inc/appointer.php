@@ -462,6 +462,20 @@ add_action( 'init', static function (): void {
 	}
 } );
 
+/**
+ * Бот, який надсилає клієнтові підтвердження, нагадування й прохання
+ * про відгук. Його веде Appointer, не ми — наш бот пише в чат школи.
+ *
+ * Telegram не дозволяє боту написати першим, тож поки людина не
+ * натисне «Старт» і не поділиться номером, усі ці повідомлення
+ * нікуди не підуть. За номером Appointer і зіставляє підписника
+ * з карткою клієнта.
+ */
+function fr_reminder_bot(): string {
+	$name = function_exists( 'get_field' ) ? trim( (string) get_field( 'reminder_bot', 'option' ) ) : '';
+	return ltrim( (string) apply_filters( 'fr_reminder_bot', $name ?: 'FreeRideAppointer_bot' ), '@' );
+}
+
 /** Оцінка одного інструктора або null, якщо відгуків ще немає. */
 function fr_ap_rating( int $companyUserId ): ?array {
 	return fr_ap_ratings()[ $companyUserId ] ?? null;

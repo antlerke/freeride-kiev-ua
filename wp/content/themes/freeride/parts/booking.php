@@ -95,6 +95,28 @@ $c     = function_exists( 'fr_contacts' ) ? fr_contacts() : [ 'phone' => '', 'ph
 			<h3 class="bk-done-h">Записали!</h3>
 			<p class="bk-done-t"></p>
 			<p class="bk-small">Інструктор зателефонує, щоб підтвердити. До зустрічі.</p>
+
+			<?php
+			// Нагадування надсилає бот Appointer, і Telegram не дозволяє
+			// боту написати першим. Поки людина не натисне «Старт» і не
+			// поділиться номером, жодне повідомлення до неї не дійде —
+			// тому про номер тут сказано прямо, а не дрібним шрифтом.
+			$bot = function_exists( 'fr_reminder_bot' ) ? fr_reminder_bot() : '';
+			if ( '' !== $bot ) :
+				?>
+				<div class="bk-bot">
+					<p class="bk-bot-h">Нагадати вам про заняття?</p>
+					<p class="bk-bot-t">Відкрийте бота школи, натисніть <b>Старт</b>
+						і <b>поділіться номером телефону</b> — інакше Telegram не дасть
+						йому вам написати. Нагадаємо за добу й за дві години до заняття.</p>
+					<a class="btn btn-go bk-bot-b"
+						href="https://t.me/<?php echo esc_attr( rawurlencode( $bot ) ); ?>"
+						target="_blank" rel="noopener">
+						<?php echo fr_icon( 'i-tg', 18 ); ?>
+						Підписатися в Telegram
+					</a>
+				</div>
+			<?php endif; ?>
 		</div>
 	</div>
 

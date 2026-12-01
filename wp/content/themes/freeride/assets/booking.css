@@ -79,6 +79,18 @@
 .bk-done-h { margin: 0 0 6px; font-size: 22px; }
 .bk-done-t { margin: 0; font-size: 15px; color: var(--ink-2); }
 
+/* Запрошення в бота нагадувань. Окрема картка, а не рядок дрібним
+   шрифтом: без підписки людина не отримає ні нагадування, ні прохання
+   про відгук, тож це не примітка, а крок. */
+.bk-bot {
+  margin: 18px auto 0; max-width: 460px; padding: 16px 18px 18px;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: var(--ground); text-align: center;
+}
+.bk-bot-h { margin: 0 0 6px; font-weight: 700; font-size: 16px; }
+.bk-bot-t { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.bk-bot-b { display: inline-flex; align-items: center; gap: 8px; }
+
 @media (max-width: 560px) {
   .bk { padding: 20px 16px; }
   .bk-day { width: 84px; }

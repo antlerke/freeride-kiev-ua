@@ -276,6 +276,11 @@ add_action( 'acf/init', static function (): void {
 			[ 'key' => 'field_fr_hours',  'name' => 'hours',  'label' => 'Години роботи',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
 			[ 'key' => 'field_fr_map',    'name' => 'map_url','label' => 'Посилання на карту', 'type' => 'url' ],
 			[
+				'key' => 'field_fr_rbot', 'name' => 'reminder_bot', 'label' => 'Бот нагадувань (Appointer)',
+				'type' => 'text', 'placeholder' => 'FreeRideAppointer_bot',
+				'instructions' => 'Імʼя бота з налаштувань Appointer — того, що надсилає клієнтові підтвердження, нагадування й прохання про відгук. На нього веде кнопка після успішного запису. Порожньо — береться FreeRideAppointer_bot.',
+			],
+			[
 				'key' => 'field_fr_foot_about', 'name' => 'footer_about', 'label' => 'Абзац про школу в підвалі',
 				'type' => 'textarea', 'rows' => 3, 'new_lines' => '',
 				'instructions' => 'Два-три рядки. Порожньо — абзац не показується.',
