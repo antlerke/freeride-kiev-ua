@@ -3,7 +3,7 @@
  * Прибрати з сайту сліди тестування.
  *
  * Запускається через `wp eval-file`, тому без declare(strict_types) —
- * як і seed.php. Без --yes лише показує, що буде вилучено.
+ * як і seed.php. Без аргументу yes лише показує, що буде вилучено.
  *
  *   docker compose exec -T cli wp --allow-root eval-file /tmp/clean-tests.php
  *   ... eval-file /tmp/clean-tests.php --yes
@@ -16,8 +16,10 @@
  * прибирається, відновлюється сідером або приходить із CRM наново.
  */
 
-$do = in_array( '--yes', (array) ( $args ?? [] ), true )
-	|| in_array( '--yes', $GLOBALS['argv'] ?? [], true );
+// Саме позиційне «yes», а не «--yes»: wp-cli перевіряє прапорці до
+// запуску файлу й на незнайомий лається, а позиційні аргументи
+// віддає скрипту в $args.
+$do = in_array( 'yes', (array) ( $args ?? [] ), true );
 
 $targets = [
 	'Записи (fr_booking)' => get_posts( [
@@ -48,7 +50,7 @@ if ( ! $total ) {
 
 if ( ! $do ) {
 	WP_CLI::log( '' );
-	WP_CLI::warning( 'Це лише перегляд. Щоб виконати — додати --yes' );
+	WP_CLI::warning( 'Це лише перегляд. Щоб виконати — додати аргумент yes' );
 	return;
 }
 
