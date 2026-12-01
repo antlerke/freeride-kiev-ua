@@ -38,6 +38,7 @@ require_once FR_DIR . 'inc/notify.php';
 require_once FR_DIR . 'inc/appointer-webhook.php';
 require_once FR_DIR . 'inc/booking.php';
 require_once FR_DIR . 'inc/seo.php';
+require_once FR_DIR . 'inc/analytics.php';
 require_once FR_DIR . 'inc/admin.php';
 require_once FR_DIR . 'inc/status.php';
 

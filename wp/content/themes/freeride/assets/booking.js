@@ -38,6 +38,19 @@
 
   function show(el, on) { if (el) el.hidden = !on; }
 
+  // Аналітика. frTrack з'являється лише там, де підключені лічильники:
+  // в адмінці й у залогіненого їх немає, тож перевіряємо щоразу.
+  // Персональних даних у подіях немає — ні імені, ні телефону.
+  var started = false, finished = false;
+
+  function track(name, extra) {
+    if (typeof window.frTrack !== 'function') return;
+    var p = { service: DATA.service ? DATA.service.name : '', currency: 'UAH' };
+    if (DATA.service && DATA.service.price) p.value = DATA.service.price;
+    if (extra) Object.assign(p, extra);
+    window.frTrack(name, p);
+  }
+
   function fail() {
     show(wait, false);
     show(body, false);
@@ -219,6 +232,8 @@
     renderWho(only ? [] : ids);
     describe();
 
+    if (!started) { started = true; track('booking_start'); }
+
     show(errBox, false);
     show(form, true);
     show(done, false);
@@ -270,6 +285,7 @@
 
     btn.disabled = true;
     show(errBox, false);
+    track('booking_submit', { chosen: pick.who ? 'інструктор' : 'будь-хто' });
 
     fetch(root.dataset.book, {
       method: 'POST',
@@ -291,6 +307,8 @@
       .then(function (res) {
         btn.disabled = false;
         if (res.j && res.j.ok) {
+          finished = true;
+          track('booking_success');
           root.querySelector('.bk-done-t').textContent =
             'Чекаємо вас ' + dayNum(pick.date) + ' о ' + pick.time + '. Інструктор — ' + (res.j.who || '');
           show(form, false);
@@ -303,6 +321,7 @@
 
         errBox.textContent = (res.j && res.j.error) || 'Не вдалося записати. Спробуйте ще раз.';
         show(errBox, true);
+        track('booking_error', { reason: (res.j && res.j.code) || 'unknown' });
 
         // Слот зайняли в нас під руками. Перемальовуємо години, але
         // лишаємося на тому самому дні й лишаємо заповнені поля —
@@ -316,7 +335,15 @@
         btn.disabled = false;
         errBox.textContent = 'Немає звʼязку. Спробуйте ще раз.';
         show(errBox, true);
+        track('booking_error', { reason: 'network' });
       });
+  });
+
+  // «Незавершений запис» із ТЗ: людина вибрала годину й пішла.
+  // pagehide, а не beforeunload: на мобільних Safari другий просто
+  // не спрацьовує, а відправку подбає зробити сам тег у GTM.
+  window.addEventListener('pagehide', function () {
+    if (started && !finished) track('booking_abandon');
   });
 
   load();
