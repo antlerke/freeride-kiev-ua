@@ -353,7 +353,7 @@ $mates = [
 	[ 'Андрій',  'Головний інструктор',    '10+ років у навчанні', 10, 29863, 'andrii',  'Андрія' ],
 	[ 'Олексій', 'Інструктор з міської їзди', '8 років практики',  20, 29864, 'oleksii', 'Олексія' ],
 	[ 'Ігор',    'Інструктор майданчика',  '6 років практики',     30, 29865, 'ihor',    'Ігоря' ],
-	[ 'Марія',   'Інструктор, скутер і А1','5 років практики',     40, 29866, 'mariia',  'Марії' ],
+	[ 'Марія',   'Інструктор зі скутера й А1','5 років практики',     40, 29866, 'mariia',  'Марії' ],
 ];
 foreach ( $mates as [ $name, $role, $exp, $ord, $apid, $slug, $gen ] ) {
 	$mid = fr_seed_post( 'fr_mate', $slug, [
@@ -634,6 +634,99 @@ update_field( 'press', [
 	[ 'name' => 'AUTO.RIA' ],
 	[ 'name' => 'Ми — ветерани' ],
 ], $rv );
+
+// ── Yoast ───────────────────────────────────────────────────────────
+// Налаштування пошукової видачі, які Yoast з коробки має англійськими
+// і однаковими для всіх сайтів: «Курси Archive», «Page not found»,
+// порожня організація і жодної картинки для посилань у месенджерах.
+//
+// Заголовки й описи окремих сторінок тут НЕ чіпаємо: вони складаються
+// в `freeride-core/inc/seo.php` з полів курсу чи інструктора, і поле
+// в адмінці завжди перемагає код. Два місця з тим самим текстом
+// розійшлися б у перший же тиждень.
+//
+// Зі старого сайту переносити було нічого: опис мали 50 сторінок зі
+// 158, майже всі — автоматично зліплені з першого абзацу, з телефоном,
+// якого вже немає. Те, що справді треба зберегти, — адреси; вони
+// в deploy/redirects/.
+
+// Картка для посилань: 1200×630, бо наші кадри 2.33:1, а месенджери
+// чекають 1.91:1 і ріжуть як доведеться.
+// Шукаємо за власною позначкою, а не за слагом: слаг вкладення WordPress
+// робить із ЗАГОЛОВКА, а не з імені файлу, тож «og-default» там ніколи
+// не з'явиться — і сідер на другому запуску заливав копію.
+$og_id = 0;
+$og_found = get_posts( [
+	'post_type' => 'attachment', 'post_status' => 'inherit',
+	'numberposts' => 1, 'fields' => 'ids',
+	'meta_key' => '_fr_og_default', 'meta_value' => '1',
+] );
+if ( $og_found ) {
+	$og_id = (int) $og_found[0];
+} else {
+	$og_src = WP_CONTENT_DIR . '/uploads/_in/og-default.jpg';
+	if ( file_exists( $og_src ) ) {
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		$tmp = wp_tempnam( 'og-default.jpg' );
+		copy( $og_src, $tmp );
+		$og_id = media_handle_sideload(
+			[ 'name' => 'og-default.jpg', 'tmp_name' => $tmp ],
+			0,
+			'Мотошкола FreeRide'
+		);
+		if ( is_wp_error( $og_id ) ) {
+			WP_CLI::warning( 'картку для соцмереж не вдалося завантажити: ' . $og_id->get_error_message() );
+			$og_id = 0;
+		} else {
+			update_post_meta( $og_id, '_fr_og_default', '1' );
+		}
+	}
+}
+
+$titles = (array) get_option( 'wpseo_titles', [] );
+$titles = array_merge( $titles, [
+	'separator'                    => 'sc-pipe',
+	'title-home-wpseo'             => 'Мотошкола FreeRide у Києві — навчання на категорію А',
+	'title-ptarchive-fr_course'    => 'Курси та ціни мотошколи FreeRide у Києві',
+	'social-title-ptarchive-fr_course' => 'Курси мотошколи FreeRide',
+	'title-404-wpseo'              => 'Сторінку не знайдено %%sep%% %%sitename%%',
+	'title-search-wpseo'           => 'Пошук: %%searchphrase%% %%sep%% %%sitename%%',
+	'title-archive-wpseo'          => '%%date%% %%page%% %%sep%% %%sitename%%',
+
+	// Хлібні крихти Yoast показує і в розмітці для Google.
+	'breadcrumbs-home'             => 'Головна',
+	'breadcrumbs-sep'              => '›',
+	'breadcrumbs-404crumb'         => 'Помилка 404: сторінку не знайдено',
+	'breadcrumbs-archiveprefix'    => 'Архів',
+	'breadcrumbs-searchprefix'     => 'Результати пошуку для',
+
+	// Організація — те, з чого Google складає картку компанії.
+	'company_or_person'            => 'company',
+	'company_name'                 => 'Мотошкола FreeRide',
+	'company_alternate_name'       => 'FreeRide',
+] );
+if ( $og_id ) {
+	$titles['company_logo']    = wp_get_attachment_url( $og_id );
+	$titles['company_logo_id'] = $og_id;
+}
+update_option( 'wpseo_titles', $titles );
+
+$social = (array) get_option( 'wpseo_social', [] );
+$social = array_merge( $social, [
+	'facebook_site'    => 'https://www.facebook.com/freeride.kiev.ua/',
+	'instagram_url'    => 'https://www.instagram.com/freeridekievua/',
+	'youtube_url'      => 'https://www.youtube.com/channel/UCT4MeFFmHkUqWR6xDjjfBhg',
+	'twitter_card_type' => 'summary_large_image',
+] );
+if ( $og_id ) {
+	$social['og_default_image']    = wp_get_attachment_url( $og_id );
+	$social['og_default_image_id'] = $og_id;
+}
+update_option( 'wpseo_social', $social );
+
+WP_CLI::log( '  Yoast: налаштовано' . ( $og_id ? ', картка для соцмереж #' . $og_id : ', БЕЗ картки для соцмереж' ) );
 
 // ── Меню ────────────────────────────────────────────────────────────
 foreach ( [ 'primary' => 'Головне меню', 'footer' => 'Підвал' ] as $loc => $name ) {
