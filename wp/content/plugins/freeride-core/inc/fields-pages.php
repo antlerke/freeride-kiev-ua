@@ -369,18 +369,4 @@ add_action( 'acf/init', static function (): void {
 		],
 	] );
 
-	// ── Куди надсилати заявки ───────────────────────────────────────
-	acf_add_local_field_group( [
-		'key'      => 'group_fr_form_opts',
-		'title'    => 'Заявки',
-		'location' => [ [ [ 'param' => 'options_page', 'operator' => '==', 'value' => 'fr-contacts' ] ] ],
-		'menu_order' => 5,
-		'fields'   => [
-			[
-				'key' => 'field_fr_form_to', 'name' => 'form_recipient', 'label' => 'Куди надсилати заявки',
-				'type' => 'email',
-				'instructions' => 'Порожньо — на адресу адміністратора сайту. Заявка в будь-якому разі зберігається в розділі «Заявки», навіть якщо лист не пішов.',
-			],
-		],
-	] );
 } );

@@ -365,21 +365,21 @@ function fr_booking_store( string $name, string $phone, string $email, string $d
 		update_post_meta( $id, $k, $v );
 	}
 
-	$to = (string) ( function_exists( 'get_field' ) ? get_field( 'form_recipient', 'option' ) : '' ) ?: get_option( 'admin_email' );
-	wp_mail(
-		(string) $to,
-		'Новий запис на заняття: ' . $date . ' ' . $time,
-		implode( "\n", array_filter( [
-			'Імʼя: ' . ( $name ?: '—' ),
-			'Телефон: ' . $phone,
-			'Коли: ' . $date . ' ' . $time,
-			'Інструктор: ' . ( fr_ap_instructors()[ $uid ]['name'] ?? $uid ),
-			'Послуга: ' . $service['name'] . ', ' . $service['price'] . ' грн',
-			$note ? 'Коментар: ' . $note : '',
-			$eventId ? 'Запис у CRM: #' . $eventId : 'У CRM НЕ створено — занести вручну',
-		] ) ),
-		[ 'Content-Type: text/plain; charset=UTF-8' ]
-	);
+	// Пошту не використовуємо: SMTP на хостингу школи немає, а Appointer
+	// про новий запис нікого, крім клієнта, не повідомляє. Менеджер
+	// дізнається з групового чату.
+	fr_tg_once( 'new-' . $eventId );   // щоб вебхук не повторив те саме
+	fr_tg_booking( [
+		'name'       => $name,
+		'phone'      => $phone,
+		'slot'       => $date . ' ' . $time,
+		'instructor' => fr_ap_instructors()[ $uid ]['name'] ?? (string) $uid,
+		'service'    => $service['name'],
+		'price'      => $service['price'],
+		'note'       => $note,
+		'event'      => $eventId,
+		'source'     => $eventId ? 'форма на сайті' : 'форма на сайті, У CRM НЕ СТВОРЕНО',
+	] );
 
 	return (int) $id;
 }

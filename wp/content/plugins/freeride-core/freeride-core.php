@@ -34,10 +34,12 @@ require_once FR_DIR . 'inc/mates.php';
 require_once FR_DIR . 'inc/reviews.php';
 require_once FR_DIR . 'inc/pricing.php';
 require_once FR_DIR . 'inc/appointer.php';
+require_once FR_DIR . 'inc/notify.php';
 require_once FR_DIR . 'inc/appointer-webhook.php';
 require_once FR_DIR . 'inc/booking.php';
 require_once FR_DIR . 'inc/seo.php';
 require_once FR_DIR . 'inc/admin.php';
+require_once FR_DIR . 'inc/status.php';
 
 register_activation_hook( __FILE__, static function (): void {
 	fr_register_course_cpt();

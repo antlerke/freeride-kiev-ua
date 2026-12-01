@@ -82,6 +82,10 @@ function fr_ap_webhook( WP_REST_Request $req ): WP_REST_Response {
 
 	fr_ap_webhook_apply( $type, $body['data'], (string) ( $body['occurredAt'] ?? '' ) );
 
+	// Хто ще хоче знати про зміну в календарі — слухає цю дію. Звірка
+	// її не кличе: вона переграє старі зміни, а не повідомляє про нові.
+	do_action( 'fr_ap_event', $type, $body['data'] );
+
 	// Будь-яка зміна в календарі міняє вільні години — з якого б боку
 	// її не внесли. Кеш слотів скидаємо завжди.
 	fr_ap_slots_forget();

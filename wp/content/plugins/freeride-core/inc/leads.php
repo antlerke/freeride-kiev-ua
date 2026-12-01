@@ -67,9 +67,9 @@ add_action( 'manage_' . FR_LEAD . '_posts_custom_column', static function ( stri
 			echo esc_html( wp_trim_words( (string) get_post_meta( $id, 'message', true ), 14 ) );
 			break;
 		case 'fr_sent':
-			echo get_post_meta( $id, 'mail_sent', true )
-				? '<span title="Лист надіслано">✓</span>'
-				: '<span style="color:#b32d2e" title="Лист не пішов — заявку видно лише тут">не пішла</span>';
+			echo get_post_meta( $id, 'sent', true )
+				? '<span title="У чат школи надіслано">✓</span>'
+				: '<span style="color:#b32d2e" title="У Telegram не пішло — заявку видно лише тут">не пішла</span>';
 			break;
 	}
 }, 10, 2 );
@@ -124,22 +124,15 @@ function fr_handle_lead(): void {
 	update_post_meta( $id, 'message', $message );
 	update_post_meta( $id, 'source', esc_url_raw( $back ) );
 
-	$to = (string) ( get_field( 'form_recipient', 'option' ) ?: get_option( 'admin_email' ) );
-	$ok = wp_mail(
-		$to,
-		'Заявка з сайту: ' . ( $name ?: 'без імені' ),
-		implode( "\n", array_filter( [
-			'Імʼя: ' . ( $name ?: '—' ),
-			'Телефон: ' . $phone,
-			$topic ? 'Тема: ' . $topic : '',
-			$message ? "Повідомлення:\n" . $message : '',
-			'',
-			'Сторінка: ' . $back,
-			'У адмінці: ' . admin_url( 'post.php?post=' . $id . '&action=edit' ),
-		] ) ),
-		[ 'Content-Type: text/plain; charset=UTF-8' ]
-	);
-	update_post_meta( $id, 'mail_sent', $ok ? '1' : '' );
+	$ok = fr_tg_lead( [
+		'name'    => $name,
+		'phone'   => $phone,
+		'topic'   => $topic,
+		'message' => $message,
+		'source'  => $back,
+		'admin'   => admin_url( 'post.php?post=' . $id . '&action=edit' ),
+	] );
+	update_post_meta( $id, 'sent', $ok ? '1' : '' );
 
 	wp_safe_redirect( add_query_arg( 'fr', 'ok', $back ) . '#form' );
 	exit;

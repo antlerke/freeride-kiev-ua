@@ -39,6 +39,11 @@ services:
       # браузер говорить лише з нашими ендпоінтами /wp-json/freeride/v1.
       FR_APPOINTER_KEY: ${APPOINTER_API_KEY:-}
       FR_APPOINTER_WEBHOOK_SECRET: ${APPOINTER_WEBHOOK_SECRET:-}
+      # Бот, що пише про заявки й записи в груповий чат школи.
+      # Пошти в проєкті немає: SMTP у школи не налаштований, а Appointer
+      # про новий запис нікого, крім клієнта, не повідомляє.
+      FR_TG_BOT_TOKEN: ${TG_BOT_TOKEN:-}
+      FR_TG_CHAT_ID: ${TG_CHAT_ID:-}
       WORDPRESS_CONFIG_EXTRA: |
         /* Адреса сайту приходить з оточення: за проксі WordPress сам її
            не вгадає й почне переписувати посилання на внутрішні. */
@@ -75,6 +80,11 @@ services:
       # Тим самим ключем користується wp-cli: ним запускається звірка з CRM
       FR_APPOINTER_KEY: ${APPOINTER_API_KEY:-}
       FR_APPOINTER_WEBHOOK_SECRET: ${APPOINTER_WEBHOOK_SECRET:-}
+      # Бот, що пише про заявки й записи в груповий чат школи.
+      # Пошти в проєкті немає: SMTP у школи не налаштований, а Appointer
+      # про новий запис нікого, крім клієнта, не повідомляє.
+      FR_TG_BOT_TOKEN: ${TG_BOT_TOKEN:-}
+      FR_TG_CHAT_ID: ${TG_CHAT_ID:-}
       HOME: /tmp
     volumes:
       - wp:/var/www/html
