@@ -40,8 +40,9 @@ services:
       FR_APPOINTER_KEY: ${APPOINTER_API_KEY:-}
       FR_APPOINTER_WEBHOOK_SECRET: ${APPOINTER_WEBHOOK_SECRET:-}
       # Бот, що пише про заявки й записи в груповий чат школи.
-      # Пошти в проєкті немає: SMTP у школи не налаштований, а Appointer
-      # про новий запис нікого, крім клієнта, не повідомляє.
+      # Пошти немає: SMTP у школи не налаштований, а Appointer пише про
+      # новий запис лише призначеному інструкторові особисто.
+      # Бот має бути окремий від того, що стоїть в Appointer.
       FR_TG_BOT_TOKEN: ${TG_BOT_TOKEN:-}
       FR_TG_CHAT_ID: ${TG_CHAT_ID:-}
       WORDPRESS_CONFIG_EXTRA: |
@@ -81,8 +82,9 @@ services:
       FR_APPOINTER_KEY: ${APPOINTER_API_KEY:-}
       FR_APPOINTER_WEBHOOK_SECRET: ${APPOINTER_WEBHOOK_SECRET:-}
       # Бот, що пише про заявки й записи в груповий чат школи.
-      # Пошти в проєкті немає: SMTP у школи не налаштований, а Appointer
-      # про новий запис нікого, крім клієнта, не повідомляє.
+      # Пошти немає: SMTP у школи не налаштований, а Appointer пише про
+      # новий запис лише призначеному інструкторові особисто.
+      # Бот має бути окремий від того, що стоїть в Appointer.
       FR_TG_BOT_TOKEN: ${TG_BOT_TOKEN:-}
       FR_TG_CHAT_ID: ${TG_CHAT_ID:-}
       HOME: /tmp
