@@ -449,8 +449,16 @@ function fr_ap_refresh_ratings(): array {
 add_action( 'fr_ap_ratings_refresh', 'fr_ap_refresh_ratings' );
 
 add_action( 'init', static function (): void {
-	if ( ! wp_next_scheduled( 'fr_ap_ratings_refresh' ) ) {
-		wp_schedule_event( time() + 60, 'hourly', 'fr_ap_ratings_refresh' );
+	// Раз на чверть години, а не раз на годину: між «клієнт лишив
+	// відгук» і «відгук видно на сайті» не повинно бути години
+	// мовчання — ані під час тестування, ані потім.
+	$next = wp_get_scheduled_event( 'fr_ap_ratings_refresh' );
+	if ( $next && 'fr_quarter_hour' !== ( $next->schedule ?? '' ) ) {
+		wp_clear_scheduled_hook( 'fr_ap_ratings_refresh' );   // лишилося з години
+		$next = false;
+	}
+	if ( ! $next ) {
+		wp_schedule_event( time() + 60, 'fr_quarter_hour', 'fr_ap_ratings_refresh' );
 	}
 } );
 
