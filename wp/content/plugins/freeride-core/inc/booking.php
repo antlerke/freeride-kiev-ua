@@ -138,6 +138,29 @@ function fr_booking_slots_route( WP_REST_Request $req ): WP_REST_Response {
 	$to    = fr_ap_now()->modify( '+' . fr_booking_horizon() . ' days' )->format( 'Y-m-d' );
 	$slots = fr_ap_slots( $from, $to, $service['duration'] );
 
+	// У CRM лишаються всі заведені співробітники, зокрема тестові.
+	// Записують із сайту лише тих, у кого є опублікована сторінка
+	// інструктора. Чистимо саме години, а не лише підписи: якщо о 14:00
+	// вільний тільки хтось зайвий, цієї години взагалі не має бути —
+	// інакше людина вибере час, якого для неї немає.
+	$bookable = fr_ap_bookable();
+	foreach ( $slots as $day => $hours ) {
+		foreach ( $hours as $hh => $ids ) {
+			$ids = array_values( array_filter(
+				array_map( 'intval', (array) $ids ),
+				static fn( int $id ): bool => isset( $bookable[ $id ] )
+			) );
+			if ( $ids ) {
+				$slots[ $day ][ $hh ] = $ids;
+			} else {
+				unset( $slots[ $day ][ $hh ] );
+			}
+		}
+		if ( ! $slots[ $day ] ) {
+			unset( $slots[ $day ] );
+		}
+	}
+
 	// У відповідь ідуть лише ті, хто справді має вільні години. Власницький
 	// акаунт компанії теж значиться співробітником, але графіка в нього
 	// немає — і віддавати його ім'я назовні ні до чого.
@@ -291,6 +314,16 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 		// Перевірка слоту без кешу — під замком і за мить до створення.
 		$fresh = fr_ap_slots( $date, $date, $service['duration'], true );
 		$free  = $fresh[ $date ][ $time ] ?? [];
+
+		// Той самий відбір, що й у списку вільних годин. Без нього
+		// запит в обхід форми записав би до інструктора, якого сайт
+		// нікому не показує.
+		$bookable = fr_ap_bookable();
+		$free     = array_values( array_filter(
+			array_map( 'intval', (array) $free ),
+			static fn( int $id ): bool => isset( $bookable[ $id ] )
+		) );
+
 		if ( ! $free ) {
 			// Сюди ж потрапляє підроблений час: минуле, ніч, вихідний.
 			// Список вільних годин — єдине джерело правди про те, що можна.

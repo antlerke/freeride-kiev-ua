@@ -168,6 +168,38 @@ function fr_ap_instructors( bool $fresh = false ): array {
 }
 
 /**
+ * Хто справді приймає записи з сайту.
+ *
+ * У CRM лишаються всі, кого там завели, — зокрема тестові інструктори,
+ * яких просили не видаляти. Але сайт має пропонувати лише тих, у кого
+ * є опублікована сторінка: це видима, керована з адмінки відповідь на
+ * питання «хто у нас працює», і вона сама тримається в парі зі
+ * сторінкою «Команда».
+ *
+ * Якщо жодної пари не знайшлося — віддаємо всіх із CRM. Порожній
+ * список означав би «записатися нема до кого», а тиха відмова в записі
+ * гірша за зайвого інструктора у списку.
+ */
+function fr_ap_bookable( bool $fresh = false ): array {
+	$all = fr_ap_instructors( $fresh );
+
+	$allowed = [];
+	foreach ( get_posts( [
+		'post_type'   => FR_MATE,
+		'post_status' => 'publish',
+		'numberposts' => -1,
+		'fields'      => 'ids',
+	] ) as $mid ) {
+		$apid = (int) get_field( 'appointer_id', $mid );
+		if ( $apid && isset( $all[ $apid ] ) ) {
+			$allowed[ $apid ] = $all[ $apid ];
+		}
+	}
+
+	return apply_filters( 'fr_ap_bookable', $allowed ?: $all, $all );
+}
+
+/**
  * Вільні години.
  *
  * Беремо робочі інтервали з графіка, ріжемо їх кроком у тривалість заняття
