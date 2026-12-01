@@ -448,6 +448,56 @@ function fr_ap_refresh_ratings(): array {
 
 add_action( 'fr_ap_ratings_refresh', 'fr_ap_refresh_ratings' );
 
+/**
+ * Хто з інструкторів узагалі має робочий графік.
+ *
+ * Потрібне не для запису — там правда береться з вільних годин, —
+ * а для сторінки інструктора: пропонувати «Записатися до Руслана»
+ * тому, у кого графіка немає, означає вести людину в глухий кут.
+ *
+ * Читаємо лише збережений список: сторінка не має права чекати на
+ * чужий сервер. Поки список не зібрано, вважаємо, що онлайн-запису
+ * немає ні в кого — так найгірше, що станеться, це загальна кнопка
+ * замість іменної, а не обіцянка години, якої не існує.
+ */
+function fr_ap_scheduled(): array {
+	$v = get_option( 'fr_ap_scheduled' );
+	return is_array( $v ) ? array_map( 'intval', $v ) : [];
+}
+
+function fr_ap_takes_booking( int $companyUserId ): bool {
+	return $companyUserId && in_array( $companyUserId, fr_ap_scheduled(), true );
+}
+
+/** Ходить у мережу — тільки за розкладом, поряд з оцінками. */
+function fr_ap_refresh_scheduled(): array {
+	$from = fr_ap_now();
+	$to   = $from->modify( '+' . ( function_exists( 'fr_booking_horizon' ) ? fr_booking_horizon() : 45 ) . ' days' );
+
+	$sched = fr_ap( 'GET', '/company-user-schedules', null, [
+		'from' => $from->format( 'c' ),
+		'to'   => $to->format( 'c' ),
+	] );
+	if ( is_wp_error( $sched ) ) {
+		return fr_ap_scheduled();   // лишаємо вчорашній список, а не порожній
+	}
+
+	$ids = [];
+	foreach ( (array) $sched as $iv ) {
+		$uid = (int) ( $iv['companyUserId'] ?? 0 );
+		if ( $uid ) {
+			$ids[ $uid ] = true;
+		}
+	}
+	$ids = array_keys( $ids );
+	sort( $ids );
+
+	update_option( 'fr_ap_scheduled', $ids, false );
+	return $ids;
+}
+
+add_action( 'fr_ap_ratings_refresh', 'fr_ap_refresh_scheduled' );
+
 add_action( 'init', static function (): void {
 	// Раз на чверть години, а не раз на годину: між «клієнт лишив
 	// відгук» і «відгук видно на сайті» не повинно бути години

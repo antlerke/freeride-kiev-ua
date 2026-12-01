@@ -27,8 +27,15 @@ while ( have_posts() ) :
 	// Кнопка веде на пробний урок із уже обраним інструктором:
 	// людина прийшла по конкретну людину, не треба змушувати її шукати
 	// це саме імʼя ще раз у списку.
+	// Іменна кнопка — лише тому, у кого справді є робочий графік.
+	// Інструктор може бути в команді й на сайті, але поки не брати
+	// записів (нові, відпустка): тоді кнопка загальна, бо «Записатися
+	// до Руслана» привело б на форму з порожнім календарем.
 	$trial = get_posts( [ 'post_type' => FR_COURSE, 'name' => 'probnyj', 'numberposts' => 1 ] );
-	$book  = $trial ? add_query_arg( 'instructor', $apid, (string) get_permalink( $trial[0] ) ) . '#booking' : '';
+	$own_book = $trial && function_exists( 'fr_ap_takes_booking' ) && fr_ap_takes_booking( $apid );
+	$book  = $own_book
+		? add_query_arg( 'instructor', $apid, (string) get_permalink( $trial[0] ) ) . '#booking'
+		: ( function_exists( 'fr_booking_url' ) ? fr_booking_url() : '' );
 	?>
 	<section class="hero hero-page">
 		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
@@ -90,7 +97,7 @@ while ( have_posts() ) :
 			<p class="mate-cta">
 				<a class="btn btn-go btn-xl" href="<?php echo esc_url( $book ); ?>">
 					<?php echo fr_icon( 'i-cal', 21 ); ?>
-					<span><b><?php echo esc_html( $gen ? 'Записатися до ' . $gen : 'Записатися на заняття' ); ?></b></span>
+					<span><b><?php echo esc_html( $own_book && $gen ? 'Записатися до ' . $gen : 'Записатися на заняття' ); ?></b></span>
 					<?php echo fr_icon( 'i-arrow', 20 ); ?>
 				</a>
 			</p>
