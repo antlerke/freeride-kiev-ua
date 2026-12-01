@@ -74,6 +74,20 @@
   font-weight: 700; font-size: 15px;
 }
 
+/* Вибір програми. Та сама мова, що й дні з годинами: ряд кнопок,
+   обрана підсвічена. Переносимо рядками, а не ховаємо в прокрутку —
+   програм п'ять, вони мають бути видні всі одразу. */
+.bk-courses { display: flex; flex-wrap: wrap; gap: 8px; }
+.bk-course {
+  padding: 9px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--ground); color: var(--ink); font: inherit; font-size: 14px;
+  font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.bk-course:hover { border-color: var(--accent-mid); }
+.bk-course.is-on {
+  background: var(--accent-soft); border-color: var(--accent-mid); color: var(--accent-ink);
+}
+
 .bk-done { text-align: center; padding: 10px 0 4px; }
 .bk-done-ic { margin: 0 0 8px; color: var(--accent-mid); }
 .bk-done-h { margin: 0 0 6px; font-size: 22px; }

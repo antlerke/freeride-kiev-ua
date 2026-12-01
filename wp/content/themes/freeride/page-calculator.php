@@ -101,7 +101,12 @@ get_header();
         </p>
       </div>
 
-      <a class="btn btn-go btn-xl calc-cta" id="calc-cta" href="#final">
+      <?php // Кнопка веде на сторінку запису з уже обраною програмою:
+            // людина щойно зібрала свій курс, і повторювати вибір
+            // у формі було б знущанням. ?>
+      <a class="btn btn-go btn-xl calc-cta" id="calc-cta"
+         data-book="<?php echo esc_url( fr_booking_url() ); ?>"
+         href="<?php echo esc_url( fr_booking_url() ); ?>">
         <svg width="21" height="21" viewBox="0 0 24 24"><use href="#i-cal"/></svg>
         <span><b id="cta-label">Записатися на курс</b></span>
         <svg width="20" height="20" viewBox="0 0 20 20"><use href="#i-arrow"/></svg></a>

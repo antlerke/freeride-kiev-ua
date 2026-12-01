@@ -13,12 +13,23 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 $title = (string) ( $args['title'] ?? 'Записатися на заняття' );
 $intro = (string) ( $args['intro'] ?? 'Виберіть день і час — інструктор чекатиме.' );
+
+// Курс, який записують. На сторінці курсу він заданий і не міняється;
+// на спільній сторінці запису — порожній, і тоді форма сама малює
+// вибір програми з того, що віддав ендпоінт.
+$course = (string) ( $args['course'] ?? '' );
+if ( '' === $course && isset( $_GET['course'] ) ) {
+	$course = sanitize_title( wp_unslash( (string) $_GET['course'] ) );
+}
+$fixed = ! empty( $args['course'] );
 $c     = function_exists( 'fr_contacts' ) ? fr_contacts() : [ 'phone' => '', 'phone_raw' => '' ];
 ?>
 <div class="bk" id="booking"
 	data-slots="<?php echo esc_url( rest_url( 'freeride/v1/booking/slots' ) ); ?>"
 	data-book="<?php echo esc_url( rest_url( 'freeride/v1/booking' ) ); ?>"
 	data-nonce="<?php echo esc_attr( wp_create_nonce( 'fr_booking' ) ); ?>"
+	data-course="<?php echo esc_attr( $course ); ?>"
+	data-fixed="<?php echo $fixed ? '1' : ''; ?>"
 	data-opened="<?php echo esc_attr( (string) time() ); ?>">
 
 	<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span><?php echo esc_html( $title ); ?></h2>
@@ -40,6 +51,13 @@ $c     = function_exists( 'fr_contacts' ) ? fr_contacts() : [ 'phone' => '', 'ph
 	</noscript>
 
 	<div class="bk-body" hidden>
+		<?php // Вибір програми малює скрипт із того, що віддав ендпоінт:
+		      // список курсів і їхні послуги живуть у CRM, не в розмітці. ?>
+		<div class="bk-step bk-step-course" hidden>
+			<b class="bk-lbl"><?php echo fr_icon( 'i-cap', 18 ); ?> Яка програма</b>
+			<div class="bk-courses" role="tablist" aria-label="Програми"></div>
+		</div>
+
 		<div class="bk-step">
 			<b class="bk-lbl"><?php echo fr_icon( 'i-cal', 18 ); ?> Коли вам зручно</b>
 			<div class="bk-days" role="tablist" aria-label="Дні"></div>

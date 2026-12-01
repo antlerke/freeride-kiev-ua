@@ -153,9 +153,18 @@ function fr_booking_course(): string {
 	return (string) apply_filters( 'fr_booking_course_slug', 'probnyj' );
 }
 
+/**
+ * Чи записують цей курс онлайн.
+ *
+ * Раніше це був один пробний урок: він рівно година календаря, а решта
+ * курсів — пакети на 5–20 годин. Тепер кожному курсу відповідає своя
+ * послуга в Appointer, і бронюється ПЕРШЕ заняття; решту ставить
+ * інструктор. Ознака одна — чи прив'язана послуга.
+ */
 function fr_is_bookable_course( int $id ): bool {
 	return FR_COURSE === get_post_type( $id )
-		&& fr_booking_course() === get_post_field( 'post_name', $id );
+		&& function_exists( 'fr_course_service' )
+		&& fr_course_service( $id ) > 0;
 }
 
 /**

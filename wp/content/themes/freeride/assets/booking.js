@@ -22,6 +22,14 @@
   var chosen = root.querySelector('.bk-chosen');
   var errBox = root.querySelector('.bk-err');
 
+  var courseS = root.querySelector('.bk-step-course');
+  var courseB = root.querySelector('.bk-courses');
+
+  // Курс, який записують. На сторінці курсу він заданий розміткою
+  // і не міняється; на спільній сторінці запису людина обирає сама.
+  var course = root.dataset.course || '';
+  var fixed  = !!root.dataset.fixed;
+
   var DATA = null;                                   // відповідь сервера
   var pick = { date: null, time: null, who: null };
   var want = null;      // день, на якому треба лишитися після оновлення
@@ -84,7 +92,8 @@
     // Відповідь про вільні години кешується на хвилину — і це правильно,
     // поки нічого не сталося. Але після «годину зайняли» саме кеш і
     // показав би ту саму зайняту годину, тож тут питаємо навпростець.
-    fetch(root.dataset.slots, {
+    var url = root.dataset.slots + (course ? '?course=' + encodeURIComponent(course) : '');
+    fetch(url, {
       cache: keep ? 'no-store' : 'default',
       headers: { Accept: 'application/json' }
     })
@@ -92,11 +101,34 @@
       .then(function (d) {
         if (!d || !d.ok || !d.days || !Object.keys(d.days).length) return fail();
         DATA = d;
+        course = d.course || course;
+        renderCourses();
         renderDays();
         show(wait, false);
         show(body, true);
       })
       .catch(fail);
+  }
+
+  /* Вибір програми. На сторінці курсу його немає: там курс один
+     і заданий заздалегідь. На спільній сторінці запису показуємо
+     все, що школа записує онлайн. */
+  function renderCourses() {
+    var list = DATA.courses || [];
+    if (fixed || list.length < 2) return show(courseS, false);
+
+    courseB.innerHTML = '';
+    list.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bk-course' + (c.slug === course ? ' is-on' : '');
+      b.dataset.course = c.slug;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', c.slug === course ? 'true' : 'false');
+      b.textContent = c.title;
+      courseB.appendChild(b);
+    });
+    show(courseS, true);
   }
 
   /* Години обраного дня з урахуванням фільтра по інструктору. */
@@ -188,7 +220,8 @@
     var who = pick.who ? (DATA.instructors[pick.who] || 'інструктор')
                        : 'будь-хто з вільних інструкторів';
     var price = DATA.service.price ? ', ' + DATA.service.price + ' грн' : '';
-    chosen.textContent = dayLabel(pick.date).toLowerCase() + ', ' + dayNum(pick.date) +
+    var what = DATA.service.name ? DATA.service.name + ': ' : '';
+    chosen.textContent = what + dayLabel(pick.date).toLowerCase() + ', ' + dayNum(pick.date) +
                          ' о ' + pick.time + ' — ' + who + price;
   }
 
@@ -246,6 +279,22 @@
     if (!e.target.closest('.bk-all')) return;
     only = 0;
     load(pick.date, false);
+  });
+
+  courseB.addEventListener('click', function (e) {
+    var b = e.target.closest('.bk-course');
+    if (!b || b.dataset.course === course) return;
+    course = b.dataset.course;
+    // Ціна й послуга приходять із сервера, тож беремо години наново:
+    // підставляти чужу ціну на клієнті означало б показати не те,
+    // що потім потрапить у CRM.
+    pick = { date: null, time: null, who: null };
+    show(timeS, false);
+    show(whoS, false);
+    show(form, false);
+    show(done, false);
+    show(errBox, false);
+    load();
   });
 
   daysB.addEventListener('click', function (e) {

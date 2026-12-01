@@ -125,7 +125,33 @@ function fr_booking_horizon(): int {
 
 function fr_booking_slots_route( WP_REST_Request $req ): WP_REST_Response {
 	$services = fr_ap_services();
-	$service  = $services ? reset( $services ) : null;
+
+	// Який курс записують. Слаг, а не номер послуги: номер — це чужий
+	// ідентифікатор, і підставити в адресу можна будь-який. Слаг ми
+	// звіряємо зі своїм списком, тож обрати можна лише те, що сайт
+	// справді пропонує.
+	$course  = sanitize_title( (string) $req->get_param( 'course' ) );
+	$known   = fr_bookable_courses();
+	$pid     = $known[ $course ]['service'] ?? 0;
+	$service = $pid ? ( $services[ $pid ] ?? null ) : null;
+
+	// Курс не назвали або його послуга зникла з CRM — беремо перший
+	// курс зі списку, щоб форма не лишалася порожньою.
+	if ( ! $service ) {
+		foreach ( $known as $slug => $c ) {
+			if ( isset( $services[ $c['service'] ] ) ) {
+				$service = $services[ $c['service'] ];
+				// Віддаємо слаг, який справді взяли: інакше форма не
+				// знає, яку програму підсвітити, і людина бачить ціну
+				// без назви.
+				$course  = $slug;
+				break;
+			}
+		}
+	}
+	if ( ! $service ) {
+		$service = $services ? reset( $services ) : null;
+	}
 
 	if ( ! $service ) {
 		// CRM недоступна — форма покаже телефон замість календаря.
@@ -194,6 +220,11 @@ function fr_booking_slots_route( WP_REST_Request $req ): WP_REST_Response {
 	$r = new WP_REST_Response( [
 		'ok'          => true,
 		'service'     => $service,
+		'course'      => $course && isset( $known[ $course ] ) ? $course : '',
+		'courses'     => array_values( array_map(
+			static fn( array $c ): array => [ 'slug' => $c['slug'], 'title' => $c['title'] ],
+			$known
+		) ),
 		'instructors' => $people,
 		'days'        => $slots,
 	], 200 );
@@ -286,6 +317,15 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 	if ( ! isset( $services[ $pid ] ) ) {
 		return fr_booking_err( 'service', 'Такої послуги немає.' );
 	}
+
+	// Записати можна лише на те, що сайт пропонує. У CRM послуг може
+	// бути більше — заведені для кабінету, старі, тимчасові; через
+	// форму вони недосяжні.
+	$allowed = array_column( fr_bookable_courses(), 'service' );
+	if ( $allowed && ! in_array( $pid, array_map( 'intval', $allowed ), true ) ) {
+		return fr_booking_err( 'service', 'На цю програму не записують онлайн.' );
+	}
+
 	$service = $services[ $pid ];
 
 	$limit = fr_booking_rate_ok( $phone );

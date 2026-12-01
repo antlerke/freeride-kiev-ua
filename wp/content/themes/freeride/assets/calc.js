@@ -271,6 +271,15 @@
       ? (r.course.cta || 'Записатися на заняття')
       : 'Записатися на курс';
 
+    /* Несемо обрану програму у форму запису. Для власної збірки курсу
+       немає — тоді просто сторінка запису, там людина обере сама. */
+    var base = cta.dataset.book || '';
+    if (base) {
+      cta.href = base + (!isC && r.course && r.course.id
+        ? (base.indexOf('?') === -1 ? '?' : '&') + 'course=' + encodeURIComponent(r.course.id)
+        : '');
+    }
+
     var up = el('#upsell');
     up.hidden = !r.upsell;
     if (r.upsell) {
