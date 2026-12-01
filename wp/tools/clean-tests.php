@@ -6,7 +6,7 @@
  * як і seed.php. Без аргументу yes лише показує, що буде вилучено.
  *
  *   docker compose exec -T cli wp --allow-root eval-file /tmp/clean-tests.php
- *   ... eval-file /tmp/clean-tests.php --yes
+ *   ... eval-file /tmp/clean-tests.php yes
  *
  * Чіпає тільки те, що породило тестування:
  *   fr_booking — усі локальні записи (справжніх ще не було);
