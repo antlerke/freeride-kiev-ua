@@ -68,6 +68,11 @@ add_action( 'acf/init', static function (): void {
 				'instructions' => 'Піксель зі старого сайту — 175771770858474. Його можна перенести, він досі чинний.',
 			],
 			[
+				'key' => 'field_fr_clarity', 'name' => 'clarity_id', 'label' => 'Microsoft Clarity',
+				'type' => 'text', 'placeholder' => 'zmbq5joccq',
+				'instructions' => 'Записи сесій і теплові карти. Ідентифікатор проєкту — у Clarity, Settings → Setup.',
+			],
+			[
 				'key' => 'field_fr_gsc', 'name' => 'gsc_verify', 'label' => 'Google Search Console',
 				'type' => 'text',
 				'instructions' => 'Лише значення content з мета-теґа перевірки. Якщо домен підтверджено через DNS, поле не потрібне.',
@@ -127,6 +132,16 @@ add_action( 'wp_head', static function (): void {
 		);
 	}
 
+	// Clarity вантажимо й поруч із GTM: його зазвичай не заводять тегом,
+	// а ставлять прямо в код — так радить і сама Microsoft.
+	$clarity = fr_an( 'clarity_id' );
+	if ( '' !== $clarity ) {
+		printf(
+			"<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script','%s');</script>\n",
+			esc_js( $clarity )
+		);
+	}
+
 	if ( '' !== $pixel && '' === $gtm ) {
 		printf(
 			"<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','%s');fbq('track','PageView');</script>\n",
@@ -171,9 +186,10 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 	);
 
 	wp_add_inline_script( 'fr-analytics', 'window.FR_AN=' . wp_json_encode( [
-		'gtm'   => '' !== fr_an( 'gtm_id' ),
-		'ga4'   => '' !== fr_an( 'ga4_id' ),
-		'pixel' => '' !== fr_an( 'meta_pixel_id' ),
+		'gtm'     => '' !== fr_an( 'gtm_id' ),
+		'ga4'     => '' !== fr_an( 'ga4_id' ),
+		'pixel'   => '' !== fr_an( 'meta_pixel_id' ),
+		'clarity' => '' !== fr_an( 'clarity_id' ),
 	] ) . ';', 'before' );
 
 	// Перегляд курсу — єдина подія, яку знає сервер, а не браузер.

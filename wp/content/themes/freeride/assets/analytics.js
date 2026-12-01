@@ -32,6 +32,13 @@
 		if (!on.gtm && on.ga4 && typeof window.gtag === 'function') {
 			window.gtag('event', name, params);
 		}
+		// Clarity: подія лишає мітку на записі сесії, і потім у їхньому
+		// інтерфейсі можна подивитися саме ті візити, де людина почала
+		// запис і не завершила. Воно не залежить від GTM.
+		if (on.clarity && typeof window.clarity === 'function') {
+			window.clarity('event', name);
+		}
+
 		if (!on.gtm && on.pixel && typeof window.fbq === 'function') {
 			if (META[name]) {
 				window.fbq('track', META[name], params);
