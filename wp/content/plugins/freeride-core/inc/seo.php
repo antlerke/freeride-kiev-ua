@@ -193,7 +193,9 @@ function fr_seo_mate_desc( int $id ): string {
 
 	return get_the_title( $id ) . ', ' . fr_seo_role( $id ) . ' у мотошколі FreeRide.'
 		. ( '' !== $exp ? ' ' . rtrim( $exp, '.' ) . '.' : '' )
-		. ' Відгуки учнів і запис на заняття онлайн.';
+		// Не «відгуки учнів»: у нового інструктора їх ще немає,
+		// і опис обіцяв би те, чого на сторінці не буде.
+		. ' Досвід, спеціалізація та запис на заняття онлайн.';
 }
 
 /**
@@ -277,7 +279,10 @@ function fr_seo_course_title( int $id ): string {
 }
 
 function fr_seo_mate_title( int $id ): string {
-	return get_the_title( $id ) . ' — ' . fr_seo_role( $id ) . ' | Мотошкола FreeRide';
+	// Коротка назва бренду навмисно: «Костянтин Колот — засновник
+	// і головний інструктор | Мотошкола FreeRide» — це 70 символів,
+	// а Google показує близько шістдесяти.
+	return get_the_title( $id ) . ' — ' . fr_seo_role( $id ) . ' | FreeRide';
 }
 
 /**
