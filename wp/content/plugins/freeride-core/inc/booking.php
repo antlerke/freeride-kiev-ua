@@ -222,7 +222,12 @@ function fr_booking_slots_route( WP_REST_Request $req ): WP_REST_Response {
 		'service'     => $service,
 		'course'      => $course && isset( $known[ $course ] ) ? $course : '',
 		'courses'     => array_values( array_map(
-			static fn( array $c ): array => [ 'slug' => $c['slug'], 'title' => $c['title'] ],
+			static fn( array $c ): array => [
+				'slug'  => $c['slug'],
+				'code'  => $c['code'],
+				'title' => $c['title'],
+				'hours' => $c['hours'],
+			],
 			$known
 		) ),
 		'instructors' => $people,

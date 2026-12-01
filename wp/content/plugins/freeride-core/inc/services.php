@@ -57,6 +57,12 @@ function fr_bookable_courses(): array {
 				'id'      => $p->ID,
 				'slug'    => $p->post_name,
 				'title'   => get_the_title( $p ),
+				// Код курсу — те саме, що написано в каталозі й у
+				// заголовку сторінки курсу (STARTER, ADVANCED…). Форма
+				// підписує програми ним, щоб людина, яка прийшла з
+				// каталогу, побачила знайоме слово, а не друге ім'я.
+				'code'    => (string) get_field( 'code', $p->ID ),
+				'hours'   => function_exists( 'fr_course_hours' ) ? (int) fr_course_hours( $p->ID ) : 0,
 				'service' => $pid,
 			];
 		}

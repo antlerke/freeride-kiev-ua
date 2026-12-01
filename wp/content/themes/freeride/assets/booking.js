@@ -110,6 +110,31 @@
       .catch(fail);
   }
 
+  /* Програма, яку записують, серед тих, що віддав сервер. Потрібна і
+     для підписів, і для вибору: курс один і той самий об'єкт. */
+  function current() {
+    var list = DATA.courses || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].slug === course) return list[i];
+    }
+    return null;
+  }
+
+  /* Як курс називається в підписах. У каталозі й у заголовку сторінки
+     курсу написано код — STARTER, ADVANCED. Форма пише те саме слово:
+     людина приходить сюди з каталогу, і друге ім'я для тієї ж програми
+     змусило б її здогадуватися, чи то взагалі той курс. */
+  function courseName(c) {
+    if (!c) return DATA.service && DATA.service.name ? DATA.service.name : '';
+    return c.code || c.title;
+  }
+
+  function hoursWord(n) {
+    if (n % 10 === 1 && n % 100 !== 11) return 'година';
+    if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return 'години';
+    return 'годин';
+  }
+
   /* Вибір програми. На сторінці курсу його немає: там курс один
      і заданий заздалегідь. На спільній сторінці запису показуємо
      все, що школа записує онлайн. */
@@ -125,7 +150,18 @@
       b.dataset.course = c.slug;
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', c.slug === course ? 'true' : 'false');
-      b.textContent = c.title;
+      // Код великим, українська назва підписом — так само, як у
+      // картці курсу в каталозі. Через textContent, а не innerHTML:
+      // назви приходять із CRM і бази, вставляти їх як розмітку не
+      // можна навіть зі своєї адмінки.
+      var code = document.createElement('b');
+      code.textContent = c.code || c.title;
+      b.appendChild(code);
+      if (c.code && c.title) {
+        var sub = document.createElement('s');
+        sub.textContent = c.hours ? c.title + ', ' + c.hours + ' ' + hoursWord(c.hours) : c.title;
+        b.appendChild(sub);
+      }
       courseB.appendChild(b);
     });
     show(courseS, true);
@@ -215,14 +251,20 @@
   }
 
   /* Підпис обраного. Нуль у pick.who означає «будь-хто вільний» —
-     кого саме поставити, вирішить сервер у мить запису. */
+     кого саме поставити, вирішить сервер у мить запису.
+
+     Суми тут немає навмисно (рішення замовника 2026-12-01): у картці
+     поряд із кнопкою «Записатися» вона читається як рахунок до
+     оплати, і людина думає, що просить гроші саме ця форма. Ціна
+     курсу стоїть на сторінці курсу й у каталозі, а оплата проходить
+     на місці — про це нижче окремий рядок. */
   function describe() {
     var who = pick.who ? (DATA.instructors[pick.who] || 'інструктор')
                        : 'будь-хто з вільних інструкторів';
-    var price = DATA.service.price ? ', ' + DATA.service.price + ' грн' : '';
-    var what = DATA.service.name ? DATA.service.name + ': ' : '';
-    chosen.textContent = what + dayLabel(pick.date).toLowerCase() + ', ' + dayNum(pick.date) +
-                         ' о ' + pick.time + ' — ' + who + price;
+    var name = courseName(current());
+    chosen.textContent = (name ? name + ': ' : '') +
+                         dayLabel(pick.date).toLowerCase() + ', ' + dayNum(pick.date) +
+                         ' о ' + pick.time + ' — ' + who;
   }
 
   /* Інструкторів показуємо лише тоді, коли на цю годину їх кілька.

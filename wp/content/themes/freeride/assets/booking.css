@@ -79,14 +79,22 @@
    програм п'ять, вони мають бути видні всі одразу. */
 .bk-courses { display: flex; flex-wrap: wrap; gap: 8px; }
 .bk-course {
+  display: flex; flex-direction: column; gap: 2px; text-align: left;
   padding: 9px 14px; border: 1px solid var(--line); border-radius: 12px;
-  background: var(--ground); color: var(--ink); font: inherit; font-size: 14px;
-  font-weight: 600; cursor: pointer; transition: border-color .15s, background .15s;
+  background: var(--ground); color: var(--ink); font: inherit;
+  cursor: pointer; transition: border-color .15s, background .15s;
+}
+/* Код курсу великим, українська назва підписом — той самий порядок,
+   що в картці каталогу: людина приходить звідти й шукає знайоме слово. */
+.bk-course b { font-size: 14px; font-weight: 800; letter-spacing: .04em; }
+.bk-course s {
+  text-decoration: none; font-size: 12px; font-weight: 500; color: var(--ink-2);
 }
 .bk-course:hover { border-color: var(--accent-mid); }
 .bk-course.is-on {
   background: var(--accent-soft); border-color: var(--accent-mid); color: var(--accent-ink);
 }
+.bk-course.is-on s { color: inherit; opacity: .75; }
 
 .bk-done { text-align: center; padding: 10px 0 4px; }
 .bk-done-ic { margin: 0 0 8px; color: var(--accent-mid); }
@@ -109,6 +117,11 @@
   .bk { padding: 20px 16px; }
   .bk-day { width: 84px; }
   .bk-times { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+  /* Два стовпці замість п'яти рядків: інакше вибір програми займає
+     пів екрана, і днів із годинами з-за нього не видно. */
+  .bk-courses { display: grid; grid-template-columns: 1fr 1fr; }
+  .bk-course { padding: 9px 12px; }
+  .bk-course s { font-size: 11.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
