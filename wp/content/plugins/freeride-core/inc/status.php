@@ -83,6 +83,16 @@ function fr_status_page(): void {
 		'Останнє надсилання в чат'  => fr_status_ago( (string) get_option( 'fr_tg_last_ok', '' ) ),
 		'Записів за тиждень'        => (string) $count( FR_BOOKING ),
 		'Заявок за тиждень'         => (string) $count( FR_LEAD ),
+
+		// Найчастіша помилка запуску: сайт переїхав на бойовий домен,
+		// а галочка «не індексувати» лишилася з тестової копії. Тоді
+		// Yoast прибирає canonical, а Google просто не заходить.
+		'Індексація пошуковиками'   => get_option( 'blog_public' )
+			? '<span style="color:#00855b">●</span> відкрито'
+			: '<span style="color:#b32d2e">●</span> <strong>закрито</strong>'
+				. ' <span style="color:#646970">— так і має бути на тестовій копії,'
+				. ' але на бойовому домені це треба увімкнути:'
+				. ' Налаштування → Читання</span>',
 	];
 
 	if ( '' !== $tg_err ) {
