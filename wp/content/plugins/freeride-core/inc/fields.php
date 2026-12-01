@@ -35,6 +35,20 @@ function fr_icon_choices(): array {
 	];
 }
 
+/**
+ * `viber://` у білому списку протоколів.
+ *
+ * WordPress пропускає лише свій перелік, і `esc_url` мовчки віддає
+ * порожній рядок для всього іншого. Через це посилання на Viber
+ * на всьому сайті виходило як `<a href="">` — тобто вело на ту саму
+ * сторінку. Без перевірки коду таке майже не помітно: іконка на місці,
+ * натискається, нічого не відбувається.
+ */
+add_filter( 'kses_allowed_protocols', static function ( array $protocols ): array {
+	$protocols[] = 'viber';
+	return $protocols;
+} );
+
 add_action( 'acf/init', static function (): void {
 	if ( ! function_exists( 'acf_add_local_field_group' ) ) {
 		return;
@@ -269,8 +283,8 @@ add_action( 'acf/init', static function (): void {
 		'title'    => 'Контакти',
 		'location' => [ [ [ 'param' => 'options_page', 'operator' => '==', 'value' => 'fr-contacts' ] ] ],
 		'fields'   => [
-			[ 'key' => 'field_fr_phone',  'name' => 'phone',  'label' => 'Телефон',        'type' => 'text', 'wrapper' => [ 'width' => 34 ], 'instructions' => 'Як показувати: +38 (067) 600 88 00' ],
-			[ 'key' => 'field_fr_tel',    'name' => 'phone_raw','label' => 'Телефон для tel:', 'type' => 'text', 'wrapper' => [ 'width' => 33 ], 'instructions' => 'Самі цифри з плюсом: +380676008800' ],
+			[ 'key' => 'field_fr_phone',  'name' => 'phone',  'label' => 'Телефон',        'type' => 'text', 'wrapper' => [ 'width' => 34 ], 'instructions' => 'Як показувати: +38 (099) 757-99-57' ],
+			[ 'key' => 'field_fr_tel',    'name' => 'phone_raw','label' => 'Телефон для tel:', 'type' => 'text', 'wrapper' => [ 'width' => 33 ], 'instructions' => 'Самі цифри з плюсом: +380997579957' ],
 			[ 'key' => 'field_fr_email',  'name' => 'email',  'label' => 'Пошта',          'type' => 'email','wrapper' => [ 'width' => 33 ] ],
 			[ 'key' => 'field_fr_addr',   'name' => 'address','label' => 'Адреса',         'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
 			[ 'key' => 'field_fr_hours',  'name' => 'hours',  'label' => 'Години роботи',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],

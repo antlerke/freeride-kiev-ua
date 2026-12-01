@@ -33,7 +33,7 @@
         'walker'         => new FR_Nav_Walker(),
       ] );
       ?>
-      <a class="btn btn-go hdr-cta" style="font-size: 15px; padding: 13px 20px" href="<?php echo esc_url( home_url( '/#final' ) ); ?>">
+      <a class="btn btn-go hdr-cta" style="font-size: 15px; padding: 13px 20px" href="<?php echo esc_url( fr_booking_url() ); ?>">
         <?php echo fr_icon( 'i-cal', 19 ); ?>Запис на урок</a>
     </div>
     <?php fr_lang_switcher(); ?>

@@ -86,17 +86,23 @@ update_field( 'archive_title', 'Програми навчання', 'option' );
 update_field( 'archive_intro', 'Чотири рівні — від перших метрів на майданчику до повного контролю в реальному міському русі. Мотоцикл, екіпірування, інструктор і паливо входять у вартість кожної програми.', 'option' );
 
 // ── Контакти ────────────────────────────────────────────────────────
-update_field( 'phone',     '+38 (067) 600 88 00', 'option' );
-update_field( 'phone_raw', '+380676008800', 'option' );
-update_field( 'email',     'info@freeride.kiev.ua', 'option' );
+// Телефон, месенджери й соцмережі взяті з ЖИВОГО старого сайту, а не
+// з макетів: це ті адреси, на які справді пишуть і дзвонять, і їх
+// шкода губити при переїзді. У макетах стояв інший номер
+// (+38 067 600 88 00) — він ніде не підтверджений, тож не беремо.
+// Той самий номер стоїть у картці Костянтина в Appointer.
+update_field( 'phone',     '+38 (099) 757-99-57', 'option' );
+update_field( 'phone_raw', '+380997579957', 'option' );
+update_field( 'email',     'freerideshkola@gmail.com', 'option' );
 update_field( 'address',   'Київ, район м. Лісова', 'option' );
 update_field( 'footer_about', 'Мотошкола в Києві. Вчимо керувати мотоциклом впевнено, безпечно та з задоволенням — від перших метрів на майданчику до реального міського руху.', 'option' );
 update_field( 'messengers', [
-	[ 'kind' => 'phone', 'url' => 'tel:+380676008800' ],
-	[ 'kind' => 'viber', 'url' => 'viber://chat?number=%2B380676008800' ],
-	[ 'kind' => 'wa',    'url' => 'https://wa.me/380676008800' ],
-	[ 'kind' => 'tg',    'url' => 'https://t.me/+380676008800' ],
-	[ 'kind' => 'mail',  'url' => 'mailto:info@freeride.kiev.ua' ],
+	[ 'kind' => 'phone', 'url' => 'tel:+380997579957' ],
+	[ 'kind' => 'viber', 'url' => 'viber://chat?number=%2B380997579957' ],
+	[ 'kind' => 'wa',    'url' => 'https://wa.me/380997579957' ],
+	// Не посилання на номер, а справжній обліковий запис школи.
+	[ 'kind' => 'tg',    'url' => 'https://t.me/freeridekyivua' ],
+	[ 'kind' => 'mail',  'url' => 'mailto:freerideshkola@gmail.com' ],
 ], 'option' );
 
 // ── Курси ───────────────────────────────────────────────────────────
@@ -389,7 +395,9 @@ WP_CLI::log( '  інструкторів: ' . count( $mates ) );
 // Посилання взяті з живого старого сайту, не вигадані.
 update_field( 'socials', [
 	[ 'kind' => 'ig', 'url' => 'https://www.instagram.com/freeridekievua/' ],
-	[ 'kind' => 'fb', 'url' => 'https://www.facebook.com/freeride.kiev.ua/' ],
+	// Саме kyiv, не kiev: посилання зі старого сайту веде сюди через
+	// 301, а freeride.kiev.ua сторінки не віддає взагалі.
+	[ 'kind' => 'fb', 'url' => 'https://www.facebook.com/freeride.kyiv.ua/' ],
 	[ 'kind' => 'yt', 'url' => 'https://www.youtube.com/channel/UCT4MeFFmHkUqWR6xDjjfBhg' ],
 ], 'option' );
 
@@ -733,7 +741,7 @@ update_option( 'wpseo_titles', $titles );
 
 $social = (array) get_option( 'wpseo_social', [] );
 $social = array_merge( $social, [
-	'facebook_site'    => 'https://www.facebook.com/freeride.kiev.ua/',
+	'facebook_site'    => 'https://www.facebook.com/freeride.kyiv.ua/',
 	'instagram_url'    => 'https://www.instagram.com/freeridekievua/',
 	'youtube_url'      => 'https://www.youtube.com/channel/UCT4MeFFmHkUqWR6xDjjfBhg',
 	'twitter_card_type' => 'summary_large_image',

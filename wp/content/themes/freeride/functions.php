@@ -119,6 +119,36 @@ add_action( 'wp_enqueue_scripts', static function (): void {
  * там розклад складають з інструктором, і сітка вільних годин радше
  * заплутала б, ніж допомогла.
  */
+/**
+ * Куди веде кнопка «Запис на урок» у шапці.
+ *
+ * Раніше вона вела на головну, на якір `#final` — банер унизу сторінки.
+ * Тобто з будь-якої сторінки людина потрапляла на головну, її прокручувало
+ * в самий низ, і там вона бачила ще одну кнопку. Два прокручування
+ * і три натискання до форми.
+ *
+ * Тепер — сторінка запису: її форма починається на першому екрані,
+ * прокручувати нічого не треба. Якщо сторінку видалили, падаємо
+ * на курс, який можна записати онлайн, і лише потім на головну.
+ */
+function fr_booking_url(): string {
+	$page = get_page_by_path( 'zapys' );
+	if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+		return (string) get_permalink( $page );
+	}
+
+	$course = get_posts( [
+		'post_type'   => FR_COURSE,
+		'name'        => fr_booking_course(),
+		'numberposts' => 1,
+	] );
+	if ( $course ) {
+		return (string) get_permalink( $course[0] ) . '#booking';
+	}
+
+	return home_url( '/' );
+}
+
 function fr_booking_course(): string {
 	return (string) apply_filters( 'fr_booking_course_slug', 'probnyj' );
 }
