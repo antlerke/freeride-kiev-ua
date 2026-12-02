@@ -139,6 +139,36 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<?php
+	/*
+	 * Відгуки з Google і Facebook. Малює їх Elfsight: він тримає власну
+	 * копію відгуків у себе, тому віддає всі, а не п'ять, як офіційний
+	 * Places API. Самі тексти до нас не потрапляють і в базі не
+	 * зберігаються — умови Google це прямо забороняють.
+	 *
+	 * data-elfsight-app-lazy навмисно: скрипт важкий, і вантажити його
+	 * тому, хто до цього блоку не догортав, немає сенсу — ні для
+	 * швидкості сторінки, ні для ліміту показів у тарифі.
+	 */
+	$elf = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) get_field( 'elfsight_app', $pid ) ) );
+	if ( $elf ) :
+		wp_enqueue_script(
+			'elfsight',
+			'https://elfsightcdn.com/platform.js',
+			[],
+			null,
+			[ 'strategy' => 'async', 'in_footer' => true ]
+		);
+		?>
+		<section class="wrap" id="sec-outside" style="padding: 0 24px 48px">
+			<div class="head-row" data-rev="up">
+				<h2><span class="slash"><i></i><i></i></span>Нас оцінюють і поза сайтом</h2>
+			</div>
+			<p class="muted" style="margin: -8px 0 18px">Відгуки з Google Карт і Facebook — так, як їх залишили, без нашої правки.</p>
+			<div class="elfsight-app-<?php echo esc_attr( $elf ); ?>" data-elfsight-app-lazy></div>
+		</section>
+	<?php endif; ?>
+
+	<?php
 	$press = (array) ( get_field( 'press', $pid ) ?: [] );
 	$gu    = get_field( 'google_url', $pid );
 	if ( $press || $gu ) :

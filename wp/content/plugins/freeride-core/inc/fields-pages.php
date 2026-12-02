@@ -356,6 +356,11 @@ add_action( 'acf/init', static function (): void {
 			[ 'key' => 'field_fr_rp_gurl', 'name' => 'google_url',   'label' => 'Посилання на профіль', 'type' => 'url' ],
 			[ 'key' => 'field_fr_rp_grate','name' => 'google_rating','label' => 'Оцінка в Google', 'type' => 'text', 'wrapper' => [ 'width' => 30 ] ],
 			[ 'key' => 'field_fr_rp_gcnt', 'name' => 'google_count', 'label' => 'Скільки відгуків', 'type' => 'text', 'wrapper' => [ 'width' => 70 ] ],
+			[
+				'key' => 'field_fr_rp_elf', 'name' => 'elfsight_app', 'label' => 'Віджет відгуків Elfsight',
+				'type' => 'text', 'placeholder' => 'e84b5858-0070-47d8-8109-2be7280e8422',
+				'instructions' => 'Номер віджета з Elfsight (у коді встановлення — те, що після <code>elfsight-app-</code>). Показує відгуки з Google і Facebook просто на цій сторінці. Порожньо — блоку немає.',
+			],
 			[ 'key' => 'field_fr_rp_tab3', 'label' => 'Про нас пишуть', 'type' => 'tab' ],
 			[
 				'key' => 'field_fr_rp_press', 'name' => 'press', 'label' => 'Згадки в медіа',

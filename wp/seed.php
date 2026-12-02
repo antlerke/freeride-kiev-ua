@@ -660,8 +660,15 @@ update_field( 'stats', [
 	[ 'icon' => 'i-check',  'value' => '98%',    'label' => 'рекомендують нас' ],
 	[ 'icon' => 'i-people', 'value' => '1 500+', 'label' => 'випускників' ],
 ], $rv );
+// Цифри зняті з самого профілю на Картах 2026-12-02, не з макета:
+// «500+ відгуків» там стояло з ТЗ і не підтверджувалося нічим.
+update_field( 'google_url',    'https://www.google.com/maps/place/?q=place_id:ChIJMdloke7P1EARmA-kUftJsDA', $rv );
 update_field( 'google_rating', '4.9', $rv );
-update_field( 'google_count',  '500+ відгуків', $rv );
+update_field( 'google_count',  '161 відгук на Картах', $rv );
+
+// Віджет Elfsight з відгуками Google і Facebook — той самий, що стоїть
+// на старому сайті (акаунт замовника, застосунок All-in-One Reviews).
+update_field( 'elfsight_app', 'e84b5858-0070-47d8-8109-2be7280e8422', $rv );
 update_field( 'press', [
 	[ 'name' => 'Motorcycle.ua' ],
 	[ 'name' => 'AUTO.RIA' ],
