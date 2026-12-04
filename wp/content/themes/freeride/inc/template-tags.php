@@ -41,19 +41,51 @@ function fr_icon( string $id, int $size = 22, string $class = '' ): string {
 	);
 }
 
-/** Контакти з адмінки одним масивом. */
+/**
+ * Контакти з адмінки одним масивом.
+ *
+ * Майданчиків два — літній і зимовий, — і `address`/`hours`/`map_url`
+ * завжди означають той, який працює зараз: підвал, розмітка для пошуку
+ * й усі інші місця далі нічого про сезони не знають. Другий майданчик
+ * лежить поруч у `other`, і показує його лише сторінка контактів.
+ */
 function fr_contacts(): array {
 	static $c = null;
 	if ( null !== $c ) {
 		return $c;
 	}
+
+	$f = static fn( string $k ): string => (string) ( get_field( $k, 'option' ) ?: '' );
+
+	$now  = 'winter' === $f( 'season' ) ? 'winter' : 'summer';
+	$then = 'winter' === $now ? 'summer' : 'winter';
+
+	$pick = static function ( string $season ) use ( $f ): array {
+		return [
+			'season'  => $season,
+			'label'   => 'winter' === $season ? 'Узимку' : 'Улітку',
+			'address' => $f( $season . '_address' ),
+			'hours'   => $f( $season . '_hours' ),
+			'map_url' => $f( $season . '_map' ),
+		];
+	};
+
+	$here  = $pick( $now );
+	$there = $pick( $then );
+
 	$c = [
-		'phone'     => (string) ( get_field( 'phone', 'option' ) ?: '' ),
-		'phone_raw' => (string) ( get_field( 'phone_raw', 'option' ) ?: '' ),
-		'email'     => (string) ( get_field( 'email', 'option' ) ?: '' ),
-		'address'   => (string) ( get_field( 'address', 'option' ) ?: '' ),
-		'hours'     => (string) ( get_field( 'hours', 'option' ) ?: '' ),
-		'map_url'   => (string) ( get_field( 'map_url', 'option' ) ?: '' ),
+		'phone'     => $f( 'phone' ),
+		'phone_raw' => $f( 'phone_raw' ),
+		'email'     => $f( 'email' ),
+		// Сезонні поля можуть бути порожні — тоді працюють старі
+		// одиничні, як і до появи двох майданчиків.
+		'address'   => $here['address'] ?: $f( 'address' ),
+		'hours'     => $here['hours'] ?: $f( 'hours' ),
+		'map_url'   => $here['map_url'] ?: $f( 'map_url' ),
+		'season'    => $here['season'],
+		'label'     => $here['label'],
+		// Другий майданчик — лише якщо його справді заповнили.
+		'other'     => ( $there['address'] || $there['hours'] ) ? $there : null,
 		'messengers'=> (array) ( get_field( 'messengers', 'option' ) ?: [] ),
 		'socials'   => (array) ( get_field( 'socials', 'option' ) ?: [] ),
 	];

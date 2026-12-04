@@ -286,9 +286,29 @@ add_action( 'acf/init', static function (): void {
 			[ 'key' => 'field_fr_phone',  'name' => 'phone',  'label' => 'Телефон',        'type' => 'text', 'wrapper' => [ 'width' => 34 ], 'instructions' => 'Як показувати: +38 (099) 757-99-57' ],
 			[ 'key' => 'field_fr_tel',    'name' => 'phone_raw','label' => 'Телефон для tel:', 'type' => 'text', 'wrapper' => [ 'width' => 33 ], 'instructions' => 'Самі цифри з плюсом: +380997579957' ],
 			[ 'key' => 'field_fr_email',  'name' => 'email',  'label' => 'Пошта',          'type' => 'email','wrapper' => [ 'width' => 33 ] ],
-			[ 'key' => 'field_fr_addr',   'name' => 'address','label' => 'Адреса',         'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
-			[ 'key' => 'field_fr_hours',  'name' => 'hours',  'label' => 'Години роботи',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
-			[ 'key' => 'field_fr_map',    'name' => 'map_url','label' => 'Посилання на карту', 'type' => 'url' ],
+			// Школа переїжджає двічі на рік: улітку майданчик, узимку
+			// клас у приміщенні. Тому не одна адреса, а дві, і перемикач,
+			// який із майданчиків працює зараз. Сайт скрізь — у підвалі,
+			// в контактах, у розмітці для пошуку — показує чинний, а
+			// другий лишається на сторінці контактів як «а влітку/взимку».
+			// Одна галочка двічі на рік замість правки трьох полів і
+			// втрати того, що буде за пів року.
+			[
+				'key' => 'field_fr_season', 'name' => 'season', 'label' => 'Який майданчик працює зараз',
+				'type' => 'select', 'choices' => [ 'summer' => 'Літній', 'winter' => 'Зимовий' ],
+				'default_value' => 'summer', 'allow_null' => 0, 'wrapper' => [ 'width' => 100 ],
+			],
+			[ 'key' => 'field_fr_s_addr', 'name' => 'summer_address', 'label' => 'Літо: адреса', 'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
+			[ 'key' => 'field_fr_s_hrs',  'name' => 'summer_hours',   'label' => 'Літо: години',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
+			[ 'key' => 'field_fr_s_map',  'name' => 'summer_map',     'label' => 'Літо: карта',   'type' => 'url' ],
+			[ 'key' => 'field_fr_w_addr', 'name' => 'winter_address', 'label' => 'Зима: адреса', 'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
+			[ 'key' => 'field_fr_w_hrs',  'name' => 'winter_hours',   'label' => 'Зима: години',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
+			[ 'key' => 'field_fr_w_map',  'name' => 'winter_map',     'label' => 'Зима: карта',   'type' => 'url' ],
+			// Запасні поля на випадок, коли сезонні порожні: ними
+			// користувалися до появи двох майданчиків.
+			[ 'key' => 'field_fr_addr',   'name' => 'address','label' => 'Адреса (якщо майданчик один)',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
+			[ 'key' => 'field_fr_hours',  'name' => 'hours',  'label' => 'Години (якщо майданчик один)',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
+			[ 'key' => 'field_fr_map',    'name' => 'map_url','label' => 'Карта (якщо майданчик один)', 'type' => 'url' ],
 			[
 				'key' => 'field_fr_rbot', 'name' => 'reminder_bot', 'label' => 'Бот нагадувань (Appointer)',
 				'type' => 'text', 'placeholder' => 'FreeRideAppointer_bot',

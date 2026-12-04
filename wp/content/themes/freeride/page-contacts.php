@@ -74,7 +74,13 @@ while ( have_posts() ) :
 			<?php if ( $c['hours'] ) : ?>
 				<div class="qcon-card is-static">
 					<span class="qcon-ic"><?php echo fr_icon( 'i-clock', 21 ); ?></span>
-					<span class="qcon-txt"><s>Графік роботи</s><b><?php echo esc_html( $c['hours'] ); ?></b></span>
+					<span class="qcon-txt">
+						<s>Графік роботи<?php echo $c['other'] ? ', ' . esc_html( mb_strtolower( $c['label'] ) ) : ''; ?></s>
+						<b><?php echo esc_html( $c['hours'] ); ?></b>
+						<?php if ( $c['other'] && $c['other']['hours'] ) : ?>
+							<s><?php echo esc_html( $c['other']['label'] . ' — ' . $c['other']['hours'] ); ?></s>
+						<?php endif; ?>
+					</span>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -111,9 +117,37 @@ while ( have_posts() ) :
 					<?php if ( $c['address'] ) : ?>
 						<p class="loc-row"><?php echo fr_icon( 'i-moto', 21 ); ?><span>
 							<b><?php echo esc_html( $c['address'] ); ?></b>
-							<?php if ( $n = get_field( 'loc_note', $pid ) ) : ?>
-								<s><?php echo esc_html( $n ); ?></s>
+							<?php
+							$note = array_filter( [
+								$c['other'] ? mb_strtolower( $c['label'] ) . ' ми тут' : '',
+								(string) ( get_field( 'loc_note', $pid ) ?: '' ),
+							] );
+							if ( $note ) :
+								?>
+								<s><?php echo esc_html( implode( ' · ', $note ) ); ?></s>
 							<?php endif; ?>
+						</span></p>
+					<?php endif; ?>
+
+					<?php
+					// Другий майданчик. Людина має знати про переїзд
+					// заздалегідь: вона планує навчання на місяці вперед,
+					// і «а де ви будете влітку» — питання, яке інакше
+					// прилетить менеджеру телефоном.
+					if ( $c['other'] && $c['other']['address'] ) :
+						?>
+						<p class="loc-row loc-alt"><?php echo fr_icon( 'i-cal', 21 ); ?><span>
+							<b><?php echo esc_html( $c['other']['label'] ); ?> — <?php echo esc_html( $c['other']['address'] ); ?></b>
+							<s><?php
+								echo esc_html( $c['other']['hours'] ?: '' );
+								if ( $c['other']['map_url'] ) {
+									echo $c['other']['hours'] ? ' · ' : '';
+									printf(
+										'<a href="%s" target="_blank" rel="noopener">на карті</a>',
+										esc_url( $c['other']['map_url'] )
+									);
+								}
+							?></s>
 						</span></p>
 					<?php endif; ?>
 				</div>
