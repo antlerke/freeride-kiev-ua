@@ -104,7 +104,7 @@ update_field( 'summer_address', 'Броварський проспект, 15, К
 update_field( 'summer_hours',   'Вівторок – неділя, 10:00 – 19:00', 'option' );
 update_field( 'summer_map',     'https://maps.app.goo.gl/j6JGWzyf7kenwqrx7', 'option' );
 update_field( 'winter_address', 'вул. Братиславська, 52, Київ — сервісний центр МВС, 5-й поверх', 'option' );
-update_field( 'winter_hours',   'Вівторок, четвер, субота, неділя, 11:00 – 18:00', 'option' );
+update_field( 'winter_hours',   'Вівторок, четвер, субота, неділя, 11:00 – 17:00', 'option' );
 update_field( 'winter_map',     'https://maps.app.goo.gl/oVoQgctqVrH7rHzeA', 'option' );
 
 // Запасні одиничні поля: на них спирається все, де сезонів немає.
