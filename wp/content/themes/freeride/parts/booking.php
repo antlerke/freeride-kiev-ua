@@ -112,7 +112,9 @@ $c     = function_exists( 'fr_contacts' ) ? fr_contacts() : [ 'phone' => '', 'ph
 			<p class="bk-done-ic"><?php echo fr_icon( 'i-check', 28 ); ?></p>
 			<h3 class="bk-done-h">Записали!</h3>
 			<p class="bk-done-t"></p>
-			<p class="bk-small">Інструктор зателефонує, щоб підтвердити. До зустрічі.</p>
+			<?php // Телефонує адміністратор, не інструктор: у цій школі
+			      // інструктори клієнтам не дзвонять (замовник, 2026-12-04). ?>
+			<p class="bk-small">Адміністратор зателефонує, щоб підтвердити. До зустрічі.</p>
 
 			<?php
 			// Нагадування надсилає бот Appointer, і Telegram не дозволяє
