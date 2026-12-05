@@ -88,12 +88,20 @@ if ( ! $gid ) {
 	WP_CLI::error( 'Сторінки galereya немає — спершу seed.php' );
 }
 
+// Кадри, які на новий сайт не беремо: люди, що більше не мають
+// стосунку до школи. Список у самому old-albums.json, щоб його було
+// видно поруч з альбомами, а не десь у коді.
+$skip = array_flip( (array) ( $cfg['exclude'] ?? [] ) );
+
 $albums = [];
 $new    = 0;
 $old    = 0;
 foreach ( $cfg['albums'] as $a ) {
 	$ids = [];
 	foreach ( (array) $a['urls'] as $u ) {
+		if ( isset( $skip[ $u ] ) ) {
+			continue;
+		}
 		$before = get_posts( [
 			'post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => 1,
 			'fields' => 'ids', 'meta_key' => '_fr_old_src', 'meta_value' => $u,
@@ -112,7 +120,6 @@ foreach ( $cfg['albums'] as $a ) {
 	$albums[] = [
 		'image'  => $ids[0],
 		'title'  => $a['title'],
-		'tag'    => $a['tag'],
 		'count'  => 0,          // порахується з самих знімків
 		'url'    => '',
 		'photos' => $ids,

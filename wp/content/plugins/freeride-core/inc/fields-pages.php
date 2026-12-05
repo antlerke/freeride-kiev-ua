@@ -76,26 +76,12 @@ add_action( 'acf/init', static function (): void {
 			[ 'key' => 'field_fr_gp_eyebrow', 'name' => 'eyebrow', 'label' => 'Надзаголовок', 'type' => 'text', 'default_value' => 'Фото / Відео / Життя школи' ],
 			[ 'key' => 'field_fr_gp_vurl',    'name' => 'hero_video', 'label' => 'Відео про школу', 'type' => 'url', 'instructions' => 'Кнопка «Дивитися відео» в шапці. Порожньо — кнопки немає.' ],
 			[
-				'key' => 'field_fr_gp_feat', 'name' => 'featured', 'label' => 'Добірка',
-				'type' => 'repeater', 'button_label' => 'Додати матеріал', 'layout' => 'block',
-				'instructions' => 'Перший матеріал показується великим, решта — у колонці праворуч.',
-				'sub_fields' => [
-					[ 'key' => 'field_fr_gp_f_img',  'name' => 'image', 'label' => 'Зображення', 'type' => 'image', 'return_format' => 'id', 'wrapper' => [ 'width' => 30 ] ],
-					[ 'key' => 'field_fr_gp_f_kind', 'name' => 'kind',  'label' => 'Тип', 'type' => 'select', 'choices' => [ 'photo' => 'Фото', 'video' => 'Відео' ], 'default_value' => 'photo', 'wrapper' => [ 'width' => 15 ] ],
-					[ 'key' => 'field_fr_gp_f_tag',  'name' => 'tag',   'label' => 'Розділ', 'type' => 'text', 'wrapper' => [ 'width' => 20 ], 'instructions' => 'Події, Тренування, Спільнота…' ],
-					[ 'key' => 'field_fr_gp_f_t',    'name' => 'title', 'label' => 'Підпис', 'type' => 'text', 'wrapper' => [ 'width' => 20 ] ],
-					[ 'key' => 'field_fr_gp_f_len',  'name' => 'length','label' => 'Тривалість', 'type' => 'text', 'wrapper' => [ 'width' => 15 ], 'instructions' => 'Для відео, напр. 4:36' ],
-					[ 'key' => 'field_fr_gp_f_url',  'name' => 'url',   'label' => 'Посилання', 'type' => 'url' ],
-				],
-			],
-			[
 				'key' => 'field_fr_gp_alb', 'name' => 'albums', 'label' => 'Альбоми',
 				'type' => 'repeater', 'layout' => 'block', 'button_label' => 'Додати альбом',
 				'instructions' => 'Альбом із знімками відкривається просто на сторінці. Альбом без знімків, але з посиланням — веде за посиланням. Без того й того плитка просто не клікається.',
 				'sub_fields' => [
 					[ 'key' => 'field_fr_gp_a_img', 'name' => 'image', 'label' => 'Обкладинка', 'type' => 'image', 'return_format' => 'id', 'wrapper' => [ 'width' => 20 ] ],
-					[ 'key' => 'field_fr_gp_a_t',   'name' => 'title', 'label' => 'Назва', 'type' => 'text', 'required' => 1, 'wrapper' => [ 'width' => 25 ] ],
-					[ 'key' => 'field_fr_gp_a_tag', 'name' => 'tag',   'label' => 'Розділ', 'type' => 'text', 'wrapper' => [ 'width' => 20 ] ],
+					[ 'key' => 'field_fr_gp_a_t',   'name' => 'title', 'label' => 'Назва', 'type' => 'text', 'required' => 1, 'wrapper' => [ 'width' => 45 ] ],
 					// Кількість рахується з самих знімків; поле лишається
 					// для альбомів-посилань, де знімків на сайті немає.
 					[ 'key' => 'field_fr_gp_a_n',   'name' => 'count', 'label' => 'Знімків', 'type' => 'number', 'min' => 0, 'wrapper' => [ 'width' => 15 ], 'instructions' => 'Порожньо — порахується само.' ],

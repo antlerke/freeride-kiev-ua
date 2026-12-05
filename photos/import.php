@@ -152,22 +152,7 @@ foreach ( (array) ( $cfg['courses'] ?? [] ) as $slug => $fields ) {
 	}
 }
 
-WP_CLI::log( 'Галерея:' );
-$gal = array_values( array_filter( array_map( 'fr_photo_id', (array) ( $cfg['gallery'] ?? [] ) ) ) );
-$gpid = fr_by_slug( 'page', 'galereya' );
-if ( $gpid && $gal ) {
-	if ( function_exists( 'update_field' ) ) {
-		// Поле за ключем, а не за назвою: `featured` є і в галереї, і у
-		// відгуках («Показувати на головній»), і коли шаблон сторінки ще
-		// не page-gallery.php, ACF за назвою знаходить чуже поле-галочку
-		// й пише масив у сирому вигляді — репітер потім не читається.
-		update_field( 'field_fr_gp_feat', array_map( static function ( $id ) {
-			return [ 'image' => $id, 'kind' => 'photo', 'tag' => '', 'title' => '', 'url' => '', 'length' => '' ];
-		}, $gal ), $gpid );
-	}
-	WP_CLI::log( '  ' . count( $gal ) . ' зображень у поле featured сторінки галереї' );
-} else {
-	WP_CLI::log( '  пропуск: немає сторінки galereya або файлів' );
-}
+// Галерею наповнює photos/old-site.php — альбомами зі старого сайту.
+// Власної «добірки» на сторінці більше немає, тож і ставити сюди нічого.
 
 WP_CLI::success( 'Фото розставлено.' );
