@@ -141,10 +141,7 @@ $fid = (int) get_option( 'page_on_front' );
 <?php endif; ?>
 
 <section class="final" id="final">
-	<?php $fi = (int) get_field( 'final_image', $fid ); ?>
-	<div class="final-media<?php echo $fi ? '' : ' ph'; ?>">
-		<?php echo $fi ? wp_get_attachment_image( $fi, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО: серпантин на заході сонця]'; ?>
-	</div>
+	<?php fr_final_media( $fid ); ?>
 	<div class="final-veil"></div>
 	<div class="wrap final-in">
 		<h2>Готовий(а) розпочати?</h2>

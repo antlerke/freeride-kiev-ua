@@ -216,7 +216,7 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<section class="final" id="final">
-		<div class="final-media ph">[ФОТО: мотоцикліст на серпантині, захід сонця]</div>
+		<?php fr_final_media( $pid ); ?>
 		<div class="final-veil"></div>
 		<div class="wrap final-in">
 			<h2>Хочете так само?</h2>

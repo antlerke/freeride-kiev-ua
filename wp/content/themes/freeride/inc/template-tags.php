@@ -60,13 +60,23 @@ function fr_contacts(): array {
 	$now  = 'winter' === $f( 'season' ) ? 'winter' : 'summer';
 	$then = 'winter' === $now ? 'summer' : 'winter';
 
-	$pick = static function ( string $season ) use ( $f ): array {
+	// «50.4916, 30.6105» → [50.4916, 30.6105]. Порожнє або сміття — null:
+	// карта тоді просто не малюється.
+	$geo = static function ( string $raw ): ?array {
+		if ( ! preg_match( '/(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)/', $raw, $m ) ) {
+			return null;
+		}
+		return [ (float) $m[1], (float) $m[2] ];
+	};
+
+	$pick = static function ( string $season ) use ( $f, $geo ): array {
 		return [
 			'season'  => $season,
 			'label'   => 'winter' === $season ? 'Узимку' : 'Улітку',
 			'address' => $f( $season . '_address' ),
 			'hours'   => $f( $season . '_hours' ),
 			'map_url' => $f( $season . '_map' ),
+			'geo'     => $geo( $f( $season . '_geo' ) ),
 		];
 	};
 
@@ -82,6 +92,7 @@ function fr_contacts(): array {
 		'address'   => $here['address'] ?: $f( 'address' ),
 		'hours'     => $here['hours'] ?: $f( 'hours' ),
 		'map_url'   => $here['map_url'] ?: $f( 'map_url' ),
+		'geo'       => $here['geo'] ?: $geo( $f( 'geo' ) ),
 		'season'    => $here['season'],
 		'label'     => $here['label'],
 		// Другий майданчик — лише якщо його справді заповнили.
@@ -90,6 +101,24 @@ function fr_contacts(): array {
 		'socials'   => (array) ( get_field( 'socials', 'option' ) ?: [] ),
 	];
 	return $c;
+}
+
+/**
+ * Тло фінального блока «запишіться».
+ *
+ * Спершу зображення самої сторінки, далі загальне з «Контакти сайту →
+ * Зображення за замовчуванням». Сторінки «Команда», «Калькулятор» і
+ * «Відгуки» власного поля не мають узагалі: там малювалася текстова
+ * заглушка, замінити яку з адмінки було нічим.
+ */
+function fr_final_media( int $pid = 0 ): void {
+	$id = $pid ? (int) get_field( 'final_image', $pid ) : 0;
+	$id = $id ?: (int) get_field( 'final_image_default', 'option' );
+	printf( '<div class="final-media%s">', $id ? '' : ' ph' );
+	echo $id
+		? wp_get_attachment_image( $id, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] )
+		: '[ФОТО: мотоцикліст на серпантині, захід сонця]';
+	echo '</div>';
 }
 
 /** Підписи каналів — в одному місці, бо потрібні і у віджеті, і в контактах. */

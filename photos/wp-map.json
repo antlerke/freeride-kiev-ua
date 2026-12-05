@@ -1,6 +1,12 @@
 {
   "_": "Куди який кадр їде у WordPress. thumbnail = головне зображення запису, інше — поле Secure Custom Fields. Шаблони теми вже вміють і те, і те: доки зображення немає, вони показують текстову заглушку.",
 
+  "options": {
+    "_": "Поля на сторінці «Контакти сайту → Зображення за замовчуванням». Їх беруть сторінки, у яких свого кадру не передбачено: «Команда», «Калькулятор», «Відгуки» і каталог курсів.",
+    "final_image_default": "band-viewpoint",
+    "courses_hero": "hero-courses"
+  },
+
   "front_page": {
     "thumbnail": "hero-home",
     "final_image": "band-home"
@@ -12,7 +18,7 @@
                     "final_image": "band-viewpoint" },
     "komanda":    { "thumbnail": "hero-team" },
     "otzyvy":     { "thumbnail": "hero-kyiv" },
-    "kontakty":   { "thumbnail": "hero-kyiv" },
+    "kontakty":   { "thumbnail": "hero-kyiv", "loc_photo": "stage-pad" },
     "zapys":      { "thumbnail": "hero-courses" },
     "galereya":   { "thumbnail": "hero-kyiv", "cta_image": "band-serpentine" },
     "kalkulyator":{ "thumbnail": "hero-calc" },

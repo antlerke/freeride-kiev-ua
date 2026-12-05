@@ -116,6 +116,20 @@ function fr_by_slug( $type, $slug ) {
 	return $p ? (int) $p[0] : 0;
 }
 
+WP_CLI::log( 'Загальні зображення:' );
+foreach ( (array) ( $cfg['options'] ?? [] ) as $field => $shot ) {
+	if ( '_' === $field ) {
+		continue;
+	}
+	$aid = fr_photo_id( $shot );
+	if ( ! $aid ) {
+		WP_CLI::log( "  пропуск $field ($shot): файлу немає" );
+		continue;
+	}
+	update_field( $field, $aid, 'option' );
+	WP_CLI::log( "  option · $field ← $shot (#$aid)" );
+}
+
 WP_CLI::log( 'Головна:' );
 $front = (int) get_option( 'page_on_front' );
 foreach ( (array) ( $cfg['front_page'] ?? [] ) as $field => $shot ) {

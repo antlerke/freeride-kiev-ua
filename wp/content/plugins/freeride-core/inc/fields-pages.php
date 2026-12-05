@@ -90,13 +90,21 @@ add_action( 'acf/init', static function (): void {
 			],
 			[
 				'key' => 'field_fr_gp_alb', 'name' => 'albums', 'label' => 'Альбоми',
-				'type' => 'repeater', 'layout' => 'table', 'button_label' => 'Додати альбом',
+				'type' => 'repeater', 'layout' => 'block', 'button_label' => 'Додати альбом',
+				'instructions' => 'Альбом із знімками відкривається просто на сторінці. Альбом без знімків, але з посиланням — веде за посиланням. Без того й того плитка просто не клікається.',
 				'sub_fields' => [
 					[ 'key' => 'field_fr_gp_a_img', 'name' => 'image', 'label' => 'Обкладинка', 'type' => 'image', 'return_format' => 'id', 'wrapper' => [ 'width' => 20 ] ],
 					[ 'key' => 'field_fr_gp_a_t',   'name' => 'title', 'label' => 'Назва', 'type' => 'text', 'required' => 1, 'wrapper' => [ 'width' => 25 ] ],
 					[ 'key' => 'field_fr_gp_a_tag', 'name' => 'tag',   'label' => 'Розділ', 'type' => 'text', 'wrapper' => [ 'width' => 20 ] ],
-					[ 'key' => 'field_fr_gp_a_n',   'name' => 'count', 'label' => 'Знімків', 'type' => 'number', 'min' => 0, 'wrapper' => [ 'width' => 15 ] ],
+					// Кількість рахується з самих знімків; поле лишається
+					// для альбомів-посилань, де знімків на сайті немає.
+					[ 'key' => 'field_fr_gp_a_n',   'name' => 'count', 'label' => 'Знімків', 'type' => 'number', 'min' => 0, 'wrapper' => [ 'width' => 15 ], 'instructions' => 'Порожньо — порахується само.' ],
 					[ 'key' => 'field_fr_gp_a_url', 'name' => 'url',   'label' => 'Посилання', 'type' => 'url', 'wrapper' => [ 'width' => 20 ] ],
+					[
+						'key' => 'field_fr_gp_a_ph', 'name' => 'photos', 'label' => 'Знімки',
+						'type' => 'gallery', 'return_format' => 'id', 'preview_size' => 'thumbnail',
+						'insert' => 'append',
+					],
 				],
 			],
 			[ 'key' => 'field_fr_gp_cta_t', 'name' => 'cta_title', 'label' => 'Заклик унизу', 'type' => 'text', 'default_value' => 'Більше контенту в наших соцмережах', 'wrapper' => [ 'width' => 50 ] ],

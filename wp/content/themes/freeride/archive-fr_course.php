@@ -10,7 +10,10 @@ get_header();
 $intro = get_field( 'archive_intro', 'option' );
 ?>
 <section class="hero hero-page">
-	<div class="hero-media ph">[ФОТО: шолом крупним планом]</div>
+	<?php $ah = (int) get_field( 'courses_hero', 'option' ); ?>
+	<div class="hero-media<?php echo $ah ? '' : ' ph'; ?>">
+		<?php echo $ah ? wp_get_attachment_image( $ah, 'fr-hero', false, [ 'alt' => '' ] ) : '[ФОТО: шолом крупним планом]'; ?>
+	</div>
 	<div class="hero-veil"></div>
 	<div class="wrap hero-in">
 		<nav class="crumbs" aria-label="Навігація сторінками">

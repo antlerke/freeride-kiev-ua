@@ -41,7 +41,8 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<section class="final" id="final">
-		<div class="final-media ph">[ФОТО: мотоцикліст на серпантині]</div>
+		<?php // Своє поле на цій сторінці не передбачене — береться загальне.
+		fr_final_media(); ?>
 		<div class="final-veil"></div>
 		<div class="wrap final-in">
 			<h2>Хочете потрапити саме до цього інструктора?</h2>

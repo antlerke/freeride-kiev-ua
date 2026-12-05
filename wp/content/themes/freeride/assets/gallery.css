@@ -85,6 +85,9 @@
 /* ── Альбоми ───────────────────────────────────────────────── */
 .gl-albums { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 16px; }
 .gl-album { display: block; text-decoration: none; color: inherit; }
+/* Альбом зі знімками — <button>: його відкривають, а не переходять за
+   посиланням. Знімаємо власний вигляд кнопки, лишаємо вигляд плитки. */
+button.gl-album { width: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
 .gl-album-img { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; background: var(--ground); }
 .gl-album-img img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 .gl-album-img .gl-kind { top: auto; bottom: 10px; left: 10px; color: #FFFFFF; }
@@ -129,10 +132,56 @@
 @media (hover: hover) and (pointer: fine) {
   .gl-item, .gl-album-img img, .gl-soc a { transition: transform 200ms cubic-bezier(.2,0,0,1), border-color 170ms ease; }
   a.gl-item:hover { transform: translateY(-3px); }
-  a.gl-album:hover .gl-album-img img { transform: scale(1.04); }
+  .gl-album:hover .gl-album-img img { transform: scale(1.04); }
   .gl-soc a:hover { border-color: var(--go-edge); }
 }
 @media (prefers-reduced-motion: reduce) {
   .gl-item, .gl-album-img img, .gl-soc a { transition: none; }
-  a.gl-item:hover, a.gl-album:hover .gl-album-img img { transform: none; }
+  a.gl-item:hover, .gl-album:hover .gl-album-img img { transform: none; }
+}
+
+
+/* ── Перегляд альбому ──────────────────────────────────────────── */
+/* Сторінка під вікном не має їхати: інакше після закриття людина
+   опиняється не там, де була. */
+.gl-locked, .gl-locked body { overflow: hidden; }
+
+.gl-view {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; grid-template-columns: 64px 1fr 64px; align-items: center;
+  padding: 64px 12px 24px;
+  background: rgba(11, 12, 14, .94);
+}
+.gl-view-bar {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; color: #FFFFFF;
+}
+.gl-view-t { font-size: 15px; font-weight: 700; }
+.gl-view-n { margin-left: auto; font-size: 13px; opacity: .72; font-style: normal; }
+.gl-view-x {
+  flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.12); color: #FFFFFF;
+  font-size: 22px; line-height: 1; cursor: pointer;
+}
+.gl-view-x:hover { background: rgba(255,255,255,.22); }
+.gl-view-img {
+  grid-column: 2; justify-self: center;
+  max-width: 100%; max-height: calc(100vh - 100px);
+  width: auto; height: auto; border-radius: var(--r-card);
+}
+.gl-view-nav {
+  width: 48px; height: 48px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.12); color: #FFFFFF;
+  font-size: 30px; line-height: 1; cursor: pointer;
+}
+.gl-view-nav:hover { background: rgba(255,255,255,.22); }
+.gl-view-prev { grid-column: 1; justify-self: start; }
+.gl-view-next { grid-column: 3; justify-self: end; }
+
+/* На телефоні стрілки з'їдають половину екрана — там гортають пальцем. */
+@media (max-width: 720px) {
+  .gl-view { grid-template-columns: 1fr; padding: 56px 10px 20px; }
+  .gl-view-nav { display: none; }
+  .gl-view-img { grid-column: 1; max-height: calc(100vh - 86px); }
 }

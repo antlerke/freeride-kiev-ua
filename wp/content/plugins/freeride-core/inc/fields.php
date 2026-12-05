@@ -277,6 +277,32 @@ add_action( 'acf/init', static function (): void {
 		],
 	] );
 
+	// ── Зображення за замовчуванням ─────────────────────────────────
+	// Три сторінки — «Команда», «Калькулятор», «Відгуки» — закінчуються
+	// тим самим широким блоком із фото, і каталог курсів має таку саму
+	// шапку, як сторінки. Свого поля в них не було взагалі: шаблон малював
+	// текстову заглушку, яку нічим не можна було замінити з адмінки.
+	// Замість чотирьох окремих полів — два загальні: сторінка бере своє
+	// зображення, якщо воно є, інакше це.
+	acf_add_local_field_group( [
+		'key'      => 'group_fr_media',
+		'title'    => 'Зображення за замовчуванням',
+		'location' => [ [ [ 'param' => 'options_page', 'operator' => '==', 'value' => 'fr-contacts' ] ] ],
+		'menu_order' => 20,
+		'fields'   => [
+			[
+				'key' => 'field_fr_final_bg', 'name' => 'final_image_default',
+				'label' => 'Тло фінального блока', 'type' => 'image', 'return_format' => 'id',
+				'instructions' => 'Широкий кадр під блоком «запишіться» на сторінках, де свого фото не задано.',
+			],
+			[
+				'key' => 'field_fr_courses_hero', 'name' => 'courses_hero',
+				'label' => 'Шапка каталогу курсів', 'type' => 'image', 'return_format' => 'id',
+				'instructions' => 'Фото у шапці сторінки /motocourses/. Своєї сторінки в каталогу немає, тому зображення живе тут.',
+			],
+		],
+	] );
+
 	// ── Контакти ────────────────────────────────────────────────────
 	acf_add_local_field_group( [
 		'key'      => 'group_fr_contacts',
@@ -300,15 +326,21 @@ add_action( 'acf/init', static function (): void {
 			],
 			[ 'key' => 'field_fr_s_addr', 'name' => 'summer_address', 'label' => 'Літо: адреса', 'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
 			[ 'key' => 'field_fr_s_hrs',  'name' => 'summer_hours',   'label' => 'Літо: години',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
-			[ 'key' => 'field_fr_s_map',  'name' => 'summer_map',     'label' => 'Літо: карта',   'type' => 'url' ],
+			[ 'key' => 'field_fr_s_map',  'name' => 'summer_map',     'label' => 'Літо: карта',   'type' => 'url', 'wrapper' => [ 'width' => 65 ] ],
+			[ 'key' => 'field_fr_s_geo',  'name' => 'summer_geo',     'label' => 'Літо: координати', 'type' => 'text', 'wrapper' => [ 'width' => 35 ], 'placeholder' => '50.4512, 30.5901' ],
 			[ 'key' => 'field_fr_w_addr', 'name' => 'winter_address', 'label' => 'Зима: адреса', 'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
 			[ 'key' => 'field_fr_w_hrs',  'name' => 'winter_hours',   'label' => 'Зима: години',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
-			[ 'key' => 'field_fr_w_map',  'name' => 'winter_map',     'label' => 'Зима: карта',   'type' => 'url' ],
+			[ 'key' => 'field_fr_w_map',  'name' => 'winter_map',     'label' => 'Зима: карта',   'type' => 'url', 'wrapper' => [ 'width' => 65 ] ],
+			// Координати — щоб намалювати карту прямо на сторінці, коли
+			// знімка карти немає. Беруться з адресного рядка Google Карт
+			// (`@50.4916,30.6105,17z`) або з OpenStreetMap.
+			[ 'key' => 'field_fr_w_geo',  'name' => 'winter_geo',     'label' => 'Зима: координати', 'type' => 'text', 'wrapper' => [ 'width' => 35 ], 'placeholder' => '50.4916, 30.6105' ],
 			// Запасні поля на випадок, коли сезонні порожні: ними
 			// користувалися до появи двох майданчиків.
 			[ 'key' => 'field_fr_addr',   'name' => 'address','label' => 'Адреса (якщо майданчик один)',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
 			[ 'key' => 'field_fr_hours',  'name' => 'hours',  'label' => 'Години (якщо майданчик один)',  'type' => 'text', 'wrapper' => [ 'width' => 50 ] ],
-			[ 'key' => 'field_fr_map',    'name' => 'map_url','label' => 'Карта (якщо майданчик один)', 'type' => 'url' ],
+			[ 'key' => 'field_fr_map',    'name' => 'map_url','label' => 'Карта (якщо майданчик один)', 'type' => 'url', 'wrapper' => [ 'width' => 65 ] ],
+			[ 'key' => 'field_fr_geo',    'name' => 'geo',    'label' => 'Координати (якщо майданчик один)', 'type' => 'text', 'wrapper' => [ 'width' => 35 ] ],
 			[
 				'key' => 'field_fr_rbot', 'name' => 'reminder_bot', 'label' => 'Бот нагадувань (Appointer)',
 				'type' => 'text', 'placeholder' => 'FreeRideAppointer_bot',

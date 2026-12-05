@@ -129,7 +129,7 @@ get_header();
   </div>
 </section>
 <section class="final" id="final">
-	<div class="final-media ph">[ФОТО: мотоцикліст на серпантині, захід сонця]</div>
+	<?php fr_final_media(); ?>
 	<div class="final-veil"></div>
 	<div class="wrap final-in">
 		<h2>Не впевнені, який варіант ваш?</h2>

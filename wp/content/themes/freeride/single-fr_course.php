@@ -116,16 +116,24 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
-	<?php $why = (array) ( get_field( 'why', $cid ) ?: [] ); ?>
+	<?php
+	$why = (array) ( get_field( 'why', $cid ) ?: [] );
+	// Фото в картках — або в усіх, або в жодній. Один кадр серед трьох
+	// порожніх прямокутників виглядає як недороблена сторінка, а картка
+	// з іконкою, заголовком і текстом самодостатня й без знімка.
+	$why_pics = $why && count( array_filter( array_column( $why, 'image' ) ) ) === count( $why );
+	?>
 	<?php if ( $why ) : ?>
 		<section class="wrap" style="padding: 0 24px 48px">
 			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span>Чому <?php echo esc_html( $code ); ?></h2>
 			<div class="why" data-rev-group="up">
 				<?php foreach ( $why as $w ) : $wi = (int) ( $w['image'] ?? 0 ); ?>
 					<div class="why-card">
-						<div class="why-media<?php echo $wi ? '' : ' ph'; ?>">
-							<?php echo $wi ? wp_get_attachment_image( $wi, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО]'; ?>
-						</div>
+						<?php if ( $why_pics ) : ?>
+							<div class="why-media">
+								<?php echo wp_get_attachment_image( $wi, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] ); ?>
+							</div>
+						<?php endif; ?>
 						<div class="why-body"><?php echo fr_icon( (string) ( $w['icon'] ?: 'i-target' ), 26 ); ?>
 							<b><?php echo esc_html( (string) $w['title'] ); ?></b>
 							<span><?php echo esc_html( (string) ( $w['text'] ?? '' ) ); ?></span>
@@ -279,11 +287,7 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<section class="final" id="final">
-		<?php // Той самий механізм, що й на сторінках: є кадр — ставимо, немає — заглушка ?>
-		<?php $fi = (int) get_field( 'final_image', $cid ); ?>
-		<div class="final-media<?php echo $fi ? '' : ' ph'; ?>">
-			<?php echo $fi ? wp_get_attachment_image( $fi, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО: мотоцикліст на серпантині, захід сонця]'; ?>
-		</div>
+		<?php fr_final_media( $cid ); ?>
 		<div class="final-veil"></div>
 		<div class="wrap final-in">
 			<h2>Готові почати?</h2>

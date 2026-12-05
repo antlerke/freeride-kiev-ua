@@ -97,6 +97,19 @@ while ( have_posts() ) :
 				<div class="loc-map">
 					<?php if ( $map ) : ?>
 						<?php echo wp_get_attachment_image( $map, 'large', false, [ 'alt' => 'Карта проїзду', 'loading' => 'lazy' ] ); ?>
+					<?php elseif ( $c['geo'] ) : ?>
+						<?php
+						// Знімка карти немає, а місце показати треба.
+						// OpenStreetMap вбудовується вільно — потрібне лише
+						// посилання на джерело; Google для цього хоче ключ
+						// і згоду на свої куки. Вантажиться, коли доїде
+						// до екрана.
+						[ $lat, $lon ] = $c['geo'];
+						$d   = 0.006;
+						$box = sprintf( '%F,%F,%F,%F', $lon - $d, $lat - $d / 2, $lon + $d, $lat + $d / 2 );
+						?>
+						<iframe class="loc-osm" loading="lazy" title="Карта: де нас знайти"
+							src="<?php echo esc_url( 'https://www.openstreetmap.org/export/embed.html?bbox=' . $box . '&layer=mapnik&marker=' . $lat . ',' . $lon ); ?>"></iframe>
 					<?php else : ?>
 						<div class="ph" style="aspect-ratio: 16/11">[КАРТА: статичний знімок]</div>
 					<?php endif; ?>
@@ -186,12 +199,17 @@ while ( have_posts() ) :
 							<span><b><?php echo esc_html( (string) ( get_field( 'book_button', $pid ) ?: 'Записатися' ) ); ?></b></span>
 							<?php echo fr_icon( 'i-arrow', 20 ); ?></a>
 					</div>
-					<div class="bookcard-img<?php echo get_field( 'book_image', $pid ) ? '' : ' ph'; ?>">
-						<?php
-						$bi = (int) get_field( 'book_image', $pid );
-						echo $bi ? wp_get_attachment_image( $bi, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ЗОБРАЖЕННЯ: телефон із вікном запису]';
+					<?php
+					// Без зображення картка стає в одну колонку. Порожній
+					// прямокутник замість нього нічого не додає: заголовок,
+					// текст і кнопка самодостатні.
+					$bi = (int) get_field( 'book_image', $pid );
+					if ( $bi ) :
 						?>
-					</div>
+						<div class="bookcard-img">
+							<?php echo wp_get_attachment_image( $bi, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] ); ?>
+						</div>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 		</div>

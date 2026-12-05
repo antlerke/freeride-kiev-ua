@@ -116,19 +116,27 @@ while ( have_posts() ) :
 	<?php if ( $albums ) : ?>
 		<section class="wrap" style="padding: 0 24px 40px">
 			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span>Галерея</h2>
+			<?php $album_data = []; ?>
 			<div class="gl-albums" data-rev-group="up">
-				<?php foreach ( $albums as $a ) :
-					$img = (int) ( $a['image'] ?? 0 );
-					$url = (string) ( $a['url'] ?? '' );
-					$el  = $url ? 'a' : 'div'; ?>
+				<?php foreach ( $albums as $ai => $a ) :
+					// Знімки альбому лежать у самому полі, тож альбом
+					// відкривається тут же, без окремої сторінки. Обкладинка
+					// за замовчуванням — перший кадр: ставити її окремо
+					// означає завести ще одне місце, яке треба не забути.
+					$shots = array_values( array_filter( array_map( 'intval', (array) ( $a['photos'] ?? [] ) ) ) );
+					$img   = (int) ( $a['image'] ?? 0 ) ?: ( $shots[0] ?? 0 );
+					$url   = (string) ( $a['url'] ?? '' );
+					$n     = (int) ( $a['count'] ?? 0 ) ?: count( $shots );
+					$el    = $shots ? 'button' : ( $url ? 'a' : 'div' ); ?>
 					<<?php echo $el; ?> class="gl-album" data-tag="<?php echo esc_attr( trim( (string) ( $a['tag'] ?? '' ) ) ); ?>"
-						<?php if ( $url ) : ?>href="<?php echo esc_url( $url ); ?>"<?php endif; ?>>
+						<?php if ( $shots ) : ?>type="button" data-album="<?php echo (int) $ai; ?>"<?php endif; ?>
+						<?php if ( ! $shots && $url ) : ?>href="<?php echo esc_url( $url ); ?>"<?php endif; ?>>
 						<span class="gl-album-img">
 							<?php echo $img
 								? wp_get_attachment_image( $img, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] )
 								: '<span class="gl-ph" style="aspect-ratio:4/3">[ФОТО]</span>'; ?>
-							<?php if ( ! empty( $a['count'] ) ) : ?>
-								<span class="gl-kind"><?php echo fr_icon( 'i-ext', 15 ); ?><?php echo esc_html( (string) (int) $a['count'] ); ?></span>
+							<?php if ( $n ) : ?>
+								<span class="gl-kind"><?php echo fr_icon( 'i-ext', 15 ); ?><?php echo esc_html( (string) $n ); ?></span>
 							<?php endif; ?>
 						</span>
 						<span class="gl-album-foot">
@@ -136,8 +144,38 @@ while ( have_posts() ) :
 							<?php echo fr_icon( 'i-arrow', 18 ); ?>
 						</span>
 					</<?php echo $el; ?>>
+
+					<?php
+					if ( $shots ) {
+						$album_data[ $ai ] = [
+							'title' => (string) $a['title'],
+							'shots' => array_map(
+								static function ( int $id ): array {
+									$full = wp_get_attachment_image_src( $id, 'fr-hero' );
+									return [
+										'src' => $full ? $full[0] : '',
+										'w'   => $full ? (int) $full[1] : 0,
+										'h'   => $full ? (int) $full[2] : 0,
+										'alt' => (string) get_post_meta( $id, '_wp_attachment_image_alt', true ),
+									];
+								},
+								$shots
+							),
+						];
+					}
+					?>
 				<?php endforeach; ?>
 			</div>
+
+			<?php if ( $album_data ) : ?>
+				<?php // Поза сіткою: все, що лежить усередині .gl-albums, скрипт
+					  // появи вважає карткою й роздає йому чергу на анімацію. ?>
+				<script type="application/json" id="gl-albums-data"><?php echo wp_json_encode( $album_data ); ?></script>
+
+				<!-- Перегляд альбому. Порожній до першого кліку: розмітку
+				     малює gallery.js, бо до кліку вона нікому не потрібна. -->
+				<div class="gl-view" id="gl-view" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Перегляд альбому"></div>
+			<?php endif; ?>
 		</section>
 	<?php endif; ?>
 
