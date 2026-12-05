@@ -157,7 +157,11 @@ $gal = array_values( array_filter( array_map( 'fr_photo_id', (array) ( $cfg['gal
 $gpid = fr_by_slug( 'page', 'galereya' );
 if ( $gpid && $gal ) {
 	if ( function_exists( 'update_field' ) ) {
-		update_field( 'featured', array_map( static function ( $id ) {
+		// Поле за ключем, а не за назвою: `featured` є і в галереї, і у
+		// відгуках («Показувати на головній»), і коли шаблон сторінки ще
+		// не page-gallery.php, ACF за назвою знаходить чуже поле-галочку
+		// й пише масив у сирому вигляді — репітер потім не читається.
+		update_field( 'field_fr_gp_feat', array_map( static function ( $id ) {
 			return [ 'image' => $id, 'kind' => 'photo', 'tag' => '', 'title' => '', 'url' => '', 'length' => '' ];
 		}, $gal ), $gpid );
 	}

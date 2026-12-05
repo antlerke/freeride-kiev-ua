@@ -126,7 +126,7 @@ foreach ( $cfg['albums'] as $a ) {
 if ( ! $albums ) {
 	WP_CLI::error( 'Жодного кадру не завантажилося — поле albums не чіпаю.' );
 }
-update_field( 'albums', $albums, $gid );
+update_field( 'field_fr_gp_alb', $albums, $gid ); // за ключем: назву ACF може звести на чуже поле
 WP_CLI::success( sprintf(
 	'Альбомів: %d, кадрів нових %d, уже було %d.',
 	count( $albums ), $new, $old
