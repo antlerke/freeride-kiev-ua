@@ -18,7 +18,13 @@ while ( have_posts() ) :
 	the_post();
 	$pid    = get_the_ID();
 	$score = fr_review_score();
-	$vids  = fr_reviews( [ 'kind' => 'video' ] );
+	// Відеовідгук без посилання на саме відео — порожня картка з сірим
+	// прямокутником замість кадру. Такі не показуємо: блок зникає цілком,
+	// доки не з'явиться хоч одне справжнє відео.
+	$vids = array_values( array_filter(
+		fr_reviews( [ 'kind' => 'video' ] ),
+		static fn( $v ) => (string) get_field( 'video_url', $v->ID ) !== ''
+	) );
 	$texts = fr_reviews( [ 'kind' => 'text' ] );
 
 	// Курси, про які справді є відгуки — фільтр не має пропонувати порожнечу
@@ -64,14 +70,19 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
-	<?php if ( $vids && $texts ) : ?>
+	<?php // Рейка фільтрів потрібна й без відео: вибір за курсом і посилання
+	// на Google корисні самі по собі. Перемикачі «відео / текстові»
+	// з'являються лише тоді, коли є що перемикати.
+	if ( $texts ) : ?>
 		<section class="wrap" style="padding: 0 24px 26px">
 			<div class="filters" id="filters" data-rev="up">
-				<button class="pill-btn" type="button" data-show="all" aria-pressed="true">Усі відгуки (<?php echo esc_html( (string) ( count( $vids ) + count( $texts ) ) ); ?>)</button>
-				<button class="pill-btn" type="button" data-show="video" aria-pressed="false">
-					<?php echo fr_icon( 'i-play', 17 ); ?>Відео (<?php echo esc_html( (string) count( $vids ) ); ?>)</button>
-				<button class="pill-btn" type="button" data-show="text" aria-pressed="false">
-					<?php echo fr_icon( 'i-quote', 17 ); ?>Текстові (<?php echo esc_html( (string) count( $texts ) ); ?>)</button>
+				<?php if ( $vids ) : ?>
+					<button class="pill-btn" type="button" data-show="all" aria-pressed="true">Усі відгуки (<?php echo esc_html( (string) ( count( $vids ) + count( $texts ) ) ); ?>)</button>
+					<button class="pill-btn" type="button" data-show="video" aria-pressed="false">
+						<?php echo fr_icon( 'i-play', 17 ); ?>Відео (<?php echo esc_html( (string) count( $vids ) ); ?>)</button>
+					<button class="pill-btn" type="button" data-show="text" aria-pressed="false">
+						<?php echo fr_icon( 'i-quote', 17 ); ?>Текстові (<?php echo esc_html( (string) count( $texts ) ); ?>)</button>
+				<?php endif; ?>
 				<?php if ( $gu = get_field( 'google_url', $pid ) ) : ?>
 					<a class="pill-btn" href="<?php echo esc_url( $gu ); ?>" target="_blank" rel="noopener">
 						<?php echo fr_icon( 'i-google', 17 ); ?>На Google<?php echo fr_icon( 'i-ext', 15 ); ?></a>
@@ -112,7 +123,7 @@ while ( have_posts() ) :
 						<span class="vid-shot<?php echo has_post_thumbnail( $v->ID ) ? '' : ' ph'; ?>">
 							<?php echo has_post_thumbnail( $v->ID )
 								? get_the_post_thumbnail( $v->ID, 'fr-card', [ 'alt' => '', 'loading' => 'lazy' ] )
-								: '[ФОТО: кадр з відео]'; ?>
+								: ''; ?>
 						</span>
 						<?php if ( $c ) : ?><span class="vid-tag"><?php echo esc_html( (string) get_field( 'code', $c ) ); ?></span><?php endif; ?>
 						<span class="vid-play"><?php echo fr_icon( 'i-play', 22 ); ?></span>
@@ -184,10 +195,11 @@ while ( have_posts() ) :
 								$url  = (string) ( $p['url'] ?? '' );
 								$tag  = $url ? 'a' : 'span';
 								?>
-								<<?php echo $tag; ?> class="<?php echo $logo ? '' : 'ph'; ?>"<?php if ( $url ) : ?> href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"<?php endif; ?>>
-									<?php echo $logo
+								<<?php echo $tag; ?> class="<?php echo $logo ? '' : 'press-txt'; ?>"<?php if ( $url ) : ?> href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"<?php endif; ?>>
+									<?php // Без файлу логотипа — назва видання текстом, а не «[ЛОГО: …]».
+									echo $logo
 										? wp_get_attachment_image( $logo, 'medium', false, [ 'alt' => esc_attr( (string) $p['name'] ), 'loading' => 'lazy' ] )
-										: '[ЛОГО: ' . esc_html( (string) $p['name'] ) . ']'; ?>
+										: '<span class="press-name">' . esc_html( (string) $p['name'] ) . '</span>'; ?>
 								</<?php echo $tag; ?>>
 							<?php endforeach; ?>
 						</div>

@@ -122,9 +122,16 @@ $fid = (int) get_option( 'page_on_front' );
 <?php if ( $qt = get_field( 'quote_text', $fid ) ) : $rating = (int) ( get_field( 'quote_rating', $fid ) ?: 5 ); ?>
 	<section class="wrap" id="review" style="padding: 0 24px 40px">
 		<div class="quote" data-rev="up">
-			<?php $qa = (int) get_field( 'quote_photo', $fid ); ?>
-			<div class="quote-ava<?php echo $qa ? '' : ' ph'; ?>"<?php echo $qa ? '' : ' style="padding:0; font-size:10px"'; ?>>
-				<?php echo $qa ? wp_get_attachment_image( $qa, 'thumbnail', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО]'; ?>
+			<?php
+			// Без фото — монограма з імені автора: порожнє коло або текстова
+			// заглушка в такому помітному блоці виглядали як недогляд.
+			$qa  = (int) get_field( 'quote_photo', $fid );
+			$qau = (string) get_field( 'quote_author', $fid );
+			?>
+			<div class="quote-ava<?php echo $qa ? '' : ' mono'; ?>" aria-hidden="true">
+				<?php echo $qa
+					? wp_get_attachment_image( $qa, 'thumbnail', false, [ 'alt' => '', 'loading' => 'lazy' ] )
+					: esc_html( mb_strtoupper( mb_substr( $qau, 0, 1, 'UTF-8' ), 'UTF-8' ) ); ?>
 			</div>
 			<div class="quote-text">
 				<span class="quote-mark" aria-hidden="true">&ldquo;</span>

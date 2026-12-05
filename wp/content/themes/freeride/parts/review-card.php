@@ -30,8 +30,16 @@ if ( $mate )   { $about[] = 'інструктор ' . get_the_title( $mate ); }
 <article class="rev" data-course="<?php echo esc_attr( $course ? (string) get_field( 'code', $course ) : '' ); ?>"
 	data-mate="<?php echo esc_attr( (string) $mate ); ?>">
 	<div class="rev-who">
-		<div class="rev-ava<?php echo has_post_thumbnail( $rid ) ? '' : ' ph'; ?>" aria-hidden="true">
-			<?php echo has_post_thumbnail( $rid ) ? get_the_post_thumbnail( $rid, 'thumbnail', [ 'alt' => '', 'loading' => 'lazy' ] ) : ''; ?>
+		<?php
+		// Фото автора є далеко не в кожного відгуку, а порожнє сіре коло
+		// виглядає як недовантажена картинка. Замість нього — монограма:
+		// перша літера імені, яке й так стоїть поруч.
+		$ava = has_post_thumbnail( $rid );
+		?>
+		<div class="rev-ava<?php echo $ava ? '' : ' mono'; ?>" aria-hidden="true">
+			<?php echo $ava
+				? get_the_post_thumbnail( $rid, 'thumbnail', [ 'alt' => '', 'loading' => 'lazy' ] )
+				: esc_html( mb_strtoupper( mb_substr( wp_strip_all_tags( get_the_title( $rid ) ), 0, 1, 'UTF-8' ), 'UTF-8' ) ); ?>
 		</div>
 		<div>
 			<b><?php echo esc_html( get_the_title( $rid ) ); ?></b>

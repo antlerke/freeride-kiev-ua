@@ -195,6 +195,12 @@
 }
 .rev-who { display: flex; gap: 13px; align-items: center; }
 .rev-ava { flex: none; width: 54px; height: 54px; border-radius: 50%; background: #D9D7D0; }
+/* Монограма замість фото: та сама кружечка, але з літерою — читається
+   як свідоме рішення, а не як картинка, що не завантажилася. */
+.rev-ava.mono {
+  display: grid; place-items: center; background: var(--line);
+  color: var(--ink-2); font-size: 22px; font-weight: 800; line-height: 1;
+}
 .rev-who b { display: block; font-size: 16px; font-weight: 800; }
 .rev-course { display: block; font-size: 13.5px; color: var(--ink-2); }
 .rev-date { display: block; font-size: 13px; color: var(--ink-3); margin-top: 4px; }
@@ -220,7 +226,14 @@
 .press > div + div { border-left: 1px solid var(--line); }
 .press h3 { margin: 0 0 16px; font-size: 19px; }
 .press-logos { display: flex; flex-wrap: wrap; gap: 12px; }
-.press-logos .ph { font-size: 12.5px; padding: 12px 16px; border-radius: 12px; }
+/* Доки логотипа немає — назва видання текстом: не сіра пляма, а підпис. */
+.press-txt {
+  display: inline-flex; align-items: center; padding: 11px 17px;
+  border: 1px solid var(--line); border-radius: 12px; text-decoration: none;
+}
+.press-name { font-size: 14.5px; font-weight: 700; color: var(--ink-2); letter-spacing: -0.01em; }
+a.press-txt:hover { border-color: var(--ink-3); }
+a.press-txt:hover .press-name { color: var(--ink); }
 .google-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .google-row .score-big b { font-size: 26px !important; }
 
