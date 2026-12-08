@@ -58,6 +58,18 @@ $c     = function_exists( 'fr_contacts' ) ? fr_contacts() : [ 'phone' => '', 'ph
 			<div class="bk-courses" role="tablist" aria-label="Програми"></div>
 		</div>
 
+		<?php
+		// Окремі години. Багато хто приходить не на курс, а потренуватися
+		// чи відновити навички після зими (замовник, 2026-12-08). Ставки
+		// тут ті самі, що в калькуляторі: і те, й те читає «Курси →
+		// Ціни → Додаткові заняття».
+		?>
+		<div class="bk-step bk-step-extra" hidden>
+			<b class="bk-lbl"><?php echo fr_icon( 'i-clock', 18 ); ?> Додаткові заняття</b>
+			<p class="bk-extra-note">Одна година з інструктором — потренуватися або відновити навички.</p>
+			<div class="bk-extras bk-courses" role="tablist" aria-label="Окремі заняття"></div>
+		</div>
+
 		<div class="bk-step">
 			<b class="bk-lbl"><?php echo fr_icon( 'i-cal', 18 ); ?> Коли вам зручно</b>
 			<div class="bk-days" role="tablist" aria-label="Дні"></div>
@@ -105,7 +117,8 @@ $c     = function_exists( 'fr_contacts' ) ? fr_contacts() : [ 'phone' => '', 'ph
 			</button>
 
 			<p class="bk-small">Передоплати немає — платите на місці. Якщо плани зміняться, попередьте
-				<?php if ( $c['phone'] ) : ?>за телефоном <?php echo esc_html( $c['phone'] ); ?><?php endif; ?>.</p>
+				<?php if ( $c['phone'] ) : ?>за телефоном
+					<a href="tel:<?php echo esc_attr( $c['phone_raw'] ?: $c['phone'] ); ?>"><?php echo esc_html( $c['phone'] ); ?></a><?php endif; ?>.</p>
 		</form>
 
 		<div class="bk-done" hidden>

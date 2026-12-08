@@ -24,6 +24,8 @@
 
   var courseS = root.querySelector('.bk-step-course');
   var courseB = root.querySelector('.bk-courses');
+  var extraS  = root.querySelector('.bk-step-extra');
+  var extraB  = root.querySelector('.bk-extras');
 
   // Курс, який записують. На сторінці курсу він заданий розміткою
   // і не міняється; на спільній сторінці запису людина обирає сама.
@@ -43,6 +45,7 @@
 
   var dayFmt = new Intl.DateTimeFormat('uk-UA', { weekday: 'short' });
   var numFmt = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'short' });
+  var uahFmt = new Intl.NumberFormat('uk-UA');
 
   function show(el, on) { if (el) el.hidden = !on; }
 
@@ -103,6 +106,7 @@
         DATA = d;
         course = d.course || course;
         renderCourses();
+        renderExtras();
         renderDays();
         show(wait, false);
         show(body, true);
@@ -116,6 +120,12 @@
     var list = DATA.courses || [];
     for (var i = 0; i < list.length; i++) {
       if (list[i].slug === course) return list[i];
+    }
+    // Окремі години підписані назвою заняття, а не кодом програми:
+    // коду в них немає й бути не може.
+    var ex = DATA.extras || [];
+    for (var j = 0; j < ex.length; j++) {
+      if (ex[j].slug === course) return { code: ex[j].label, title: '', hours: 1 };
     }
     return null;
   }
@@ -165,6 +175,36 @@
       courseB.appendChild(b);
     });
     show(courseS, true);
+  }
+
+  /* Окремі заняття по годині. Поруч із програмами, але окремим
+     кроком: це не «менший курс», а інша причина прийти — потренувати
+     те, що вже вмієш. Ставку пишемо просто в кнопці, бо тут, на
+     відміну від курсу, вся вартість і є ця одна година. */
+  function renderExtras() {
+    var list = DATA.extras || [];
+    if (fixed || !list.length) return show(extraS, false);
+
+    extraB.innerHTML = '';
+    list.forEach(function (e) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bk-course bk-extra' + (e.slug === course ? ' is-on' : '');
+      b.dataset.course = e.slug;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', e.slug === course ? 'true' : 'false');
+
+      var name = document.createElement('b');
+      name.textContent = e.label;
+      b.appendChild(name);
+
+      var sub = document.createElement('s');
+      sub.textContent = '1 година · ' + uahFmt.format(e.rate) + ' грн';
+      b.appendChild(sub);
+
+      extraB.appendChild(b);
+    });
+    show(extraS, true);
   }
 
   /* Години обраного дня з урахуванням фільтра по інструктору. */
@@ -323,7 +363,9 @@
     load(pick.date, false);
   });
 
-  courseB.addEventListener('click', function (e) {
+  /* Вибір програми — спільний для курсів і окремих годин: обране
+     одне на обидва списки, тож і обробник один. */
+  function onProgram(e) {
     var b = e.target.closest('.bk-course');
     if (!b || b.dataset.course === course) return;
     course = b.dataset.course;
@@ -337,7 +379,10 @@
     show(done, false);
     show(errBox, false);
     load();
-  });
+  }
+
+  courseB.addEventListener('click', onProgram);
+  if (extraB) extraB.addEventListener('click', onProgram);
 
   daysB.addEventListener('click', function (e) {
     var b = e.target.closest('.bk-day');

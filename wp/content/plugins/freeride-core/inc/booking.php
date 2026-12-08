@@ -131,14 +131,20 @@ function fr_booking_slots_route( WP_REST_Request $req ): WP_REST_Response {
 	// звіряємо зі своїм списком, тож обрати можна лише те, що сайт
 	// справді пропонує.
 	$course  = sanitize_title( (string) $req->get_param( 'course' ) );
-	$known   = fr_bookable_courses();
+	$courses = fr_bookable_courses();
+	// Окремі години йдуть тим самим шляхом, що й курси: та сама
+	// послуга на 60 хвилин, той самий календар. Різниця лише в тому,
+	// як їх підписати, тому у відповідь вони йдуть окремим списком.
+	$extras  = fr_bookable_extras();
+	$known   = $courses + $extras;
 	$pid     = $known[ $course ]['service'] ?? 0;
 	$service = $pid ? ( $services[ $pid ] ?? null ) : null;
 
 	// Курс не назвали або його послуга зникла з CRM — беремо перший
-	// курс зі списку, щоб форма не лишалася порожньою.
+	// курс зі списку, щоб форма не лишалася порожньою. Саме курс, не
+	// окрему годину: з каталогу сюди приходять по програмі.
 	if ( ! $service ) {
-		foreach ( $known as $slug => $c ) {
+		foreach ( $courses as $slug => $c ) {
 			if ( isset( $services[ $c['service'] ] ) ) {
 				$service = $services[ $c['service'] ];
 				// Віддаємо слаг, який справді взяли: інакше форма не
@@ -228,7 +234,16 @@ function fr_booking_slots_route( WP_REST_Request $req ): WP_REST_Response {
 				'title' => $c['title'],
 				'hours' => $c['hours'],
 			],
-			$known
+			$courses
+		) ),
+		'extras'      => array_values( array_map(
+			static fn( array $e ): array => [
+				'slug'  => $e['slug'],
+				'label' => $e['label'],
+				'rate'  => $e['rate'],
+				'icon'  => $e['icon'],
+			],
+			$extras
 		) ),
 		'instructors' => $people,
 		'days'        => $slots,
@@ -326,7 +341,10 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 	// Записати можна лише на те, що сайт пропонує. У CRM послуг може
 	// бути більше — заведені для кабінету, старі, тимчасові; через
 	// форму вони недосяжні.
-	$allowed = array_column( fr_bookable_courses(), 'service' );
+	$allowed = array_merge(
+		array_column( fr_bookable_courses(), 'service' ),
+		array_column( fr_bookable_extras(), 'service' )
+	);
 	if ( $allowed && ! in_array( $pid, array_map( 'intval', $allowed ), true ) ) {
 		return fr_booking_err( 'service', 'На цю програму не записують онлайн.' );
 	}

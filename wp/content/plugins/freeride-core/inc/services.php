@@ -70,6 +70,82 @@ function fr_bookable_courses(): array {
 	return $out;
 }
 
+/**
+ * Окремі заняття по годині.
+ *
+ * Чимала частина людей приходить не на курс, а на одну годину —
+ * потренуватися або відновити навички після зими (замовник,
+ * 2026-12-08). Окремого типу запису під них немає навмисно: ставки
+ * вже лежать у «Курси → Ціни → Додаткові заняття», звідки їх бере
+ * калькулятор. Другий список тих самих годин у другому місці
+ * розійшовся б із першим після першої ж зміни ціни.
+ *
+ * Іконку беремо з типів занять: у репітері цін її немає, а тип
+ * той самий, що й у складі курсів.
+ *
+ * @return array<string,array{id:string,code:string,label:string,rate:int,icon:string}>
+ */
+function fr_extra_lessons(): array {
+	$icons = [];
+	foreach ( (array) get_field( 'lesson_types', 'option' ) as $row ) {
+		if ( ! empty( $row['id'] ) ) {
+			$icons[ (string) $row['id'] ] = (string) ( $row['icon'] ?? 'i-moto' );
+		}
+	}
+
+	$out = [];
+	foreach ( (array) get_field( 'extras', 'option' ) as $row ) {
+		$type = (string) ( $row['type'] ?? '' );
+		$rate = (int) ( $row['rate'] ?? 0 );
+		$name = trim( (string) ( $row['label'] ?? '' ) );
+		if ( '' === $type || '' === $name || $rate <= 0 ) {
+			continue;
+		}
+		$out[ $type ] = [
+			'id'    => $type,
+			// Префікс потрібен, щоб код заняття не зіткнувся з кодом
+			// курсу: і те, й те лежить в Appointer одним списком.
+			'code'  => 'EXTRA-' . strtoupper( $type ),
+			'label' => $name,
+			'rate'  => $rate,
+			'icon'  => $icons[ $type ] ?? 'i-moto',
+		];
+	}
+	return $out;
+}
+
+/**
+ * Окремі заняття, на які вже можна записатися онлайн.
+ *
+ * Номер послуги не зберігаємо ніде: шукаємо за кодом у списку, який
+ * однаково вже прийшов із CRM і лежить у кеші. Так воно само собою
+ * лагодиться після будь-якого перенесення бази — а в окремого
+ * заняття й немає запису, у якому той номер тримати.
+ *
+ * Слаг із префіксом `extra-`: ним заняття ходить у формі запису
+ * нарівні з курсом, і сплутати його зі слагом курсу не можна.
+ */
+function fr_bookable_extras(): array {
+	$by_code = [];
+	foreach ( fr_ap_services() as $s ) {
+		if ( '' !== ( $s['code'] ?? '' ) ) {
+			$by_code[ $s['code'] ] = (int) $s['id'];
+		}
+	}
+
+	$out = [];
+	foreach ( fr_extra_lessons() as $e ) {
+		$pid = $by_code[ $e['code'] ] ?? 0;
+		if ( ! $pid ) {
+			continue;
+		}
+		$e['slug']    = 'extra-' . $e['id'];
+		$e['service'] = $pid;
+		$out[ $e['slug'] ] = $e;
+	}
+	return $out;
+}
+
 /** Назва послуги в Appointer: коротка, бо її видно в клітинці календаря. */
 function fr_service_name( int $course_id ): string {
 	$title = get_the_title( $course_id );
@@ -181,6 +257,51 @@ function fr_services_sync( bool $apply ): array {
 			update_post_meta( $c->ID, 'appointer_service', $pid );
 			$report[] = [ 'ok', $code . ' → #' . $pid ];
 		}
+	}
+
+	// Окремі заняття. Та сама механіка, але без мета-поля: прив'язка
+	// тримається кодом EXTRA-*, який ми самі й пишемо.
+	foreach ( fr_extra_lessons() as $e ) {
+		$known = $by_code[ $e['code'] ] ?? null;
+		$body  = [
+			'nameML'   => [ 'nameUk' => $e['label'] ],
+			'duration' => FR_LESSON_MINUTES,
+			'workCost' => 0,
+			'price'    => (float) $e['rate'],
+			'code'     => $e['code'],
+			'isActive' => true,
+		];
+
+		if ( $known ) {
+			$pid  = (int) $known['productId'];
+			$same = $e['label'] === (string) ( $known['nameML']['nameUk'] ?? '' )
+				&& abs( $e['rate'] - (float) ( $known['price'] ?? 0 ) ) < 0.01
+				&& FR_LESSON_MINUTES === (int) ( $known['duration'] ?? 0 );
+
+			if ( $same ) {
+				$report[] = [ 'ok', sprintf( '%s → #%d «%s», без змін', $e['code'], $pid, $e['label'] ) ];
+				continue;
+			}
+			$report[] = [ 'patch', sprintf( '%s → #%d «%s», %d грн/год', $e['code'], $pid, $e['label'], $e['rate'] ) ];
+			if ( $apply ) {
+				$res = fr_ap( 'PATCH', '/services/' . $pid, $body );
+				if ( is_wp_error( $res ) ) {
+					$report[] = [ 'error', $e['code'] . ': ' . $res->get_error_message() ];
+				}
+			}
+			continue;
+		}
+
+		$report[] = [ 'create', sprintf( '%s «%s», %d грн/год', $e['code'], $e['label'], $e['rate'] ) ];
+		if ( ! $apply ) {
+			continue;
+		}
+		$res = fr_ap( 'POST', '/services', $body );
+		if ( is_wp_error( $res ) ) {
+			$report[] = [ 'error', $e['code'] . ': ' . $res->get_error_message() ];
+			continue;
+		}
+		$report[] = [ 'ok', $e['code'] . ' → #' . (int) ( $res['productId'] ?? 0 ) ];
 	}
 
 	if ( $apply ) {
