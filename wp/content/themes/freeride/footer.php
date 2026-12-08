@@ -81,6 +81,20 @@
     endif;
     ?>
     <button type="button" class="cc-reopen" data-cc-open><?php esc_html_e( 'Налаштування кукі', 'freeride' ); ?></button>
+
+    <?php
+    /*
+     * Підпис агенції. Напис однаковий обома мовами: це підпис, а не
+     * текст сторінки, — як клеймо на рамі мотоцикла.
+     *
+     * Сердечко намальоване тут, а не взяте зі спрайта: спрайт
+     * збирається з макетів у docs/ (див. tools/build-sprite.py), а цей
+     * значок до системи знаків сайту не належить і в макетах його
+     * немає. Дописувати його туди заради одного рядка в підвалі —
+     * більше мороки, ніж користі.
+     */
+    ?>
+    <span class="sfoot-made">made with <svg width="12" height="12" viewBox="0 0 16 16" aria-label="love" role="img"><path d="M8 14.2 2.5 8.9a3.5 3.5 0 0 1 5-4.9l.5.5.5-.5a3.5 3.5 0 0 1 5 4.9L8 14.2Z" fill="currentColor"/></svg> by <a href="https://siteshine.net" target="_blank" rel="noopener">SiteShine.net</a></span>
   </div>
 </footer>
 

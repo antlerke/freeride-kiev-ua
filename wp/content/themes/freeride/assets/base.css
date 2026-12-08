@@ -399,6 +399,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); ou
   border-top: 1px solid rgba(255,255,255,.22);
 }
 .sfoot-bottom span:first-child { flex-grow: 1; }
+/* Підпис агенції — власним рядком під рештою й праворуч: він тут
+   найтихіший, і ставити його в один ряд із політикою означало б
+   прирівняти його до того, що відвідувачеві справді потрібно. */
+/* Відступ праворуч — під кнопку дзвінка: вона висить на тому самому
+   куті екрана й накрила б саме посилання.
+
+   Без opacity: тут проходить лише чистий білий (див. --on-slate угорі),
+   і будь-яке приглушення опускає рядок нижче за норму. Тихішим він
+   лишається за рахунок розміру. */
+.sfoot-made { flex-basis: 100%; text-align: right; padding-inline-end: 58px; font-size: 12.5px; }
+/* Сам #69BE28 на сірому дає 2,07:1 — для значка беремо світлу зелень
+   із верху градієнта кнопки: 3,3:1, норма для графіки. */
+.sfoot-made svg { vertical-align: -1px; margin: 0 1px; color: #A5E96B; }
+.sfoot-made a { color: inherit; }
 .sfoot-note { font-style: italic; }
 
 @media (hover: hover) and (pointer: fine) {
@@ -406,7 +420,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); ou
   .sfoot-soc a:hover { transform: translateY(-2px); }
 }
 @media (max-width: 980px) { .sfoot-in { grid-template-columns: 1fr 1fr; gap: 30px 24px; } }
-@media (max-width: 560px) { .sfoot-in { grid-template-columns: 1fr; gap: 26px; } }
+@media (max-width: 560px) {
+  .sfoot-in { grid-template-columns: 1fr; gap: 26px; }
+  /* У стовпчик вирівнювання праворуч виглядає випадковим, а кнопка
+     дзвінка на вузькому екрані стоїть уже не над цим рядком. */
+  .sfoot-made { text-align: left; padding-inline-end: 0; }
+}
 
 /* Найвужчі екрани: «конфіденційності» — 16 літер, і в 32px воно не
    влазить у 320px за жодного переносу слів. Дозволяємо перенос
