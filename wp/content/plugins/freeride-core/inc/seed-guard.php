@@ -42,6 +42,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Відбитки полів сторінки — в її ж мета-даних. */
+/**
+ * За якими статусами сід шукає свої записи.
+ *
+ * Шукати треба й серед знятих із публікації, і в кошику: інакше сід
+ * не знаходить сторінку, яку контент-менеджер приховав, і створює
+ * дублікат із слагом `-2`. Так на тестовій копії за чотири прогони
+ * завелося чотири «Gift certificate».
+ */
+const FR_SEED_LOOKUP_STATUS = [ 'publish', 'draft', 'pending', 'private', 'future', 'trash' ];
+
 const FR_SEED_STAMP_META = '_fr_seed';
 
 /** Відбитки полів екранів налаштувань — окремою опцією. */
@@ -126,6 +136,7 @@ function fr_seed_guard_on(): void {
 		'skipped' => [],
 		'written' => [],
 		'titles'  => [],
+		'held'    => [],
 	];
 	add_filter( 'acf/pre_update_value', 'fr_seed_guard_check', 5, 4 );
 	add_filter( 'wp_insert_post_data', 'fr_seed_title_filter', 20, 2 );
@@ -192,17 +203,19 @@ function fr_seed_guard_off(): array {
 		$by_post[ $key ][]     = $name;
 	}
 
-	// Заголовок відбиваємо від остаточної назви: сід перейменовує
-	// частину сторінок двічі за прогін.
-	foreach ( array_keys( $g['titles'] ?? [] ) as $pid ) {
-		$by_post[ (int) $pid ][] = 'post_title';
+	// Назву й статус відбиваємо від остаточного значення: сід
+	// перейменовує частину сторінок двічі за прогін.
+	foreach ( $g['titles'] ?? [] as $pid => $names ) {
+		foreach ( array_keys( $names ) as $name ) {
+			$by_post[ (int) $pid ][] = $name;
+		}
 	}
 
 	foreach ( $by_post as $pid => $names ) {
 		$stamp = fr_seed_stamp_read( $pid );
 		foreach ( array_unique( $names ) as $name ) {
-			$stamp[ $name ] = 'post_title' === $name
-				? md5( (string) get_post_field( 'post_title', (int) $pid, 'raw' ) )
+			$stamp[ $name ] = in_array( $name, FR_SEED_POST_FIELDS, true )
+				? md5( (string) get_post_field( $name, (int) $pid, 'raw' ) )
 				: fr_seed_raw_hash( $pid, $name );
 		}
 		fr_seed_stamp_write( $pid, $stamp );
@@ -220,18 +233,23 @@ function fr_seed_skip_label( $post_id, string $name ): string {
 	if ( fr_seed_is_options( $post_id ) ) {
 		return 'налаштування → ' . $name;
 	}
-	$title = get_the_title( (int) $post_id );
-	if ( 'post_title' === $name ) {
-		$name = 'назва сторінки';
-	}
+	// Саму назву, без «Чернетка:» та «Особисте:», які додає get_the_title.
+	$title = (string) get_post_field( 'post_title', (int) $post_id, 'raw' );
+	$human = [
+		'post_title'  => 'назва сторінки',
+		'post_status' => 'статус сторінки',
+	];
+	$name  = $human[ $name ] ?? $name;
 	return ( $title ?: '#' . (int) $post_id ) . ' → ' . $name;
 }
 
 /**
- * Те саме для заголовка сторінки.
+ * Те саме для назви та статусу сторінки.
  *
- * Заголовок — не поле ACF, фільтр ACF його не бачить, а перейменовану
- * в адмінці сторінку сід повертав би до своєї назви щодеплою.
+ * Це не поля ACF, фільтр ACF їх не бачить: перейменовану в адмінці
+ * сторінку сід повертав би до своєї назви щодеплою, а зняту з
+ * публікації — публікував би знову (`fr_seed_post()` жорстко пише
+ * `post_status => 'publish'`).
  *
  * Чому фільтром, а не перевіркою в місці виклику: сід перейменовує
  * частину сторінок двічі за прогін — спершу загальний помічник дає
@@ -243,6 +261,8 @@ function fr_seed_skip_label( $post_id, string $name ): string {
  * wp_insert_post_data — єдина точка, крізь яку проходить будь-яка
  * зміна запису, хоч би звідки її зробили.
  */
+const FR_SEED_POST_FIELDS = [ 'post_title', 'post_status' ];
+
 function fr_seed_title_filter( array $data, array $postarr ): array {
 	if ( ! isset( $GLOBALS['fr_seed_guard'] ) ) {
 		return $data;
@@ -253,32 +273,51 @@ function fr_seed_title_filter( array $data, array $postarr ): array {
 		return $data;   // новий запис: правити ще нічого
 	}
 
-	// Цю назву сід уже міняв цього прогону — отже вона його, і решту
-	// перейменувань пропускаємо без перевірок. Інакше друге
-	// перейменування («Відгуки» → «Відгуки про FreeRide») порівнювало б
-	// відбиток із назвою, яку сід сам же щойно поставив.
-	if ( isset( $GLOBALS['fr_seed_guard']['titles'][ $id ] ) ) {
-		return $data;
+	$stamp = fr_seed_stamp_read( $id );
+
+	foreach ( FR_SEED_POST_FIELDS as $name ) {
+		if ( ! isset( $data[ $name ] ) ) {
+			continue;
+		}
+
+		// Це поле сід уже міняв цього прогону — отже воно його, і решту
+		// записів пропускаємо без перевірок. Інакше друге перейменування
+		// («Відгуки» → «Відгуки про FreeRide») порівнювало б відбиток із
+		// назвою, яку сід сам же щойно поставив.
+		if ( isset( $GLOBALS['fr_seed_guard']['titles'][ $id ][ $name ] ) ) {
+			continue;
+		}
+
+		$current = (string) get_post_field( $name, $id, 'raw' );
+
+		// Уже притримали цього прогону — тримаємо й далі, не питаючи.
+		// wp_update_post добирає відсутні поля з наявного запису, тож
+		// кожне наступне оновлення тієї ж сторінки несе вже притримане
+		// значення. Без цієї перевірки воно виглядало б як «сід написав
+		// те саме», знімало б захист і відбивалося б у відбиток —
+		// і наступного деплою сторінка знову ставала б опублікованою.
+		if ( isset( $GLOBALS['fr_seed_guard']['held'][ $id ][ $name ] ) ) {
+			$data[ $name ] = $current;
+			continue;
+		}
+
+		if ( ! isset( $stamp[ $name ] ) || $stamp[ $name ] === md5( $current ) ) {
+			// Таке саме, яким сід його лишив, — хай пише що хоче.
+			$GLOBALS['fr_seed_guard']['titles'][ $id ][ $name ] = true;
+			continue;
+		}
+
+		if ( (string) $data[ $name ] === $current ) {
+			// Перше ж, що сід пише цього прогону, збіглося з тим, що в
+			// базі: руки й сід хочуть того самого, берегти нічого.
+			$GLOBALS['fr_seed_guard']['titles'][ $id ][ $name ] = true;
+			continue;
+		}
+
+		$GLOBALS['fr_seed_guard']['skipped'][ $id . '|' . $name ] = [ $id, $name ];
+		$GLOBALS['fr_seed_guard']['held'][ $id ][ $name ]         = true;
+		$data[ $name ]                                            = $current;
 	}
-
-	$current = (string) get_post_field( 'post_title', $id, 'raw' );
-	$stamp   = fr_seed_stamp_read( $id );
-
-	if ( ! isset( $stamp['post_title'] ) || $stamp['post_title'] === md5( $current ) ) {
-		// Назва така сама, якою сід її лишив, — хай пише що хоче.
-		$GLOBALS['fr_seed_guard']['titles'][ $id ] = true;
-		return $data;
-	}
-
-	if ( (string) ( $data['post_title'] ?? '' ) === $current ) {
-		// Руки збіглися з сідом: нічого не бережемо, знімаємо позначку.
-		unset( $GLOBALS['fr_seed_guard']['skipped'][ $id . '|post_title' ] );
-		$GLOBALS['fr_seed_guard']['titles'][ $id ] = true;
-		return $data;
-	}
-
-	$GLOBALS['fr_seed_guard']['skipped'][ $id . '|post_title' ] = [ $id, 'post_title' ];
-	$data['post_title']                                         = $current;
 
 	return $data;
 }

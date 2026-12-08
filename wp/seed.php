@@ -34,7 +34,7 @@ function fr_seed_post( string $type, string $slug, array $data ): int {
 	$found = get_posts( [
 		'post_type'   => $type,
 		'name'        => $slug,
-		'post_status' => [ 'publish', 'draft', 'pending' ],
+		'post_status' => FR_SEED_LOOKUP_STATUS,
 		'numberposts' => 1,
 	] );
 	// WordPress 7 перевіряє шаблон під час оновлення: якщо файл теми

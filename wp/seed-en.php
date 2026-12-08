@@ -37,7 +37,7 @@ function fr_en_twin( string $type, string $uk_slug, string $en_slug, array $data
 	$uk = get_posts( [
 		'post_type'   => $type,
 		'name'        => $uk_slug,
-		'post_status' => [ 'publish', 'draft', 'pending' ],
+		'post_status' => FR_SEED_LOOKUP_STATUS,
 		'numberposts' => 1,
 	] );
 	if ( ! $uk ) {
@@ -48,7 +48,7 @@ function fr_en_twin( string $type, string $uk_slug, string $en_slug, array $data
 	$found = get_posts( [
 		'post_type'   => $type,
 		'name'        => $en_slug,
-		'post_status' => [ 'publish', 'draft', 'pending' ],
+		'post_status' => FR_SEED_LOOKUP_STATUS,
 		'numberposts' => 1,
 	] );
 

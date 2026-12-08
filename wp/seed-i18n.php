@@ -87,7 +87,7 @@ $types = [ 'page', 'post', 'fr_course', 'fr_mate' ];
 $fixed = 0;
 foreach ( get_posts( [
 	'post_type'   => $types,
-	'post_status' => [ 'publish', 'draft', 'pending', 'private' ],
+	'post_status' => FR_SEED_LOOKUP_STATUS,
 	'numberposts' => -1,
 	'fields'      => 'ids',
 ] ) as $pid ) {
