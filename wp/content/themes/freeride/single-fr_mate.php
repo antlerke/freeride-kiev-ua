@@ -58,18 +58,23 @@ while ( have_posts() ) :
 			<?php if ( $rating ) : ?>
 				<?php
 				$n    = (int) $rating['count'];
-				$word = ( 1 === $n % 10 && 11 !== $n % 100 ) ? 'відгук'
-					: ( ( $n % 10 >= 2 && $n % 10 <= 4 && ( $n % 100 < 10 || $n % 100 >= 20 ) ) ? 'відгуки' : 'відгуків' );
+				$word = fr_plural( $n, 'відгук', 'відгуки', 'відгуків' );
 				$full = (int) round( (float) $rating['rate'] );
 				?>
 				<p class="mate-score">
 					<b><?php echo esc_html( number_format_i18n( $rating['rate'], 1 ) ); ?></b>
-					<span class="mate-stars" role="img" aria-label="<?php echo esc_attr( sprintf( 'Оцінка %s з 5', number_format_i18n( $rating['rate'], 1 ) ) ); ?>">
+					<span class="mate-stars" role="img" aria-label="<?php
+						/* translators: %s — оцінка на кшталт «4,9». */
+						echo esc_attr( sprintf( __( 'Оцінка %s з 5', 'freeride' ), number_format_i18n( $rating['rate'], 1 ) ) );
+						?>">
 						<?php for ( $i = 1; $i <= 5; $i++ ) : ?>
 							<i class="<?php echo $i <= $full ? 'is-on' : ''; ?>" aria-hidden="true"><?php echo fr_icon( 'i-star', 17 ); ?></i>
 						<?php endfor; ?>
 					</span>
-					<s><?php echo esc_html( $n . ' ' . $word . ' після занять' ); ?></s>
+					<s><?php
+						/* translators: 1 — кількість, 2 — слово «відгук» у потрібній формі. */
+						echo esc_html( sprintf( __( '%1$d %2$s після занять', 'freeride' ), $n, $word ) );
+						?></s>
 				</p>
 			<?php endif; ?>
 
@@ -97,7 +102,10 @@ while ( have_posts() ) :
 			<p class="mate-cta">
 				<a class="btn btn-go btn-xl" href="<?php echo esc_url( $book ); ?>">
 					<?php echo fr_icon( 'i-cal', 21 ); ?>
-					<span><b><?php echo esc_html( $own_book && $gen ? 'Записатися до ' . $gen : 'Записатися на заняття' ); ?></b></span>
+					<span><b><?php
+						/* translators: %s — імʼя інструктора в родовому відмінку. */
+						echo esc_html( $own_book && $gen ? sprintf( __( 'Записатися до %s', 'freeride' ), $gen ) : __( 'Записатися на заняття', 'freeride' ) );
+						?></b></span>
 					<?php echo fr_icon( 'i-arrow', 20 ); ?>
 				</a>
 			</p>
@@ -106,23 +114,26 @@ while ( have_posts() ) :
 
 	<?php if ( $fb || $own ) : ?>
 		<section class="wrap mate-page" style="padding: 0 24px 56px">
-			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span>Що кажуть учні</h2>
+			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span><?php esc_html_e( 'Що кажуть учні', 'freeride' ); ?></h2>
 
 			<?php if ( $fb ) : ?>
 				<?php if ( $own ) : ?>
-					<h3 class="fb-group">Після занять</h3>
+					<h3 class="fb-group"><?php esc_html_e( 'Після занять', 'freeride' ); ?></h3>
 				<?php endif; ?>
 				<div class="fbs">
 					<?php foreach ( $fb as $f ) : ?>
 						<article class="fb">
 							<div class="fb-head">
-								<p class="fb-stars" role="img" aria-label="<?php echo esc_attr( $f['rate'] . ' з 5' ); ?>">
+								<p class="fb-stars" role="img" aria-label="<?php
+									/* translators: %d — оцінка від 1 до 5. */
+									echo esc_attr( sprintf( __( '%d з 5', 'freeride' ), (int) $f['rate'] ) );
+									?>">
 									<?php for ( $i = 1; $i <= 5; $i++ ) : ?>
 										<i class="<?php echo $i <= (int) $f['rate'] ? 'is-on' : ''; ?>" aria-hidden="true"><?php echo fr_icon( 'i-star', 14 ); ?></i>
 									<?php endfor; ?>
 								</p>
 								<?php // Не прикраса: це єдине, що пояснює відсутність імені ?>
-								<span class="fb-ok"><?php echo fr_icon( 'i-shield', 14 ); ?>Перевірений</span>
+								<span class="fb-ok"><?php echo fr_icon( 'i-shield', 14 ); ?><?php esc_html_e( 'Перевірений', 'freeride' ); ?></span>
 							</div>
 							<?php if ( $f['text'] ) : ?>
 								<p class="fb-text"><?php echo esc_html( $f['text'] ); ?></p>
@@ -133,13 +144,12 @@ while ( have_posts() ) :
 						</article>
 					<?php endforeach; ?>
 				</div>
-				<p class="fb-note">Запрошення лишити відгук приходить лише тому, хто був на занятті.
-					Тому ці оцінки без імен — і тому їх неможливо написати збоку.</p>
+				<p class="fb-note"><?php esc_html_e( 'Запрошення лишити відгук приходить лише тому, хто був на занятті. Тому ці оцінки без імен — і тому їх неможливо написати збоку.', 'freeride' ); ?></p>
 			<?php endif; ?>
 
 			<?php if ( $own ) : ?>
 				<?php if ( $fb ) : ?>
-					<h3 class="fb-group">Історії випускників</h3>
+					<h3 class="fb-group"><?php esc_html_e( 'Історії випускників', 'freeride' ); ?></h3>
 				<?php endif; ?>
 				<div class="revs">
 					<?php foreach ( $own as $r ) { get_template_part( 'parts/review-card', null, [ 'review' => $r ] ); } ?>

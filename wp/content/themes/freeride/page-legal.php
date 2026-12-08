@@ -38,18 +38,21 @@ while ( have_posts() ) :
 			<?php if ( $updated ) : ?>
 				<?php // Українська локаль віддає місяць із великої — у середині речення це помилка
 				$d = mb_strtolower( (string) wp_date( 'j F Y', strtotime( (string) $updated ) ), 'UTF-8' ); ?>
-				<span><?php echo fr_icon( 'i-clock', 18 ); ?>Оновлено <?php echo esc_html( $d ); ?></span>
+				<span><?php echo fr_icon( 'i-clock', 18 ); ?><?php
+				/* translators: %s — дата оновлення документа. */
+				printf( esc_html__( 'Оновлено %s', 'freeride' ), esc_html( $d ) );
+				?></span>
 			<?php endif; ?>
 			<?php if ( is_array( $file ) && ! empty( $file['url'] ) ) : ?>
-				<a href="<?php echo esc_url( $file['url'] ); ?>" download><?php echo fr_icon( 'i-doc', 18 ); ?>Завантажити файлом</a>
+				<a href="<?php echo esc_url( $file['url'] ); ?>" download><?php echo fr_icon( 'i-doc', 18 ); ?><?php esc_html_e( 'Завантажити файлом', 'freeride' ); ?></a>
 			<?php endif; ?>
 		</div>
 	</section>
 
 	<section class="wrap legal<?php echo $show_toc ? '' : ' is-solo'; ?>">
 		<?php if ( $show_toc ) : ?>
-			<nav class="legal-toc" aria-label="Зміст документа">
-				<b>Зміст</b>
+			<nav class="legal-toc" aria-label="<?php esc_attr_e( 'Зміст документа', 'freeride' ); ?>">
+				<b><?php esc_html_e( 'Зміст', 'freeride' ); ?></b>
 				<?php foreach ( $toc as $t ) : ?>
 					<a href="#<?php echo esc_attr( $t['id'] ); ?>"><?php echo esc_html( $t['text'] ); ?></a>
 				<?php endforeach; ?>

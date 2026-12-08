@@ -35,7 +35,7 @@ while ( have_posts() ) :
 					<?php echo $fp ? wp_get_attachment_image( $fp, 'fr-card', false, [ 'alt' => esc_attr( (string) $fname ), 'loading' => 'lazy' ] ) : '[ФОТО: вертикальний портрет засновника]'; ?>
 				</div>
 				<div class="founder-body">
-					<p class="kicker-sm">Засновник FreeRide</p>
+					<p class="kicker-sm"><?php esc_html_e( 'Засновник FreeRide', 'freeride' ); ?></p>
 					<h2><?php echo esc_html( (string) $fname ); ?></h2>
 					<?php if ( $fr = get_field( 'founder_role', $pid ) ) : ?>
 						<p class="founder-role"><?php echo esc_html( $fr ); ?></p>
@@ -73,12 +73,12 @@ while ( have_posts() ) :
 			<div class="mission-veil"></div>
 			<div class="wrap mission-in">
 				<div class="mission-txt" data-rev="left">
-					<h2><span class="slash"><i></i><i></i></span>Наша місія</h2>
+					<h2><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Наша місія', 'freeride' ); ?></h2>
 					<?php if ( $mtxt ) : ?><p><?php echo esc_html( $mtxt ); ?></p><?php endif; ?>
 				</div>
 				<?php if ( $prin ) : ?>
 					<div data-rev="right">
-						<h3 style="margin:0"><span class="slash"><i></i><i></i></span>Наші принципи</h3>
+						<h3 style="margin:0"><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Наші принципи', 'freeride' ); ?></h3>
 						<div class="principles">
 							<?php foreach ( $prin as $p ) : ?>
 								<div class="principle"><?php echo fr_icon( (string) ( $p['icon'] ?: 'i-check' ), 34 ); ?>
@@ -95,12 +95,12 @@ while ( have_posts() ) :
 	<?php if ( $mates ) : ?>
 		<section class="wrap" style="padding: 48px 24px">
 			<div class="head-row" data-rev="up">
-				<h2><span class="slash"><i></i><i></i></span>Команда інструкторів</h2>
+				<h2><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Команда інструкторів', 'freeride' ); ?></h2>
 				<?php
 				$team = get_page_by_path( 'komanda' );
 				if ( $team ) :
 					?>
-					<a href="<?php echo esc_url( (string) get_permalink( $team ) ); ?>" style="font-weight:700; font-size:15px">Уся команда →</a>
+					<a href="<?php echo esc_url( (string) get_permalink( $team ) ); ?>" style="font-weight:700; font-size:15px"><?php esc_html_e( 'Уся команда →', 'freeride' ); ?></a>
 				<?php endif; ?>
 			</div>
 			<div class="team" data-rev-group="up">
@@ -130,7 +130,7 @@ while ( have_posts() ) :
 			<div class="duo">
 				<?php if ( $steps ) : ?>
 					<div class="duo-col" data-rev="left">
-						<h2><span class="slash"><i></i><i></i></span>Як ми навчаємо</h2>
+						<h2><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Як ми навчаємо', 'freeride' ); ?></h2>
 						<div class="duo-split">
 							<div class="steps">
 								<?php foreach ( $steps as $s ) : ?>
@@ -148,7 +148,7 @@ while ( have_posts() ) :
 
 				<?php if ( $chips ) : ?>
 					<div class="duo-col" data-rev="right">
-						<h2><span class="slash"><i></i><i></i></span>Наша техніка та екіпірування</h2>
+						<h2><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Наша техніка та екіпірування', 'freeride' ); ?></h2>
 						<?php $gi = (int) get_field( 'gear_image', $pid ); ?>
 						<div class="duo-wide<?php echo $gi ? '' : ' ph'; ?>">
 							<?php echo $gi ? wp_get_attachment_image( $gi, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО: мотоцикли школи в ряд]'; ?>
@@ -172,7 +172,7 @@ while ( have_posts() ) :
 		<?php fr_final_media( $pid ); ?>
 		<div class="final-veil"></div>
 		<div class="wrap final-in">
-			<h2>Приєднуйтесь до спільноти FreeRide!</h2>
+			<h2><?php esc_html_e( 'Приєднуйтесь до спільноти FreeRide!', 'freeride' ); ?></h2>
 			<?php if ( $ft = get_field( 'final_text', $pid ) ) : ?>
 				<p><?php echo esc_html( $ft ); ?></p>
 			<?php endif; ?>

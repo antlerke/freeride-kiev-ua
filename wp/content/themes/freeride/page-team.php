@@ -32,7 +32,7 @@ while ( have_posts() ) :
 				<?php foreach ( $mates as $m ) { get_template_part( 'parts/mate-card', null, [ 'mate' => $m ] ); } ?>
 			</div>
 		<?php else : ?>
-			<p>Інструкторів ще не додано. Розділ «Інструктори» в адмінці.</p>
+			<p><?php esc_html_e( 'Інструкторів ще не додано. Розділ «Інструктори» в адмінці.', 'freeride' ); ?></p>
 		<?php endif; ?>
 	</section>
 
@@ -45,8 +45,8 @@ while ( have_posts() ) :
 		fr_final_media(); ?>
 		<div class="final-veil"></div>
 		<div class="wrap final-in">
-			<h2>Хочете потрапити саме до цього інструктора?</h2>
-			<p>Скажіть про це при записі — підберемо зручний час.</p>
+			<h2><?php esc_html_e( 'Хочете потрапити саме до цього інструктора?', 'freeride' ); ?></h2>
+			<p><?php esc_html_e( 'Скажіть про це при записі — підберемо зручний час.', 'freeride' ); ?></p>
 			<?php get_template_part( 'parts/cta-trial' ); ?>
 		</div>
 	</section>

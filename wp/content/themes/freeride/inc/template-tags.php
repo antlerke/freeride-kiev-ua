@@ -22,6 +22,20 @@ function fr_is_uk(): bool {
 }
 
 /**
+ * Форми множини, які вміє перекладати gettext.
+ *
+ * Потрібна лише заради make-pot: у fr_plural() слова приходять
+ * змінними, а зі змінної msgid не витягнеш, тож у шаблоні перекладу
+ * цих рядків просто не було б. Тут вони записані явно.
+ */
+function fr_plural_forms(): array {
+	return [
+		'година' => _n_noop( 'година', 'годин', 'freeride' ),
+		'відгук' => _n_noop( 'відгук', 'відгуків', 'freeride' ),
+	];
+}
+
+/**
  * Множина. Українська рахується тут, англійська — через gettext.
  *
  * Стандартне правило WordPress для неперекладених рядків — «n не 1»,
@@ -34,7 +48,10 @@ function fr_is_uk(): bool {
  */
 function fr_plural( int $n, string $one, string $few, string $many ): string {
 	if ( ! fr_is_uk() ) {
-		return _n( $one, $many, $n, 'freeride' );
+		$forms = fr_plural_forms();
+		return isset( $forms[ $one ] )
+			? translate_nooped_plural( $forms[ $one ], $n, 'freeride' )
+			: _n( $one, $many, $n, 'freeride' );
 	}
 	$mod10  = $n % 10;
 	$mod100 = $n % 100;

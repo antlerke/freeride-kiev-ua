@@ -32,14 +32,14 @@ while ( have_posts() ) :
 		<div class="certrow" data-rev="up">
 			<?php
 			get_template_part( 'parts/certificate-card', null, [
-				'caption' => (string) ( get_field( 'card_caption', $pid ) ?: 'Подарунковий сертифікат' ),
+				'caption' => (string) ( get_field( 'card_caption', $pid ) ?: __( 'Подарунковий сертифікат', 'freeride' ) ),
 				'note'    => (string) get_field( 'card_note', $pid ),
 				'value'   => (string) get_field( 'card_value', $pid ),
 				'term'    => (string) get_field( 'card_term', $pid ),
 			] );
 			?>
 			<div class="certrow-txt">
-				<h2>Що можна подарувати</h2>
+				<h2><?php esc_html_e( 'Що можна подарувати', 'freeride' ); ?></h2>
 				<?php if ( $gifts ) : ?>
 					<div class="gifts">
 						<?php foreach ( $gifts as $g ) :
@@ -55,12 +55,12 @@ while ( have_posts() ) :
 								</div>
 								<div class="gift-price">
 									<?php if ( $price ) : ?>
-										<b><?php echo esc_html( number_format_i18n( $price ) ); ?> грн</b>
+										<b><?php echo esc_html( number_format_i18n( $price ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></b>
 									<?php elseif ( ! empty( $g['price_note'] ) ) : ?>
 										<b><?php echo esc_html( $g['price_note'] ); ?></b>
 									<?php endif; ?>
 									<?php if ( $href ) : ?>
-										<a href="<?php echo esc_url( (string) $href ); ?>">про курс →</a>
+										<a href="<?php echo esc_url( (string) $href ); ?>"><?php esc_html_e( 'про курс →', 'freeride' ); ?></a>
 									<?php endif; ?>
 								</div>
 							</div>
@@ -69,10 +69,14 @@ while ( have_posts() ) :
 				<?php endif; ?>
 				<?php $calc = get_page_by_path( 'kalkulyator' ); ?>
 				<?php if ( $calc ) : ?>
-					<p class="certrow-hint"><?php echo fr_icon( 'i-calc', 20 ); ?><span>Можна
-						подарувати й власну програму — зберіть її в
-						<a href="<?php echo esc_url( (string) get_permalink( $calc ) ); ?>">калькуляторі</a>
-						і назвіть суму при замовленні.</span></p>
+					<p class="certrow-hint"><?php echo fr_icon( 'i-calc', 20 ); ?><span><?php
+						printf(
+							/* translators: 1 і 2 — відкривальний і закривальний теги посилання на калькулятор. */
+							esc_html__( 'Можна подарувати й власну програму — зберіть її в %1$sкалькуляторі%2$s і назвіть суму при замовленні.', 'freeride' ),
+							'<a href="' . esc_url( (string) get_permalink( $calc ) ) . '">',
+							'</a>'
+						);
+						?></span></p>
 				<?php endif; ?>
 				<?php if ( $env = get_field( 'envelope_note', $pid ) ) : ?>
 					<p class="certrow-env"><?php echo fr_icon( 'i-check', 19, 'perk-ic' ); ?><span><?php echo esc_html( $env ); ?></span></p>
@@ -84,7 +88,7 @@ while ( have_posts() ) :
 	<?php $steps = (array) ( get_field( 'steps', $pid ) ?: [] ); ?>
 	<?php if ( $steps ) : ?>
 		<section class="wrap" style="padding: 0 24px 44px">
-			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span>Як це працює</h2>
+			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span><?php esc_html_e( 'Як це працює', 'freeride' ); ?></h2>
 			<div class="howto" data-rev-group="up">
 				<?php foreach ( $steps as $i => $s ) : ?>
 					<div class="howto-step">
@@ -102,15 +106,15 @@ while ( have_posts() ) :
 		<div class="duo-form" data-rev-group="up">
 			<?php
 			get_template_part( 'parts/lead-form', null, [
-				'title'  => 'Замовити сертифікат',
+				'title'  => __( 'Замовити сертифікат', 'freeride' ),
 				'intro'  => (string) get_field( 'form_intro', $pid ),
-				'button' => 'Замовити',
-				'topic'  => 'Подарунковий сертифікат',
+				'button' => __( 'Замовити', 'freeride' ),
+				'topic'  => __( 'Подарунковий сертифікат', 'freeride' ),
 			] );
 			?>
 			<?php if ( $ship ) : ?>
 				<div class="ship">
-					<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span>Як отримати</h2>
+					<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span><?php esc_html_e( 'Як отримати', 'freeride' ); ?></h2>
 					<?php foreach ( $ship as $d ) : ?>
 						<div class="ship-row">
 							<span class="ship-ic"><?php echo fr_icon( (string) ( $d['icon'] ?: 'i-check' ), 22 ); ?></span>

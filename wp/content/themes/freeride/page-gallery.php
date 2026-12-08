@@ -36,7 +36,10 @@ while ( have_posts() ) :
 			<?php if ( $v = get_field( 'hero_video', $pid ) ) : ?>
 				<a class="gl-play" href="<?php echo esc_url( $v ); ?>" target="_blank" rel="noopener">
 					<span class="gl-play-btn"><?php echo fr_icon( 'i-play', 22 ); ?></span>
-					<span>Дивитися<br>відео про FreeRide</span>
+					<span><?php
+					/* translators: %s — тег <br>, що переносить напис на другий рядок. */
+					printf( esc_html__( 'Дивитися%sвідео про FreeRide', 'freeride' ), '<br>' );
+					?></span>
 				</a>
 			<?php endif; ?>
 		</div>
@@ -44,7 +47,7 @@ while ( have_posts() ) :
 
 	<?php if ( $albums ) : ?>
 		<section class="wrap" style="padding: 0 24px 40px">
-			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span>Галерея</h2>
+			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span><?php esc_html_e( 'Галерея', 'freeride' ); ?></h2>
 			<?php $album_data = []; ?>
 			<div class="gl-albums" data-rev-group="up">
 				<?php foreach ( $albums as $ai => $a ) :
@@ -103,7 +106,7 @@ while ( have_posts() ) :
 
 				<!-- Перегляд альбому. Порожній до першого кліку: розмітку
 				     малює gallery.js, бо до кліку вона нікому не потрібна. -->
-				<div class="gl-view" id="gl-view" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Перегляд альбому"></div>
+				<div class="gl-view" id="gl-view" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Перегляд альбому', 'freeride' ); ?>"></div>
 			<?php endif; ?>
 		</section>
 	<?php endif; ?>
@@ -130,7 +133,7 @@ while ( have_posts() ) :
 					<?php endif; ?>
 					<?php if ( $cu = get_field( 'cta_url', $pid ) ) : ?>
 						<a class="btn btn-go btn-xl" href="<?php echo esc_url( $cu ); ?>" target="_blank" rel="noopener">
-							<span><b><?php echo esc_html( (string) ( get_field( 'cta_button', $pid ) ?: 'Підписатися' ) ); ?></b></span>
+							<span><b><?php echo esc_html( (string) ( get_field( 'cta_button', $pid ) ?: __( 'Підписатися', 'freeride' ) ) ); ?></b></span>
 							<?php echo fr_icon( 'i-arrow', 20 ); ?></a>
 					<?php endif; ?>
 				</div>

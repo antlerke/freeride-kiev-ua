@@ -46,7 +46,7 @@ while ( have_posts() ) :
 	<?php if ( $steps ) : ?>
 		<section class="wrap" style="padding: 0 24px 44px">
 			<div class="route-head" data-rev="up">
-				<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span>Як ми працюємо</h2>
+				<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span><?php esc_html_e( 'Як ми працюємо', 'freeride' ); ?></h2>
 				<?php if ( $intro = get_field( 'intro', $pid ) ) : ?>
 					<p><?php echo esc_html( $intro ); ?></p>
 				<?php endif; ?>
@@ -82,7 +82,7 @@ while ( have_posts() ) :
 		<section class="wrap" style="padding: 0 24px 44px">
 			<div class="pricebox" data-rev="up">
 				<div class="pricebox-head">
-					<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span>Скільки це коштує</h2>
+					<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span><?php esc_html_e( 'Скільки це коштує', 'freeride' ); ?></h2>
 					<?php if ( $pv = get_field( 'proof_value', $pid ) ) : ?>
 						<div class="proof"><b><?php echo esc_html( $pv ); ?></b><span><?php echo esc_html( (string) get_field( 'proof_text', $pid ) ); ?></span></div>
 					<?php endif; ?>
@@ -114,10 +114,10 @@ while ( have_posts() ) :
 		<div class="duo-form" data-rev-group="up">
 			<?php
 			get_template_part( 'parts/lead-form', null, [
-				'title'  => 'Шукаєте мотоцикл?',
+				'title'  => __( 'Шукаєте мотоцикл?', 'freeride' ),
 				'intro'  => (string) get_field( 'form_intro', $pid ),
-				'button' => 'Надіслати запит',
-				'topic'  => 'Підбір мотоцикла',
+				'button' => __( 'Надіслати запит', 'freeride' ),
+				'topic'  => __( 'Підбір мотоцикла', 'freeride' ),
 			] );
 			?>
 			<?php $pi = (int) get_field( 'proof_image', $pid ); ?>

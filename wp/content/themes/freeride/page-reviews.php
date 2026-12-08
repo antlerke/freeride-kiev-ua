@@ -56,7 +56,10 @@ while ( have_posts() ) :
 			<?php if ( $score['count'] ) : ?>
 				<div class="stat">
 					<div class="score-big"><b><?php echo esc_html( number_format_i18n( $score['avg'], 1 ) ); ?></b><?php echo fr_icon( 'i-star', 22, 'star-on' ); ?></div>
-					<div><span><?php echo esc_html( sprintf( '%d %s на сайті', $score['count'], _n( 'відгук', 'відгуків', $score['count'], 'freeride' ) ) ); ?></span></div>
+					<div><span><?php
+						/* translators: 1 — кількість, 2 — слово «відгук» у потрібній формі. */
+						echo esc_html( sprintf( __( '%1$d %2$s на сайті', 'freeride' ), $score['count'], fr_plural( (int) $score['count'], 'відгук', 'відгуки', 'відгуків' ) ) );
+						?></span></div>
 				</div>
 			<?php endif; ?>
 			<?php if ( $g = get_field( 'google_rating', $pid ) ) : ?>
@@ -77,21 +80,21 @@ while ( have_posts() ) :
 		<section class="wrap" style="padding: 0 24px 26px">
 			<div class="filters" id="filters" data-rev="up">
 				<?php if ( $vids ) : ?>
-					<button class="pill-btn" type="button" data-show="all" aria-pressed="true">Усі відгуки (<?php echo esc_html( (string) ( count( $vids ) + count( $texts ) ) ); ?>)</button>
+					<button class="pill-btn" type="button" data-show="all" aria-pressed="true"><?php esc_html_e( 'Усі відгуки', 'freeride' ); ?> (<?php echo esc_html( (string) ( count( $vids ) + count( $texts ) ) ); ?>)</button>
 					<button class="pill-btn" type="button" data-show="video" aria-pressed="false">
-						<?php echo fr_icon( 'i-play', 17 ); ?>Відео (<?php echo esc_html( (string) count( $vids ) ); ?>)</button>
+						<?php echo fr_icon( 'i-play', 17 ); ?><?php esc_html_e( 'Відео', 'freeride' ); ?> (<?php echo esc_html( (string) count( $vids ) ); ?>)</button>
 					<button class="pill-btn" type="button" data-show="text" aria-pressed="false">
-						<?php echo fr_icon( 'i-quote', 17 ); ?>Текстові (<?php echo esc_html( (string) count( $texts ) ); ?>)</button>
+						<?php echo fr_icon( 'i-quote', 17 ); ?><?php esc_html_e( 'Текстові', 'freeride' ); ?> (<?php echo esc_html( (string) count( $texts ) ); ?>)</button>
 				<?php endif; ?>
 				<?php if ( $gu = get_field( 'google_url', $pid ) ) : ?>
 					<a class="pill-btn" href="<?php echo esc_url( $gu ); ?>" target="_blank" rel="noopener">
-						<?php echo fr_icon( 'i-google', 17 ); ?>На Google<?php echo fr_icon( 'i-ext', 15 ); ?></a>
+						<?php echo fr_icon( 'i-google', 17 ); ?><?php esc_html_e( 'На Google', 'freeride' ); ?><?php echo fr_icon( 'i-ext', 15 ); ?></a>
 				<?php endif; ?>
 				<span class="spacer"></span>
 				<?php if ( count( $course_codes ) > 1 ) : ?>
-					<label class="pill-btn" style="gap:10px">За курсом
+					<label class="pill-btn" style="gap:10px"><?php esc_html_e( 'За курсом', 'freeride' ); ?>
 						<select id="by-course" style="font:inherit; font-weight:700; border:0; background:transparent; color:inherit">
-							<option value="all">усі</option>
+							<option value="all"><?php esc_html_e( 'усі', 'freeride' ); ?></option>
 							<?php foreach ( $course_codes as $code ) : ?>
 								<option value="<?php echo esc_attr( $code ); ?>"><?php echo esc_html( $code ); ?></option>
 							<?php endforeach; ?>
@@ -105,15 +108,15 @@ while ( have_posts() ) :
 	<?php if ( $vids ) : ?>
 		<section class="wrap" id="sec-video" style="padding: 0 24px 48px">
 			<div class="head-row" data-rev="up">
-				<h2><span class="slash"><i></i><i></i></span>Відеовідгуки наших учнів</h2>
+				<h2><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Відеовідгуки наших учнів', 'freeride' ); ?></h2>
 				<?php if ( count( $vids ) > 2 ) : ?>
 					<span class="vid-nav">
-						<button type="button" data-scroll="-1" aria-label="Попередні відео"><?php echo fr_icon( 'i-arrow', 18 ); ?></button>
-						<button type="button" data-scroll="1" aria-label="Наступні відео"><?php echo fr_icon( 'i-arrow', 18 ); ?></button>
+						<button type="button" data-scroll="-1" aria-label="<?php esc_attr_e( 'Попередні відео', 'freeride' ); ?>"><?php echo fr_icon( 'i-arrow', 18 ); ?></button>
+						<button type="button" data-scroll="1" aria-label="<?php esc_attr_e( 'Наступні відео', 'freeride' ); ?>"><?php echo fr_icon( 'i-arrow', 18 ); ?></button>
 					</span>
 				<?php endif; ?>
 			</div>
-			<div class="vids" id="vids" role="region" aria-label="Відеовідгуки" tabindex="0">
+			<div class="vids" id="vids" role="region" aria-label="<?php esc_attr_e( 'Відеовідгуки', 'freeride' ); ?>" tabindex="0">
 				<?php foreach ( $vids as $v ) :
 					$c   = (int) get_field( 'course', $v->ID );
 					$url = (string) get_field( 'video_url', $v->ID );
@@ -140,12 +143,12 @@ while ( have_posts() ) :
 	<?php if ( $texts ) : ?>
 		<section class="wrap" id="sec-text" style="padding: 0 24px 48px">
 			<div class="head-row" data-rev="up">
-				<h2><span class="slash"><i></i><i></i></span>Що говорять наші учні</h2>
+				<h2><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Що говорять наші учні', 'freeride' ); ?></h2>
 			</div>
 			<div class="revs" id="revs" data-rev-group="up">
 				<?php foreach ( $texts as $t ) { get_template_part( 'parts/review-card', null, [ 'review' => $t ] ); } ?>
 			</div>
-			<p class="muted" id="revs-empty" hidden style="text-align:center; margin:18px 0 0">Про цей курс відгуків поки немає.</p>
+			<p class="muted" id="revs-empty" hidden style="text-align:center; margin:18px 0 0"><?php esc_html_e( 'Про цей курс відгуків поки немає.', 'freeride' ); ?></p>
 		</section>
 	<?php endif; ?>
 
@@ -176,7 +179,7 @@ while ( have_posts() ) :
 		?>
 		<section class="wrap" id="sec-outside" style="padding: 0 24px 48px">
 			<div class="head-row" data-rev="up">
-				<h2><span class="slash"><i></i><i></i></span><?php echo $texts ? 'Нас оцінюють і поза сайтом' : 'Що говорять наші учні'; ?></h2>
+				<h2><span class="slash"><i></i><i></i></span><?php echo esc_html( $texts ? __( 'Нас оцінюють і поза сайтом', 'freeride' ) : __( 'Що говорять наші учні', 'freeride' ) ); ?></h2>
 			</div>
 			<div class="elfsight-app-<?php echo esc_attr( $elf ); ?>" data-elfsight-app-lazy></div>
 		</section>
@@ -191,7 +194,7 @@ while ( have_posts() ) :
 			<div class="press" data-rev="up">
 				<?php if ( $press ) : ?>
 					<div>
-						<h3><span class="slash"><i></i><i></i></span>Про нас пишуть</h3>
+						<h3><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Про нас пишуть', 'freeride' ); ?></h3>
 						<div class="press-logos">
 							<?php foreach ( $press as $p ) :
 								$logo = (int) ( $p['logo'] ?? 0 );
@@ -210,13 +213,13 @@ while ( have_posts() ) :
 				<?php endif; ?>
 				<?php if ( $gu ) : ?>
 					<div>
-						<h3><span class="slash"><i></i><i></i></span>Рейтинг на Google</h3>
+						<h3><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Рейтинг на Google', 'freeride' ); ?></h3>
 						<div class="google-row">
 							<?php echo fr_icon( 'i-google', 26 ); ?>
 							<span class="score-big"><b style="font-family:'Montserrat',sans-serif; font-weight:800; font-style:italic"><?php echo esc_html( (string) ( get_field( 'google_rating', $pid ) ?: '—' ) ); ?></b>
 								<?php echo fr_icon( 'i-star', 20, 'perk-ic' ); ?></span>
 							<span class="muted" style="font-size:14.5px"><?php echo esc_html( (string) get_field( 'google_count', $pid ) ); ?></span>
-							<a class="pill-btn" href="<?php echo esc_url( $gu ); ?>" target="_blank" rel="noopener">Переглянути на карті<?php echo fr_icon( 'i-ext', 15 ); ?></a>
+							<a class="pill-btn" href="<?php echo esc_url( $gu ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Переглянути на карті', 'freeride' ); ?><?php echo fr_icon( 'i-ext', 15 ); ?></a>
 						</div>
 					</div>
 				<?php endif; ?>
@@ -228,8 +231,8 @@ while ( have_posts() ) :
 		<?php fr_final_media( $pid ); ?>
 		<div class="final-veil"></div>
 		<div class="wrap final-in">
-			<h2>Хочете так само?</h2>
-			<p>Почніть із пробного уроку — і напишіть свій відгук за кілька тижнів.</p>
+			<h2><?php esc_html_e( 'Хочете так само?', 'freeride' ); ?></h2>
+			<p><?php esc_html_e( 'Почніть із пробного уроку — і напишіть свій відгук за кілька тижнів.', 'freeride' ); ?></p>
 			<?php get_template_part( 'parts/cta-trial' ); ?>
 		</div>
 	</section>

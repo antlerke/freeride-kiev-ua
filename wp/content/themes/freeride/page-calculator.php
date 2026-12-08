@@ -33,20 +33,20 @@ get_header();
     <!-- ЛІВОРУЧ: ВИБІР -->
     <div class="calc-col">
       <div class="step">
-        <div class="step-head"><span class="num">1</span><h2>Оберіть курс</h2><s>або лише окремі заняття</s></div>
+        <div class="step-head"><span class="num">1</span><h2><?php esc_html_e( 'Оберіть курс', 'freeride' ); ?></h2><s><?php esc_html_e( 'або лише окремі заняття', 'freeride' ); ?></s></div>
         <fieldset style="border:0; margin:0; padding:0">
-          <legend class="sr">Курс або окремі заняття</legend>
+          <legend class="sr"><?php esc_html_e( 'Курс або окремі заняття', 'freeride' ); ?></legend>
           <div class="courses" id="courses"></div>
         </fieldset>
       </div>
 
       <div class="step">
-        <div class="step-head"><span class="num">2</span><h2 id="step2-head">Додайте додаткові заняття</h2><s id="step2-note">за потреби</s></div>
+        <div class="step-head"><span class="num">2</span><h2 id="step2-head"><?php esc_html_e( 'Додайте додаткові заняття', 'freeride' ); ?></h2><s id="step2-note"><?php esc_html_e( 'за потреби', 'freeride' ); ?></s></div>
         <div id="extras"></div>
       </div>
 
       <div class="step" id="step-docs">
-        <div class="step-head"><span class="num">3</span><h2>Додаткові документи</h2></div>
+        <div class="step-head"><span class="num">3</span><h2><?php esc_html_e( 'Додаткові документи', 'freeride' ); ?></h2></div>
         <div id="docs"></div>
       </div>
 
@@ -56,29 +56,28 @@ get_header();
     <!-- ПРАВОРУЧ: ПІДСУМОК -->
     <div class="calc-col" aria-live="polite">
       <div class="sum-head">
-        <h2>Ваша програма</h2>
+        <h2><?php esc_html_e( 'Ваша програма', 'freeride' ); ?></h2>
         <span class="badge" id="sum-badge"></span>
       </div>
       <div id="mix"></div>
 
-      <h3 class="sum-sub">Вартість програми</h3>
-      <p class="cost-cap" id="cost-base-cap">Базовий пакет</p>
+      <h3 class="sum-sub"><?php esc_html_e( 'Вартість програми', 'freeride' ); ?></h3>
+      <p class="cost-cap" id="cost-base-cap"><?php esc_html_e( 'Базовий пакет', 'freeride' ); ?></p>
       <div id="cost-base"></div>
       <div id="cost-add-wrap" hidden>
-        <p class="cost-cap is-add" id="cost-add-cap">Додано вручну</p>
+        <p class="cost-cap is-add" id="cost-add-cap"><?php esc_html_e( 'Додано вручну', 'freeride' ); ?></p>
         <div id="cost-add"></div>
       </div>
       <div class="total">
-        <span>Разом</span>
+        <span><?php esc_html_e( 'Разом', 'freeride' ); ?></span>
         <b id="total"></b>
         <small id="total-split" hidden></small>
       </div>
       <p class="upsell" id="upsell" hidden></p>
 
       <div class="vs" id="vs" hidden>
-        <h3 class="sum-sub" style="margin-bottom:6px">Порівняння пакетів</h3>
-        <p class="vs-rule">Скільки коштувало б зібрати склад повного курсу з меншого пакета
-          плюс окремі заняття. Розрахунок не залежить від того, що ви додали вручну вище.</p>
+        <h3 class="sum-sub" style="margin-bottom:6px"><?php esc_html_e( 'Порівняння пакетів', 'freeride' ); ?></h3>
+        <p class="vs-rule"><?php esc_html_e( 'Скільки коштувало б зібрати склад повного курсу з меншого пакета плюс окремі заняття. Розрахунок не залежить від того, що ви додали вручну вище.', 'freeride' ); ?></p>
         <div class="vs-grid">
           <div class="vs-card">
             <b id="vs-a-name"></b>
@@ -88,16 +87,16 @@ get_header();
           <span class="vs-mid" aria-hidden="true">VS</span>
           <div class="vs-card win">
             <b id="vs-b-name"></b>
-            <span>повна програма</span>
+            <span><?php esc_html_e( 'повна програма', 'freeride' ); ?></span>
             <strong id="vs-b-sum"></strong>
           </div>
         </div>
         <p class="save" id="save" hidden>
           <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><use href="#i-piggy"/></svg>
-          Економія: <span id="save-sum"></span>
+          <?php esc_html_e( 'Економія:', 'freeride' ); ?> <span id="save-sum"></span>
         </p>
         <p class="save" id="vs-equal" hidden style="color: var(--ink-2); font-size:15px">
-          Різниці у вартості немає
+          <?php esc_html_e( 'Різниці у вартості немає', 'freeride' ); ?>
         </p>
       </div>
 
@@ -108,32 +107,53 @@ get_header();
          data-book="<?php echo esc_url( fr_booking_url() ); ?>"
          href="<?php echo esc_url( fr_booking_url() ); ?>">
         <svg width="21" height="21" viewBox="0 0 24 24"><use href="#i-cal"/></svg>
-        <span><b id="cta-label">Записатися на курс</b></span>
+        <span><b id="cta-label"><?php esc_html_e( 'Записатися на курс', 'freeride' ); ?></b></span>
         <svg width="20" height="20" viewBox="0 0 20 20"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 
   <p class="calc-err" style="margin-top:20px" id="nojs">
-    Для розрахунку потрібен JavaScript. Повний прайс курсів і окремих занять —
-    на <a href="<?php echo esc_url( (string) get_post_type_archive_link( FR_COURSE ) ); ?>">сторінці курсів</a>.
+    <?php
+    printf(
+      /* translators: 1 і 2 — відкривальний і закривальний теги посилання на сторінку курсів. */
+      esc_html__( 'Для розрахунку потрібен JavaScript. Повний прайс курсів і окремих занять — на %1$sсторінці курсів%2$s.', 'freeride' ),
+      '<a href="' . esc_url( (string) get_post_type_archive_link( FR_COURSE ) ) . '">',
+      '</a>'
+    );
+    ?>
   </p>
 </section>
 
 <section class="wrap" style="padding: 0 24px 48px">
   <div class="bene" data-rev-group="up">
-    <div><svg width="28" height="28" viewBox="0 0 28 28"><use href="#i-target"/></svg><b>Прозорий<br>розрахунок</b></div>
-    <div><svg width="28" height="28" viewBox="0 0 28 28"><use href="#i-layers"/></svg><b>Реальні пакети<br>та економія</b></div>
-    <div><svg width="28" height="28" viewBox="0 0 28 28"><use href="#i-bolt"/></svg><b>Можливість<br>додати практику</b></div>
-    <div><svg width="28" height="28" viewBox="0 0 24 24"><use href="#i-cal"/></svg><b>Оплата<br>частинами</b></div>
-    <div><svg width="28" height="28" viewBox="0 0 28 28"><use href="#i-headset"/></svg><b>Допомога у виборі<br>від інструктора</b></div>
+    <div><svg width="28" height="28" viewBox="0 0 28 28"><use href="#i-target"/></svg><b><?php
+      /* translators: %s — тег <br>, що переносить напис на другий рядок. */
+      printf( esc_html__( 'Прозорий%sрозрахунок', 'freeride' ), '<br>' );
+      ?></b></div>
+    <div><svg width="28" height="28" viewBox="0 0 28 28"><use href="#i-layers"/></svg><b><?php
+      /* translators: %s — тег <br>, що переносить напис на другий рядок. */
+      printf( esc_html__( 'Реальні пакети%sта економія', 'freeride' ), '<br>' );
+      ?></b></div>
+    <div><svg width="28" height="28" viewBox="0 0 28 28"><use href="#i-bolt"/></svg><b><?php
+      /* translators: %s — тег <br>, що переносить напис на другий рядок. */
+      printf( esc_html__( 'Можливість%sдодати практику', 'freeride' ), '<br>' );
+      ?></b></div>
+    <div><svg width="28" height="28" viewBox="0 0 24 24"><use href="#i-cal"/></svg><b><?php
+      /* translators: %s — тег <br>, що переносить напис на другий рядок. */
+      printf( esc_html__( 'Оплата%sчастинами', 'freeride' ), '<br>' );
+      ?></b></div>
+    <div><svg width="28" height="28" viewBox="0 0 28 28"><use href="#i-headset"/></svg><b><?php
+      /* translators: %s — тег <br>, що переносить напис на другий рядок. */
+      printf( esc_html__( 'Допомога у виборі%sвід інструктора', 'freeride' ), '<br>' );
+      ?></b></div>
   </div>
 </section>
 <section class="final" id="final">
 	<?php fr_final_media(); ?>
 	<div class="final-veil"></div>
 	<div class="wrap final-in">
-		<h2>Не впевнені, який варіант ваш?</h2>
-		<p>Запишіться на пробний урок — інструктор оцінить навички та підкаже програму.</p>
+		<h2><?php esc_html_e( 'Не впевнені, який варіант ваш?', 'freeride' ); ?></h2>
+		<p><?php esc_html_e( 'Запишіться на пробний урок — інструктор оцінить навички та підкаже програму.', 'freeride' ); ?></p>
 		<?php
 		$trial = get_posts( [ 'post_type' => FR_COURSE, 'name' => 'probnyj', 'numberposts' => 1 ] );
 		if ( $trial ) :
@@ -141,7 +161,7 @@ get_header();
 			?>
 			<a class="btn btn-go btn-xl" href="<?php echo esc_url( get_permalink( $trial[0] ) ); ?>">
 				<?php echo fr_icon( 'i-cal', 21 ); ?>
-				<span><b>Пробний урок</b><s><?php echo esc_html( number_format_i18n( $price ) ); ?> грн/год</s></span>
+				<span><b><?php esc_html_e( 'Пробний урок', 'freeride' ); ?></b><s><?php echo esc_html( number_format_i18n( $price ) ); ?> <?php esc_html_e( 'грн/год', 'freeride' ); ?></s></span>
 				<?php echo fr_icon( 'i-arrow', 20 ); ?></a>
 		<?php endif; ?>
 	</div>

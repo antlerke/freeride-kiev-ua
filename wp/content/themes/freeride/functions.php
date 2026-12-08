@@ -15,12 +15,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'FR_THEME_DIR', get_stylesheet_directory() );
 define( 'FR_THEME_URI', get_stylesheet_directory_uri() );
 
+/**
+ * Словник теми.
+ *
+ * Мова оригіналу в коді — українська: msgid'и тут українські, а
+ * languages/freeride-en_US.mo містить англійські відповідники. Так воно
+ * навпаки до звички WordPress, зате безпечно: якщо перекладу бракує,
+ * українець бачить українське, а не англійське.
+ *
+ * Файл відкриваємо самі, а не через load_theme_textdomain(). Та від
+ * WordPress 6.7 лише запамʼятовує теку й відкладає читання «до першого
+ * звернення» — а поряд із Polylang, який підміняє мову власним
+ * механізмом, це відкладене читання так і не настає: сторінка /en/
+ * виходила з українськими підписами, хоч locale вже був en_US.
+ *
+ * Друге підключення, на change_locale, потрібне на випадок, коли мову
+ * визначають пізніше за тему (так буває, коли її беруть не з адреси).
+ */
+function fr_load_textdomain(): void {
+	$locale = determine_locale();
+	$mofile = FR_THEME_DIR . '/languages/freeride-' . $locale . '.mo';
+	if ( is_readable( $mofile ) ) {
+		load_textdomain( 'freeride', $mofile, $locale );
+	}
+}
+add_action( 'change_locale', 'fr_load_textdomain' );
+
 add_action( 'after_setup_theme', static function (): void {
-	// Мова оригіналу в коді — українська: msgid'и тут українські, а
-	// languages/freeride-en_US.mo містить англійські відповідники.
-	// Так воно навпаки до звички WordPress, зате безпечно: якщо
-	// перекладу бракує, українець бачить українське, а не англійське.
-	load_theme_textdomain( 'freeride', FR_THEME_DIR . '/languages' );
+	fr_load_textdomain();
 
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );

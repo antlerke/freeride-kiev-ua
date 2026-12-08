@@ -141,8 +141,8 @@ $c     = function_exists( 'fr_contacts' ) ? fr_contacts() : [ 'phone' => '', 'ph
 				<div class="bk-bot">
 					<p class="bk-bot-h"><?php esc_html_e( 'Нагадати вам про заняття?', 'freeride' ); ?></p>
 					<p class="bk-bot-t"><?php
-						/* translators: %1$s і %2$s — відкривальний і закривальний теги <b>. */
 						printf(
+							/* translators: %1$s і %2$s — відкривальний і закривальний теги <b>. */
 							wp_kses( __( 'Відкрийте бота школи, натисніть %1$sСтарт%2$s і %1$sподіліться номером телефону%2$s — інакше Telegram не дасть йому вам написати. Нагадаємо за добу й за дві години до заняття.', 'freeride' ), [ 'b' => [] ] ),
 							'<b>',
 							'</b>'

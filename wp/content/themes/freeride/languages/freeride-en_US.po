@@ -1,0 +1,947 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: FreeRide 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/freeride\n"
+"Last-Translator: FreeRide\n"
+"Language-Team: FreeRide\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-08T18:35:57+00:00\n"
+"PO-Revision-Date: 2026-12-08 20:00+0200\n"
+"Language: en_US\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: freeride\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "FreeRide"
+msgstr "FreeRide"
+
+#. Description of the theme
+#: style.css
+msgid "Тема мотошколи FreeRide. Верстка написана руками під затверджений дизайн; редактор міняє тексти полями, а не перетягуванням блоків — тому макет зламати неможливо, а сторінка вантажить рівно те, що в ній є."
+msgstr "Theme for the FreeRide motorcycle school. The markup is hand-written to the approved design; the editor changes text through fields rather than by dragging blocks, so the layout cannot be broken and each page loads exactly what it contains."
+
+#: 404.php:7
+msgid "Такої сторінки немає"
+msgstr "This page does not exist"
+
+#: 404.php:8
+msgid "Можливо, вона переїхала під час оновлення сайту."
+msgstr "It may have moved when the site was updated."
+
+#: 404.php:11
+msgid "Подивитися курси"
+msgstr "See the courses"
+
+#: archive-fr_course.php:19
+#: inc/template-tags.php:278
+msgid "Навігація сторінками"
+msgstr "Breadcrumbs"
+
+#: archive-fr_course.php:20
+#: inc/template-tags.php:279
+msgid "Головна"
+msgstr "Home"
+
+#: archive-fr_course.php:20
+#: inc/template-tags.php:283
+msgid "Курси"
+msgstr "Courses"
+
+#: archive-fr_course.php:22
+msgid "Програми навчання"
+msgstr "Training programmes"
+
+#: archive-fr_course.php:37
+msgid "Курсів поки немає. Додайте їх у розділі «Курси» в адмінці."
+msgstr "No courses yet. Add them under “Courses” in the admin area."
+
+#: footer.php:19
+#: footer.php:20
+msgid "Навчання"
+msgstr "Training"
+
+#. Template Name of the theme
+#: footer.php:33
+msgid "Контакти"
+msgstr "Contact"
+
+#: footer.php:57
+msgid "Ми в мережах"
+msgstr "Find us online"
+
+#: footer.php:75
+msgid "Політика конфіденційності"
+msgstr "Privacy policy"
+
+#: front-page.php:22
+msgid "Мотошкола"
+msgstr "Motorcycle school"
+
+#: front-page.php:44
+msgid "Дивитись відео"
+msgstr "Watch the video"
+
+#: front-page.php:44
+msgid "про навчання"
+msgstr "about the training"
+
+#: front-page.php:68
+msgid "Оберіть свій рівень навчання"
+msgstr "Choose your level"
+
+#: front-page.php:69
+msgid "Усі курси та ціни →"
+msgstr "All courses and prices →"
+
+#: front-page.php:114
+msgid "Детальніше про Rider Card"
+msgstr "More about Rider Card"
+
+#: front-page.php:145
+msgid "Що про нас кажуть"
+msgstr "What people say about us"
+
+#: front-page.php:147
+#: page-reviews.php:83
+msgid "Усі відгуки"
+msgstr "All reviews"
+
+#: front-page.php:160
+msgid "Готовий(а) розпочати?"
+msgstr "Ready to start?"
+
+#: functions.php:52
+msgid "Головне меню"
+msgstr "Main menu"
+
+#: functions.php:53
+msgid "Меню в підвалі"
+msgstr "Footer menu"
+
+#: header.php:14
+msgid "До основного вмісту"
+msgstr "Skip to main content"
+
+#: header.php:37
+msgid "Запис на урок"
+msgstr "Book a lesson"
+
+#: header.php:41
+msgid "Меню"
+msgstr "Menu"
+
+#: inc/template-tags.php:33
+msgid "година"
+msgid_plural "годин"
+msgstr[0] "hour"
+msgstr[1] "hours"
+
+#: inc/template-tags.php:34
+msgid "відгук"
+msgid_plural "відгуків"
+msgstr[0] "review"
+msgstr[1] "reviews"
+
+#: inc/template-tags.php:126
+msgid "Узимку"
+msgstr "Winter"
+
+#: inc/template-tags.php:126
+msgid "Улітку"
+msgstr "Summer"
+
+#: inc/template-tags.php:208
+msgid "Подзвонити"
+msgstr "Call us"
+
+#: inc/template-tags.php:212
+msgid "Написати на пошту"
+msgstr "Email us"
+
+#: inc/template-tags.php:241
+msgid "Звʼязатися з нами"
+msgstr "Get in touch"
+
+#: inc/template-tags.php:269
+#: parts/certificate-card.php:17
+msgid "мотошкола"
+msgstr "riding school"
+
+#: index.php:15
+msgid "Нічого не знайдено."
+msgstr "Nothing found."
+
+#. Template Name of the theme
+msgid "Про нас"
+msgstr "About us"
+
+#: page-about.php:38
+msgid "Засновник FreeRide"
+msgstr "Founder of FreeRide"
+
+#: page-about.php:76
+msgid "Наша місія"
+msgstr "Our mission"
+
+#: page-about.php:81
+msgid "Наші принципи"
+msgstr "Our principles"
+
+#: page-about.php:98
+msgid "Команда інструкторів"
+msgstr "Our instructors"
+
+#: page-about.php:103
+msgid "Уся команда →"
+msgstr "The whole team →"
+
+#: page-about.php:133
+msgid "Як ми навчаємо"
+msgstr "How we teach"
+
+#: page-about.php:151
+msgid "Наша техніка та екіпірування"
+msgstr "Our bikes and gear"
+
+#: page-about.php:175
+msgid "Приєднуйтесь до спільноти FreeRide!"
+msgstr "Join the FreeRide community!"
+
+#. Template Name of the theme
+#: page-bikepick.php:120
+msgid "Підбір мотоцикла"
+msgstr "Choosing a motorcycle"
+
+#: page-bikepick.php:49
+msgid "Як ми працюємо"
+msgstr "How we work"
+
+#: page-bikepick.php:85
+msgid "Скільки це коштує"
+msgstr "What it costs"
+
+#: page-bikepick.php:117
+msgid "Шукаєте мотоцикл?"
+msgstr "Looking for a motorcycle?"
+
+#: page-bikepick.php:119
+#: page-contacts.php:211
+#: parts/lead-form.php:12
+msgid "Надіслати запит"
+msgstr "Send the request"
+
+#. Template Name of the theme
+msgid "Запис на заняття"
+msgstr "Lesson booking"
+
+#. Template Name of the theme
+msgid "Калькулятор курсу"
+msgstr "Course calculator"
+
+#: page-calculator.php:36
+msgid "Оберіть курс"
+msgstr "Choose a course"
+
+#: page-calculator.php:36
+msgid "або лише окремі заняття"
+msgstr "or just single lessons"
+
+#: page-calculator.php:38
+msgid "Курс або окремі заняття"
+msgstr "Course or single lessons"
+
+#: page-calculator.php:44
+msgid "Додайте додаткові заняття"
+msgstr "Add extra lessons"
+
+#: page-calculator.php:44
+msgid "за потреби"
+msgstr "if you need them"
+
+#: page-calculator.php:49
+msgid "Додаткові документи"
+msgstr "Additional paperwork"
+
+#: page-calculator.php:59
+msgid "Ваша програма"
+msgstr "Your programme"
+
+#: page-calculator.php:64
+msgid "Вартість програми"
+msgstr "Programme cost"
+
+#: page-calculator.php:65
+msgid "Базовий пакет"
+msgstr "Base package"
+
+#: page-calculator.php:68
+msgid "Додано вручну"
+msgstr "Added by hand"
+
+#: page-calculator.php:72
+msgid "Разом"
+msgstr "Total"
+
+#: page-calculator.php:79
+msgid "Порівняння пакетів"
+msgstr "Package comparison"
+
+#: page-calculator.php:80
+msgid "Скільки коштувало б зібрати склад повного курсу з меншого пакета плюс окремі заняття. Розрахунок не залежить від того, що ви додали вручну вище."
+msgstr "What it would cost to build the content of the full course out of a smaller package plus single lessons. This comparison ignores anything you added by hand above."
+
+#: page-calculator.php:90
+msgid "повна програма"
+msgstr "full programme"
+
+#: page-calculator.php:96
+msgid "Економія:"
+msgstr "You save:"
+
+#: page-calculator.php:99
+msgid "Різниці у вартості немає"
+msgstr "There is no difference in price"
+
+#: page-calculator.php:110
+#: single-fr_course.php:115
+msgid "Записатися на курс"
+msgstr "Book the course"
+
+#. translators: 1 і 2 — відкривальний і закривальний теги посилання на сторінку курсів.
+#: page-calculator.php:119
+#, php-format
+msgid "Для розрахунку потрібен JavaScript. Повний прайс курсів і окремих занять — на %1$sсторінці курсів%2$s."
+msgstr "The calculator needs JavaScript. The full price list for courses and single lessons is on the %1$scourses page%2$s."
+
+#. translators: %s — тег <br>, що переносить напис на другий рядок.
+#: page-calculator.php:131
+#, php-format
+msgid "Прозорий%sрозрахунок"
+msgstr "Transparent%spricing"
+
+#. translators: %s — тег <br>, що переносить напис на другий рядок.
+#: page-calculator.php:135
+#, php-format
+msgid "Реальні пакети%sта економія"
+msgstr "Real packages%sand real savings"
+
+#. translators: %s — тег <br>, що переносить напис на другий рядок.
+#: page-calculator.php:139
+#, php-format
+msgid "Можливість%sдодати практику"
+msgstr "Option to add%smore practice"
+
+#. translators: %s — тег <br>, що переносить напис на другий рядок.
+#: page-calculator.php:143
+#, php-format
+msgid "Оплата%sчастинами"
+msgstr "Pay%sin instalments"
+
+#. translators: %s — тег <br>, що переносить напис на другий рядок.
+#: page-calculator.php:147
+#, php-format
+msgid "Допомога у виборі%sвід інструктора"
+msgstr "Help choosing%sfrom an instructor"
+
+#: page-calculator.php:155
+msgid "Не впевнені, який варіант ваш?"
+msgstr "Not sure which option is yours?"
+
+#: page-calculator.php:156
+msgid "Запишіться на пробний урок — інструктор оцінить навички та підкаже програму."
+msgstr "Book a trial lesson — the instructor will assess your skills and suggest a programme."
+
+#: page-calculator.php:164
+msgid "Пробний урок"
+msgstr "Trial lesson"
+
+#: page-calculator.php:164
+#: parts/cta-trial.php:22
+msgid "грн/год"
+msgstr "UAH/hour"
+
+#. Template Name of the theme
+#: page-certificate.php:35
+#: page-certificate.php:112
+msgid "Подарунковий сертифікат"
+msgstr "Gift certificate"
+
+#: page-certificate.php:42
+msgid "Що можна подарувати"
+msgstr "What you can give"
+
+#: page-certificate.php:58
+#: parts/course-card.php:51
+#: single-fr_course.php:108
+#: single-fr_course.php:257
+msgid "грн"
+msgstr "UAH"
+
+#: page-certificate.php:63
+msgid "про курс →"
+msgstr "about the course →"
+
+#. translators: 1 і 2 — відкривальний і закривальний теги посилання на калькулятор.
+#: page-certificate.php:75
+#, php-format
+msgid "Можна подарувати й власну програму — зберіть її в %1$sкалькуляторі%2$s і назвіть суму при замовленні."
+msgstr "You can also give a programme of your own — build it in the %1$scalculator%2$s and name the amount when you order."
+
+#: page-certificate.php:91
+msgid "Як це працює"
+msgstr "How it works"
+
+#: page-certificate.php:109
+msgid "Замовити сертифікат"
+msgstr "Order a certificate"
+
+#: page-certificate.php:111
+msgid "Замовити"
+msgstr "Order"
+
+#: page-certificate.php:117
+msgid "Як отримати"
+msgstr "How to get it"
+
+#: page-contacts.php:62
+msgid "Телефон"
+msgstr "Phone"
+
+#: page-contacts.php:63
+msgid "Скопіювати"
+msgstr "Copy"
+
+#: page-contacts.php:70
+msgid "Месенджери і пошта"
+msgstr "Messengers and email"
+
+#: page-contacts.php:70
+msgid "Месенджери"
+msgstr "Messengers"
+
+#: page-contacts.php:71
+msgid "Написати зараз"
+msgstr "Message us now"
+
+#: page-contacts.php:95
+msgid "Графік роботи"
+msgstr "Opening hours"
+
+#: page-contacts.php:116
+msgid "Карта проїзду"
+msgstr "Map"
+
+#: page-contacts.php:128
+msgid "Карта: де нас знайти"
+msgstr "Map: where to find us"
+
+#: page-contacts.php:135
+msgid "Відкрити карту в новій вкладці"
+msgstr "Open the map in a new tab"
+
+#: page-contacts.php:143
+msgid "Наш майданчик"
+msgstr "Our training ground"
+
+#. translators: %s — «узимку» або «улітку».
+#: page-contacts.php:161
+#, php-format
+msgid "%s ми тут"
+msgstr "we are here %s"
+
+#: page-contacts.php:187
+msgid "на карті"
+msgstr "on the map"
+
+#: page-contacts.php:210
+#: parts/lead-form.php:10
+msgid "Звʼяжіться з нами"
+msgstr "Get in touch"
+
+#: page-contacts.php:212
+#: parts/lead-form.php:15
+msgid "Дякуємо! Передзвонимо найближчим часом."
+msgstr "Thank you! We will call you back shortly."
+
+#: page-contacts.php:232
+#: parts/booking.php:117
+msgid "Записатися"
+msgstr "Book"
+
+#. Template Name of the theme
+#: page-gallery.php:50
+msgid "Галерея"
+msgstr "Gallery"
+
+#. translators: %s — тег <br>, що переносить напис на другий рядок.
+#: page-gallery.php:41
+#, php-format
+msgid "Дивитися%sвідео про FreeRide"
+msgstr "Watch%sthe FreeRide video"
+
+#: page-gallery.php:109
+msgid "Перегляд альбому"
+msgstr "Album viewer"
+
+#: page-gallery.php:136
+msgid "Підписатися"
+msgstr "Follow us"
+
+#. Template Name of the theme
+msgid "Юридична сторінка"
+msgstr "Legal page"
+
+#. translators: %s — дата оновлення документа.
+#: page-legal.php:43
+#, php-format
+msgid "Оновлено %s"
+msgstr "Updated %s"
+
+#: page-legal.php:47
+msgid "Завантажити файлом"
+msgstr "Download as a file"
+
+#: page-legal.php:54
+msgid "Зміст документа"
+msgstr "Table of contents"
+
+#: page-legal.php:55
+msgid "Зміст"
+msgstr "Contents"
+
+#. Template Name of the theme
+msgid "Відгуки"
+msgstr "Reviews"
+
+#. translators: 1 — кількість, 2 — слово «відгук» у потрібній формі.
+#: page-reviews.php:61
+#, php-format
+msgid "%1$d %2$s на сайті"
+msgstr "%1$d %2$s on the site"
+
+#: page-reviews.php:85
+msgid "Відео"
+msgstr "Video"
+
+#: page-reviews.php:87
+msgid "Текстові"
+msgstr "Written"
+
+#: page-reviews.php:91
+msgid "На Google"
+msgstr "On Google"
+
+#: page-reviews.php:95
+msgid "За курсом"
+msgstr "By course"
+
+#: page-reviews.php:97
+msgid "усі"
+msgstr "all"
+
+#: page-reviews.php:111
+msgid "Відеовідгуки наших учнів"
+msgstr "Video reviews from our students"
+
+#: page-reviews.php:114
+msgid "Попередні відео"
+msgstr "Previous videos"
+
+#: page-reviews.php:115
+msgid "Наступні відео"
+msgstr "Next videos"
+
+#: page-reviews.php:119
+msgid "Відеовідгуки"
+msgstr "Video reviews"
+
+#: page-reviews.php:146
+#: page-reviews.php:182
+msgid "Що говорять наші учні"
+msgstr "What our students say"
+
+#: page-reviews.php:151
+msgid "Про цей курс відгуків поки немає."
+msgstr "There are no reviews of this course yet."
+
+#: page-reviews.php:182
+msgid "Нас оцінюють і поза сайтом"
+msgstr "People rate us elsewhere too"
+
+#: page-reviews.php:197
+msgid "Про нас пишуть"
+msgstr "In the press"
+
+#: page-reviews.php:216
+msgid "Рейтинг на Google"
+msgstr "Google rating"
+
+#: page-reviews.php:222
+msgid "Переглянути на карті"
+msgstr "View on the map"
+
+#: page-reviews.php:234
+msgid "Хочете так само?"
+msgstr "Want the same?"
+
+#: page-reviews.php:235
+msgid "Почніть із пробного уроку — і напишіть свій відгук за кілька тижнів."
+msgstr "Start with a trial lesson — and write your own review a few weeks later."
+
+#. Template Name of the theme
+msgid "Команда"
+msgstr "Team"
+
+#: page-team.php:35
+msgid "Інструкторів ще не додано. Розділ «Інструктори» в адмінці."
+msgstr "No instructors added yet. See “Instructors” in the admin area."
+
+#: page-team.php:48
+msgid "Хочете потрапити саме до цього інструктора?"
+msgstr "Want this particular instructor?"
+
+#: page-team.php:49
+msgid "Скажіть про це при записі — підберемо зручний час."
+msgstr "Tell us when you book and we will find a time that works."
+
+#. translators: %s — імʼя інструктора в родовому відмінку.
+#: parts/booking.php:14
+#: single-fr_mate.php:107
+msgid "Записатися на заняття"
+msgstr "Book a lesson"
+
+#: parts/booking.php:15
+msgid "Виберіть день і час — інструктор чекатиме."
+msgstr "Pick a day and a time — your instructor will be waiting."
+
+#: parts/booking.php:39
+msgid "Дивимося вільні години…"
+msgstr "Checking available times…"
+
+#: parts/booking.php:46
+msgid "Щоб вибрати час онлайн, потрібен JavaScript."
+msgstr "Choosing a time online needs JavaScript."
+
+#: parts/booking.php:48
+msgid "Або просто подзвоніть:"
+msgstr "Or simply call us:"
+
+#: parts/booking.php:57
+msgid "Яка програма"
+msgstr "Which programme"
+
+#: parts/booking.php:58
+msgid "Програми"
+msgstr "Programmes"
+
+#: parts/booking.php:68
+msgid "Додаткові заняття"
+msgstr "Extra lessons"
+
+#: parts/booking.php:69
+msgid "Одна година з інструктором — потренуватися або відновити навички."
+msgstr "One hour with an instructor — to practise or to get your skills back."
+
+#: parts/booking.php:70
+msgid "Окремі заняття"
+msgstr "Single lessons"
+
+#: parts/booking.php:74
+msgid "Коли вам зручно"
+msgstr "When suits you"
+
+#: parts/booking.php:75
+msgid "Дні"
+msgstr "Days"
+
+#: parts/booking.php:79
+msgid "Вільні години"
+msgstr "Available times"
+
+#: parts/booking.php:80
+msgid "Години"
+msgstr "Times"
+
+#: parts/booking.php:85
+msgid "Хто проведе заняття"
+msgstr "Who will teach you"
+
+#: parts/booking.php:86
+msgid "Інструктори"
+msgstr "Instructors"
+
+#: parts/booking.php:94
+#: parts/lead-form.php:37
+msgid "Не заповнюйте це поле"
+msgstr "Do not fill in this field"
+
+#: parts/booking.php:99
+#: parts/lead-form.php:45
+msgid "Ваше імʼя"
+msgstr "Your name"
+
+#: parts/booking.php:110
+msgid "Є досвід? Напишіть кілька слів (за бажанням)"
+msgstr "Ridden before? Tell us briefly (optional)"
+
+#: parts/booking.php:120
+msgid "Передоплати немає — платите на місці. Якщо плани зміняться, попередьте"
+msgstr "No prepayment — you pay on site. If your plans change, let us know"
+
+#: parts/booking.php:121
+msgid "за телефоном"
+msgstr "by phone"
+
+#: parts/booking.php:127
+msgid "Записали!"
+msgstr "You are booked!"
+
+#: parts/booking.php:131
+msgid "Адміністратор зателефонує, щоб підтвердити. До зустрічі."
+msgstr "An administrator will call to confirm. See you soon."
+
+#: parts/booking.php:142
+msgid "Нагадати вам про заняття?"
+msgstr "Shall we remind you about the lesson?"
+
+#. translators: %1$s і %2$s — відкривальний і закривальний теги <b>.
+#: parts/booking.php:146
+#, php-format
+msgid "Відкрийте бота школи, натисніть %1$sСтарт%2$s і %1$sподіліться номером телефону%2$s — інакше Telegram не дасть йому вам написати. Нагадаємо за добу й за дві години до заняття."
+msgstr "Open the school bot, tap %1$sStart%2$s and %1$sshare your phone number%2$s — otherwise Telegram will not let it message you. We will remind you a day before and two hours before the lesson."
+
+#: parts/booking.php:155
+msgid "Підписатися в Telegram"
+msgstr "Subscribe on Telegram"
+
+#: parts/booking.php:163
+msgid "Онлайн-запис зараз недоступний."
+msgstr "Online booking is unavailable right now."
+
+#: parts/booking.php:165
+msgid "Зателефонуйте, будь ласка:"
+msgstr "Please call us:"
+
+#: parts/course-card.php:53
+msgid "разом із документами"
+msgstr "paperwork included"
+
+#: parts/course-card.php:56
+msgid "Детальніше"
+msgstr "Read more"
+
+#: parts/lead-form.php:27
+msgid "Перевірте номер телефону — без нього ми не зможемо передзвонити."
+msgstr "Check the phone number — without it we cannot call you back."
+
+#: parts/lead-form.php:29
+msgid "Не вдалося надіслати. Спробуйте ще раз або подзвоніть нам."
+msgstr "Sending failed. Try again or give us a call."
+
+#: parts/lead-form.php:58
+msgid "Тема запиту"
+msgstr "What is it about"
+
+#: parts/lead-form.php:71
+msgid "Ваше повідомлення (за бажанням)"
+msgstr "Your message (optional)"
+
+#. translators: %s — імʼя інструктора.
+#: parts/mate-card.php:24
+#, php-format
+msgid "Сторінка інструктора %s"
+msgstr "Instructor page: %s"
+
+#. translators: 1 — оцінка на кшталт «4,9», 2 — кількість відгуків, 3 — слово «відгук» у потрібній формі.
+#: parts/mate-card.php:46
+#, php-format
+msgid "Оцінка учнів: %1$s з 5, %2$d %3$s"
+msgstr "Student rating: %1$s out of 5, %2$d %3$s"
+
+#. translators: %s — код курсу, наприклад STREET.
+#: parts/review-card.php:28
+#, php-format
+msgid "Курс %s"
+msgstr "%s course"
+
+#. translators: %s — імʼя інструктора.
+#: parts/review-card.php:30
+#, php-format
+msgid "інструктор %s"
+msgstr "instructor %s"
+
+#. translators: %d — оцінка від 1 до 5.
+#: parts/review-card.php:53
+#, php-format
+msgid "Оцінка %d з 5"
+msgstr "Rated %d out of 5"
+
+#: parts/rider-phone.php:15
+msgid "Екран застосунку Rider Card: прогрес 128 зі 150 балів, 85 відсотків"
+msgstr "Rider Card app screen: 128 of 150 points, 85 per cent"
+
+#: parts/rider-phone.php:41
+msgid "Прогрес"
+msgstr "Progress"
+
+#: parts/rider-phone.php:43
+msgid "балів"
+msgstr "points"
+
+#: parts/rider-phone.php:46
+msgid "Наступна ціль: міський рух"
+msgstr "Next goal: city traffic"
+
+#: single-fr_course.php:39
+#: single-fr_course.php:250
+msgid " та "
+msgstr " and "
+
+#: single-fr_course.php:63
+#: single-fr_course.php:110
+msgid "практики"
+msgstr "of practice"
+
+#: single-fr_course.php:97
+msgid "Програма курсу"
+msgstr "Course programme"
+
+#. translators: %s — перелік категорій, наприклад «А та А1».
+#: single-fr_course.php:112
+#, php-format
+msgid "документи %s включені"
+msgstr "%s paperwork included"
+
+#: single-fr_course.php:115
+#: single-fr_course.php:332
+msgid "Вибрати час"
+msgstr "Pick a time"
+
+#: single-fr_course.php:119
+msgid "Розрахувати свій курс"
+msgstr "Build your own course"
+
+#: single-fr_course.php:124
+msgid "Оплата частинами"
+msgstr "Pay in instalments"
+
+#. translators: %s — код курсу, наприклад STREET.
+#: single-fr_course.php:145
+#, php-format
+msgid "Чому %s"
+msgstr "Why %s"
+
+#. translators: 1 — кількість годин, 2 — слово «година» у потрібній формі.
+#: single-fr_course.php:178
+#, php-format
+msgid "Із чого складаються %1$s %2$s"
+msgstr "What the %1$s %2$s are made of"
+
+#: single-fr_course.php:184
+#: single-fr_course.php:230
+#: single-fr_course.php:242
+msgid "год"
+msgstr "h"
+
+#: single-fr_course.php:193
+#: single-fr_course.php:285
+msgid "Результат"
+msgstr "Result"
+
+#. translators: %s — перелік категорій, наприклад «А та А1».
+#: single-fr_course.php:195
+#, php-format
+msgid ": категорії %s"
+msgstr ": categories %s"
+
+#. translators: %s — код курсу, наприклад STREET.
+#: single-fr_course.php:222
+#, php-format
+msgid "%s у порівнянні з іншими програмами"
+msgstr "%s compared with the other programmes"
+
+#: single-fr_course.php:224
+msgid "Таблиця порівняння програм, прокручується вбік"
+msgstr "Programme comparison table, scrolls sideways"
+
+#: single-fr_course.php:228
+msgid "Що входить"
+msgstr "What is included"
+
+#: single-fr_course.php:247
+msgid "Категорії"
+msgstr "Categories"
+
+#: single-fr_course.php:255
+msgid "Вартість"
+msgstr "Price"
+
+#. translators: %s — код курсу, наприклад STREET.
+#: single-fr_course.php:274
+#, php-format
+msgid "Відгуки про %s"
+msgstr "Reviews of %s"
+
+#: single-fr_course.php:310
+msgid "Виберіть час"
+msgstr "Pick a time"
+
+#: single-fr_course.php:312
+msgid "Бронюємо перше заняття — решту годин складете з інструктором. Передоплати немає, платите на місці."
+msgstr "You are booking the first lesson — the remaining hours are arranged with your instructor. No prepayment, you pay on site."
+
+#: single-fr_course.php:313
+msgid "Одна година з інструктором. Передоплати немає — платите на місці."
+msgstr "One hour with an instructor. No prepayment — you pay on site."
+
+#: single-fr_course.php:323
+msgid "Готові почати?"
+msgstr "Ready to start?"
+
+#. translators: %s — оцінка на кшталт «4,9».
+#: single-fr_mate.php:68
+#, php-format
+msgid "Оцінка %s з 5"
+msgstr "Rated %s out of 5"
+
+#. translators: 1 — кількість, 2 — слово «відгук» у потрібній формі.
+#: single-fr_mate.php:76
+#, php-format
+msgid "%1$d %2$s після занять"
+msgstr "%1$d %2$s after lessons"
+
+#. translators: %s — імʼя інструктора в родовому відмінку.
+#: single-fr_mate.php:107
+#, php-format
+msgid "Записатися до %s"
+msgstr "Book with %s"
+
+#: single-fr_mate.php:117
+msgid "Що кажуть учні"
+msgstr "What students say"
+
+#: single-fr_mate.php:121
+msgid "Після занять"
+msgstr "After lessons"
+
+#. translators: %d — оцінка від 1 до 5.
+#: single-fr_mate.php:129
+#, php-format
+msgid "%d з 5"
+msgstr "%d out of 5"
+
+#: single-fr_mate.php:136
+msgid "Перевірений"
+msgstr "Verified"
+
+#: single-fr_mate.php:147
+msgid "Запрошення лишити відгук приходить лише тому, хто був на занятті. Тому ці оцінки без імен — і тому їх неможливо написати збоку."
+msgstr "The invitation to leave a review goes only to someone who actually attended a lesson. That is why these ratings carry no names — and why they cannot be written from the outside."
+
+#: single-fr_mate.php:152
+msgid "Історії випускників"
+msgstr "Graduate stories"
