@@ -76,12 +76,35 @@ function fr_script( string $handle, string $file ): void {
 	wp_enqueue_script( $handle, $uri, [], $ver, [ 'strategy' => 'defer' ] );
 }
 
+/**
+ * Просимо браузер почати качати два найголовніших накреслення одразу,
+ * не чекаючи, поки він розбере CSS і дійде до першого заголовка.
+ *
+ * Чому саме ці два: великий курсивний заголовок і звичайний текст —
+ * усе, що людина бачить до першого прокручування. Решта вантажиться
+ * своєю чергою, бо font-display: swap спершу малює системним
+ * шрифтом, і сторінка не стоїть на місці.
+ *
+ * Набір символів залежить від мови: українській сторінці латиниця
+ * майже не потрібна, англійській кирилиця — не потрібна зовсім.
+ * Качати обидва означало б подвоїти вагу ні за що.
+ */
+function fr_font_preload(): void {
+	$set   = fr_is_uk() ? 'cyrillic' : 'latin';
+	$faces = [ 'montserrat-800-i-' . $set, 'manrope-400-n-' . $set ];
+
+	foreach ( $faces as $face ) {
+		[ $uri ] = fr_asset( 'fonts/' . $face . '.woff2' );
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( $uri )
+		);
+	}
+}
+add_action( 'wp_head', 'fr_font_preload', 2 );
+
 add_action( 'wp_enqueue_scripts', static function (): void {
-	wp_enqueue_style(
-		'fr-fonts',
-		'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap',
-		[], null
-	);
+	fr_style( 'fr-fonts', 'fonts.css' );
 	fr_style( 'fr-base', 'base.css', [ 'fr-fonts' ] );
 	fr_style( 'fr-home', 'home.css', [ 'fr-base' ] );   // шапка, бургер, підвал — скрізь
 	// Смужка згоди й заглушки чужих віджетів — теж скрізь: смужка
