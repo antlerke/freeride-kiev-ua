@@ -10,8 +10,13 @@
 .qcon.n-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .qcon.n-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
 .qcon.n-1 { grid-template-columns: minmax(0,1fr); }
+/* Вміст карток притиснуте до верху, а не вирівняне посередині.
+   Доти кожна картка центрувала себе сама, і через те, що в них різна
+   кількість рядків, підписи стояли на трьох різних висотах: найвище
+   «Написати зараз», під яким ще ряд кружечків. Тепер усі три
+   починаються з однієї лінії, і ряд читається як ряд. */
 .qcon-card {
-  display: flex; align-items: center; gap: 13px;
+  display: flex; align-items: flex-start; align-content: flex-start; gap: 13px;
   background: var(--ground); border-radius: var(--r-card);
   padding: 16px 18px; text-decoration: none; color: inherit;
   border: 1px solid transparent;
@@ -31,9 +36,7 @@
   background: var(--surface); border: 1px solid var(--line);
   color: var(--ch, var(--ink));
 }
-/* align-content — щоб підпис і кружечки трималися купи посередині:
-   інакше ряд іконок їде на дно, до низу найвищої картки ряду. */
-.qcon-card.is-chat { flex-wrap: wrap; align-content: center; }
+.qcon-card.is-chat { flex-wrap: wrap; }
 .is-chat .qcon-txt { flex-basis: 100%; }
 .qcon-txt { min-width: 0; flex-grow: 1; }
 .qcon-txt s { display: block; text-decoration: none; font-size: 13px; color: var(--ink-2); }
@@ -45,7 +48,9 @@
    компʼютері посилання веде в нікуди — тому там клік копіює номер.
    display:none ховає підказку й від зчитувачів екрана, тож на
    сенсорному пристрої посилання лишається просто номером. */
-.qcon-copy { display: none; flex: none; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+/* margin-top ставить підказку врівень із номером, а не з підписом
+   «Телефон» над ним: картка тепер вирівняна по верху. */
+.qcon-copy { display: none; flex: none; margin-top: 23px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
 @media (hover: hover) and (pointer: fine) {
   .qcon-copy { display: block; }
   .is-tel:hover .qcon-copy { color: var(--accent-ink); }
