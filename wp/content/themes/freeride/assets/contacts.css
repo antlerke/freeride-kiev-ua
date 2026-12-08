@@ -16,11 +16,36 @@
   display: grid; place-items: center;
   background: var(--go-grad); border: 1px solid var(--go-edge); color: #111111;
 }
-/* Дві іконки в одному кружку: WhatsApp і Telegram ведуть в одне місце */
-.qcon-ic-2 { width: auto; min-width: 42px; border-radius: var(--r-pill); padding: 0 11px; gap: 7px; display: inline-flex; }
+/* Месенджери: кружечок на кожен канал, і кожен веде у свій. Підпису
+   поруч немає, тому іконки кольорові — фарбує їх .ch-* із base.css,
+   звідки той самий колір бере й рейка збоку. */
+.qcon-chans { display: flex; gap: 10px; flex-basis: 100%; margin-top: 11px; }
+.qcon-chan {
+  width: 44px; height: 44px; border-radius: 50%; flex: none;
+  display: grid; place-items: center;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.qcon-card.is-chat { flex-wrap: wrap; align-content: center; }
+.is-chat .qcon-txt { flex-basis: 100%; }
 .qcon-txt { min-width: 0; flex-grow: 1; }
 .qcon-txt s { display: block; text-decoration: none; font-size: 13px; color: var(--ink-2); }
 .qcon-txt b { display: block; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+/* Пошта — єдиний рядок, який у чверть ряду не влазить: адреса на
+   24 символи просить 218px, а колонка поруч із кружечком дає 164.
+   Тому в цій картці підпис лишається біля іконки, а сама адреса
+   лягає окремим рядком на всю ширину картки. Цілий рядок читається,
+   і зникає перенос посеред слова — «…@gm / ail.com». */
+/* align-content — щоб два рядки трималися купи посередині картки:
+   інакше другий їде на дно, до низу найвищої картки ряду. */
+.qcon-card.is-mail { flex-wrap: wrap; align-content: center; }
+.is-mail .qcon-txt { display: contents; }
+.is-mail .qcon-txt s { flex-grow: 1; }
+.is-mail .qcon-go   { order: 1; }
+.is-mail .qcon-txt b {
+  order: 2; flex-basis: 100%; margin-top: 7px;
+  font-size: 15.5px; white-space: nowrap;
+}
+
 /* У спрайті шеврон дивиться вниз — тут він потрібен уперед */
 .qcon-go { flex: none; color: var(--ink-3); transform: rotate(-90deg); }
 .qcon-card.is-static { cursor: default; }
@@ -129,10 +154,12 @@
 @media (hover: hover) and (pointer: fine) {
   .qcon-card { transition: transform 170ms cubic-bezier(.2,0,0,1), border-color 170ms ease; }
   a.qcon-card:hover { transform: translateY(-3px); border-color: var(--go-edge); }
+  .qcon-chan { transition: border-color 170ms ease, transform 170ms cubic-bezier(.2,0,0,1); }
+  .qcon-chan:hover { border-color: currentColor; transform: translateY(-2px); }
   .loc-ext { transition: transform 170ms cubic-bezier(.2,0,0,1); }
   .loc-ext:hover { transform: scale(1.08); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .qcon-card, .loc-ext { transition: none; }
+  .qcon-card, .qcon-chan, .loc-ext { transition: none; }
   a.qcon-card:hover { transform: none; }
 }

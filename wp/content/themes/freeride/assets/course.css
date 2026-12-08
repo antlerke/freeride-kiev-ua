@@ -21,6 +21,12 @@
 
 /* ── Верхній ряд: відео · програма · ціна ──────────────────── */
 .top3 { display: grid; grid-template-columns: 1fr 1fr .9fr; gap: 20px; align-items: start; }
+/* Без відео плиток лишається дві. Ціну тримаємо на її звичній ширині —
+   кнопка на всю колонку в 500px виглядала б як банер, — а решту ряду
+   віддаємо програмі курсу. Щоб три-пʼять коротких пунктів не тяглися
+   рядком на 800px, список сам розкладається у дві колонки. */
+.top3.no-vid { grid-template-columns: minmax(0,1fr) minmax(300px, 380px); }
+.top3.no-vid .plan ul { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 30px; }
 .vid { position: relative; border-radius: var(--r-card); overflow: hidden; aspect-ratio: 16/10; }
 .vid .ph { position: absolute; inset: 0; border-radius: 0; }
 .vid-play {
@@ -54,13 +60,21 @@
 }
 
 /* ── Чому цей курс ─────────────────────────────────────────── */
+/* Колонок рівно стільки, скільки карток: четвірка сітка під дві картки
+   лишала півряду порожнечі. Пара карток до того ж лягає боком — на
+   шосту частину ряду кожна, фото 4:3 виросло б на пів екрана. */
 .why { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+.why.n-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.why.n-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
 .why-card {
   background: var(--slate-deep); color: #fff; border-radius: 18px;
   overflow: hidden; display: flex; flex-direction: column;
 }
 .why-media { aspect-ratio: 4/3; border-radius: 0; font-size: 11px; }
 .why-body { padding: 18px 20px 22px; }
+.why.n-2 .why-card { flex-direction: row; min-height: 215px; }
+.why.n-2 .why-media { flex: 0 0 42%; aspect-ratio: auto; }
+.why.n-2 .why-body { flex: 1 1 auto; align-self: center; padding: 22px 26px; }
 .why-body svg { color: var(--accent); margin-bottom: 10px; }
 .why-body b { display: block; font-size: 16.5px; margin-bottom: 5px; }
 .why-body span { font-size: 14.5px; color: #D8DADB; line-height: 1.45; }
@@ -92,14 +106,17 @@
 
 @media (max-width: 1040px) {
   .top3 { grid-template-columns: 1fr 1fr; }
+  .top3.no-vid { grid-template-columns: minmax(0,1fr) minmax(260px, 330px); }
   .pricebox { grid-column: 1 / -1; }
-  .why { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .top3.no-vid .pricebox { grid-column: auto; }
+  .why, .why.n-3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .result { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .result div:nth-child(2n+1) { border-left: 0; }
   .result div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
-  .top3 { grid-template-columns: minmax(0,1fr); }
+  .top3, .top3.no-vid { grid-template-columns: minmax(0,1fr); }
+  .top3.no-vid .plan ul { grid-template-columns: minmax(0,1fr); }
   .fact { padding-right: 0; }
   .fact + .fact { padding-left: 0; border-left: 0; margin-top: 12px; }
   .facts { flex-direction: column; }
@@ -107,7 +124,12 @@
   .chero-veil { background: linear-gradient(170deg, rgba(24,26,28,.92) 0 60%, rgba(24,26,28,.72) 100%); }
 }
 @media (max-width: 620px) {
-  .why { grid-template-columns: minmax(0,1fr); }
+  .why, .why.n-3, .why.n-2 { grid-template-columns: minmax(0,1fr); }
+  /* Боком картка живе, доки фото має хоч 200px ширини; на телефоні
+     вона знову стає вертикальною. */
+  .why.n-2 .why-card { flex-direction: column; min-height: 0; }
+  .why.n-2 .why-media { flex: none; aspect-ratio: 4/3; }
+  .why.n-2 .why-body { padding: 18px 20px 22px; }
   .result { grid-template-columns: minmax(0,1fr); }
   .result div { border-left: 0 !important; }
   .result div + div { border-top: 1px solid var(--line); }

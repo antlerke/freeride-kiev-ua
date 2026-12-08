@@ -62,9 +62,15 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+	<?php
+	$vp = (int) get_field( 'video_poster', $cid );
+	$vu = (string) get_field( 'video_url', $cid );
+	// Відео є не в кожного курсу, а поки що взагалі ні в кого. Без нього
+	// третя колонка лишалася порожньою, і ряд обривався десь посеред
+	// сторінки — тому розкладка знає, скільки в неї плиток.
+	?>
 	<section class="wrap" style="padding: 40px 24px 48px">
-		<div class="top3">
-			<?php $vp = (int) get_field( 'video_poster', $cid ); $vu = (string) get_field( 'video_url', $cid ); ?>
+		<div class="top3<?php echo $vu || $vp ? '' : ' no-vid'; ?>">
 			<?php if ( $vu || $vp ) : $tag = $vu ? 'a' : 'div'; ?>
 				<<?php echo $tag; ?> class="vid" data-rev="left"<?php if ( $vu ) : ?> href="<?php echo esc_url( $vu ); ?>" target="_blank" rel="noopener"<?php endif; ?>>
 					<?php echo $vp
@@ -126,7 +132,8 @@ while ( have_posts() ) :
 	<?php if ( $why ) : ?>
 		<section class="wrap" style="padding: 0 24px 48px">
 			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span>Чому <?php echo esc_html( $code ); ?></h2>
-			<div class="why" data-rev-group="up">
+			<?php // Карток буває від двох до чотирьох — колонок рівно стільки ж. ?>
+			<div class="why n-<?php echo (int) min( 4, count( $why ) ); ?>" data-rev-group="up">
 				<?php foreach ( $why as $w ) : $wi = (int) ( $w['image'] ?? 0 ); ?>
 					<div class="why-card">
 						<?php if ( $why_pics ) : ?>

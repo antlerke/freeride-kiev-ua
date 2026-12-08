@@ -43,28 +43,37 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<?php
-			// WhatsApp і Telegram — одна картка на двох: у макеті вони поруч,
-			// і людині байдуже, у якому саме месенджері їй відповідять.
+			// Кожен месенджер — окреме посилання. Доти картка була одна на
+			// всіх і вела в перший канал зі списку: людина тиснула на
+			// значок Telegram, а відкривався WhatsApp. Канали беремо з
+			// «Контакти сайту», тож додати четвертий можна з адмінки.
 			$chat = array_values( array_filter(
 				$c['messengers'],
-				static fn( $m ) => in_array( $m['kind'] ?? '', [ 'wa', 'tg' ], true ) && ! empty( $m['url'] )
+				static fn( $m ) => in_array( $m['kind'] ?? '', [ 'viber', 'wa', 'tg' ], true ) && ! empty( $m['url'] )
 			) );
 			if ( $chat ) :
 				?>
-				<a class="qcon-card" href="<?php echo esc_url( $chat[0]['url'] ); ?>" target="_blank" rel="noopener">
-					<span class="qcon-ic qcon-ic-2">
-						<?php foreach ( $chat as $m ) { echo fr_icon( $labels[ $m['kind'] ][0], 21 ); } ?>
-					</span>
+				<div class="qcon-card is-chat">
 					<span class="qcon-txt">
-						<s><?php echo esc_html( implode( ' / ', array_map( static fn( $m ) => $labels[ $m['kind'] ][1], $chat ) ) ); ?></s>
+						<s>Месенджери</s>
 						<b>Написати зараз</b>
 					</span>
-					<?php echo fr_icon( 'i-chev', 17, 'qcon-go' ); ?>
-				</a>
+					<span class="qcon-chans">
+						<?php foreach ( $chat as $m ) : ?>
+							<a class="qcon-chan ch-<?php echo esc_attr( $m['kind'] ); ?>"
+							   href="<?php echo esc_url( $m['url'] ); ?>" target="_blank" rel="noopener"
+							   aria-label="<?php echo esc_attr( $labels[ $m['kind'] ][1] ); ?>"
+							   title="<?php echo esc_attr( $labels[ $m['kind'] ][1] ); ?>">
+								<?php echo fr_icon( $labels[ $m['kind'] ][0], 21 ); ?>
+							</a>
+						<?php endforeach; ?>
+					</span>
+				</div>
 			<?php endif; ?>
 
 			<?php if ( $c['email'] ) : ?>
-				<a class="qcon-card" href="mailto:<?php echo esc_attr( $c['email'] ); ?>">
+				<?php // `is-mail` розкладає картку інакше — див. contacts.css. ?>
+				<a class="qcon-card is-mail" href="mailto:<?php echo esc_attr( $c['email'] ); ?>">
 					<span class="qcon-ic"><?php echo fr_icon( 'i-mail', 21 ); ?></span>
 					<span class="qcon-txt"><s>E-mail</s><b><?php echo esc_html( $c['email'] ); ?></b></span>
 					<?php echo fr_icon( 'i-chev', 17, 'qcon-go' ); ?>
