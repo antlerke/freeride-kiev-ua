@@ -170,11 +170,15 @@ while ( have_posts() ) :
 			[ 'strategy' => 'async', 'in_footer' => true ]
 		);
 		?>
+		<?php
+		// Поки своїх відгуків у базі немає, цей блок і є «що говорять
+		// учні» — інакше він лише доповнює свої, і заголовок інший.
+		?>
 		<section class="wrap" id="sec-outside" style="padding: 0 24px 48px">
 			<div class="head-row" data-rev="up">
-				<h2><span class="slash"><i></i><i></i></span>Нас оцінюють і поза сайтом</h2>
+				<h2><span class="slash"><i></i><i></i></span><?php echo $texts ? 'Нас оцінюють і поза сайтом' : 'Що говорять наші учні'; ?></h2>
 			</div>
-			<p class="muted" style="margin: -8px 0 18px">Відгуки з Google Карт і Facebook — так, як їх залишили, без нашої правки.</p>
+			<p class="muted" style="margin: -8px 0 18px">Відгуки з Google Карт — так, як їх залишили, без нашої правки.</p>
 			<div class="elfsight-app-<?php echo esc_attr( $elf ); ?>" data-elfsight-app-lazy></div>
 		</section>
 	<?php endif; ?>

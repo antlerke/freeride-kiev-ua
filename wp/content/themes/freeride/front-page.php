@@ -119,30 +119,36 @@ $fid = (int) get_option( 'page_on_front' );
 	</section>
 <?php endif; ?>
 
-<?php if ( $qt = get_field( 'quote_text', $fid ) ) : $rating = (int) ( get_field( 'quote_rating', $fid ) ?: 5 ); ?>
+<?php
+/*
+ * Відгуки на головній — справжні, з Google, тим самим Elfsight, що й на
+ * сторінці відгуків, але окремим віджетом: він скорочений (кілька карток
+ * каруселлю, без фільтрів і форми), і покази двох віджетів рахуються
+ * нарізно, тож головна не з'їдає місячний ліміт сторінки відгуків.
+ *
+ * Самі тексти до нас не потрапляють і в базі не зберігаються — умови
+ * Google це прямо забороняють.
+ */
+$elf = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) get_field( 'elfsight_app', $fid ) ) );
+if ( $elf ) :
+	wp_enqueue_script(
+		'elfsight',
+		'https://elfsightcdn.com/platform.js',
+		[],
+		null,
+		[ 'strategy' => 'async', 'in_footer' => true ]
+	);
+	$rv_link = (string) get_field( 'reviews_link', $fid );
+	?>
 	<section class="wrap" id="review" style="padding: 0 24px 40px">
-		<div class="quote" data-rev="up">
-			<?php
-			// Без фото — монограма з імені автора: порожнє коло або текстова
-			// заглушка в такому помітному блоці виглядали як недогляд.
-			$qa  = (int) get_field( 'quote_photo', $fid );
-			$qau = (string) get_field( 'quote_author', $fid );
-			?>
-			<div class="quote-ava<?php echo $qa ? '' : ' mono'; ?>" aria-hidden="true">
-				<?php echo $qa
-					? wp_get_attachment_image( $qa, 'thumbnail', false, [ 'alt' => '', 'loading' => 'lazy' ] )
-					: esc_html( mb_strtoupper( mb_substr( $qau, 0, 1, 'UTF-8' ), 'UTF-8' ) ); ?>
-			</div>
-			<div class="quote-text">
-				<span class="quote-mark" aria-hidden="true">&ldquo;</span>
-				<blockquote><?php echo esc_html( $qt ); ?></blockquote>
-			</div>
-			<div class="quote-who">
-				<div style="font-size:15.5px"><?php echo esc_html( (string) get_field( 'quote_author', $fid ) ); ?></div>
-				<div class="stars" aria-label="Оцінка <?php echo esc_attr( (string) $rating ); ?> з 5">
-					<?php for ( $i = 0; $i < $rating; $i++ ) { echo fr_icon( 'i-star', 20, 'star-on' ); } ?>
-				</div>
-			</div>
+		<div data-rev="up" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; margin-bottom: 22px">
+			<h2 style="margin: 0; flex-grow: 1"><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( get_field( 'reviews_title', $fid ) ?: 'Що про нас кажуть' ) ); ?></h2>
+			<?php if ( $rv_link ) : ?>
+				<a href="<?php echo esc_url( $rv_link ); ?>" style="font-weight: 700; font-size: 15px">Усі відгуки &rarr;</a>
+			<?php endif; ?>
+		</div>
+		<div data-rev="up">
+			<div class="elfsight-app-<?php echo esc_attr( $elf ); ?>" data-elfsight-app-lazy></div>
 		</div>
 	</section>
 <?php endif; ?>

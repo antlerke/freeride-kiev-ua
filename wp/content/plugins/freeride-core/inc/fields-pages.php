@@ -135,11 +135,14 @@ add_action( 'acf/init', static function (): void {
 			[ 'key' => 'field_fr_fp_rtxt', 'name' => 'rider_text', 'label' => 'Текст збоку', 'type' => 'textarea', 'rows' => 2, 'new_lines' => 'br', 'wrapper' => [ 'width' => 60 ] ],
 			[ 'key' => 'field_fr_fp_rurl', 'name' => 'rider_url',  'label' => 'Посилання «Детальніше»', 'type' => 'url', 'wrapper' => [ 'width' => 40 ] ],
 
-			[ 'key' => 'field_fr_fp_tab4', 'label' => 'Відгук', 'type' => 'tab' ],
-			[ 'key' => 'field_fr_fp_qt',  'name' => 'quote_text',   'label' => 'Текст відгуку', 'type' => 'textarea', 'rows' => 3, 'new_lines' => '' ],
-			[ 'key' => 'field_fr_fp_qw',  'name' => 'quote_author', 'label' => 'Хто', 'type' => 'text', 'wrapper' => [ 'width' => 45 ] ],
-			[ 'key' => 'field_fr_fp_qr',  'name' => 'quote_rating', 'label' => 'Оцінка', 'type' => 'number', 'min' => 1, 'max' => 5, 'default_value' => 5, 'wrapper' => [ 'width' => 20 ] ],
-			[ 'key' => 'field_fr_fp_qa',  'name' => 'quote_photo',  'label' => 'Фото', 'type' => 'image', 'return_format' => 'id', 'wrapper' => [ 'width' => 35 ] ],
+			[ 'key' => 'field_fr_fp_tab4', 'label' => 'Відгуки', 'type' => 'tab' ],
+			[ 'key' => 'field_fr_fp_rvt', 'name' => 'reviews_title', 'label' => 'Заголовок', 'type' => 'text', 'default_value' => 'Що про нас кажуть', 'wrapper' => [ 'width' => 60 ] ],
+			[ 'key' => 'field_fr_fp_rvl', 'name' => 'reviews_link',  'label' => 'Посилання «Усі відгуки»', 'type' => 'url', 'wrapper' => [ 'width' => 40 ] ],
+			[
+				'key' => 'field_fr_fp_elf', 'name' => 'elfsight_app', 'label' => 'Віджет відгуків Elfsight',
+				'type' => 'text', 'placeholder' => '9c03a9f3-917b-4eb9-b3de-d1683f0083ac',
+				'instructions' => 'Номер віджета з Elfsight — те, що в коді встановлення стоїть після <code>elfsight-app-</code>. На головній має бути окремий, скорочений віджет, а не той самий, що на сторінці відгуків: вони рахують покази нарізно. Порожньо — блоку немає.',
+			],
 
 			[ 'key' => 'field_fr_fp_tab5', 'label' => 'Заклик унизу', 'type' => 'tab' ],
 			[ 'key' => 'field_fr_fp_ftxt', 'name' => 'final_text',  'label' => 'Текст', 'type' => 'textarea', 'rows' => 2, 'new_lines' => '' ],
