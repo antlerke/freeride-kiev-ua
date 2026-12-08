@@ -23,6 +23,13 @@
 // чужого ключа — і запис мовчки йде не туди. Саме так на тестовій копії
 // «Етапи» на сторінці «Про нас» загубили свої іконки.
 
+// Засувка: поля, які хтось правив в адмінці, сід більше не чіпає.
+// Докладно — у content/plugins/freeride-core/inc/seed-guard.php.
+if ( ! function_exists( 'fr_seed_guard_on' ) ) {
+	WP_CLI::error( 'Плагін freeride-core не завантажений.' );
+}
+fr_seed_guard_on();
+
 function fr_seed_post( string $type, string $slug, array $data ): int {
 	$found = get_posts( [
 		'post_type'   => $type,
@@ -946,4 +953,14 @@ foreach ( [ 'primary' => 'Головне меню', 'footer' => 'Підвал' ]
 
 delete_transient( 'fr_pricing_payload' );
 flush_rewrite_rules();
+
+// ── Звіт засувки ────────────────────────────────────────────────────
+$fr_skipped = fr_seed_guard_off();
+if ( $fr_skipped ) {
+	WP_CLI::log( '  не чіпав (правлено в адмінці): ' . count( $fr_skipped ) );
+	foreach ( $fr_skipped as [ $pid, $name ] ) {
+		WP_CLI::log( '    ' . fr_seed_skip_label( $pid, $name ) );
+	}
+}
+
 WP_CLI::success( 'Наповнено.' );

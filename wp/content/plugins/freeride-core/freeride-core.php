@@ -42,6 +42,7 @@ require_once FR_DIR . 'inc/booking.php';
 require_once FR_DIR . 'inc/seo.php';
 require_once FR_DIR . 'inc/analytics.php';
 require_once FR_DIR . 'inc/admin.php';
+require_once FR_DIR . 'inc/seed-guard.php';
 require_once FR_DIR . 'inc/status.php';
 
 register_activation_hook( __FILE__, static function (): void {

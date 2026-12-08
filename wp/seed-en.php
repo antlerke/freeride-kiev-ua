@@ -21,6 +21,11 @@ if ( ! function_exists( 'pll_set_post_language' ) ) {
 	WP_CLI::error( 'Polylang не активний. Спершу ./init.sh' );
 }
 
+// Та сама засувка, що й в українському сіді: англійські сторінки
+// редагуються нарівні з українськими, і стежити за тим, щоб версії не
+// розʼїхалися, — робота контент-менеджера, а не скрипта.
+fr_seed_guard_on();
+
 /**
  * Англійський двійник українського запису.
  *
@@ -816,5 +821,15 @@ foreach ( $menus_en as $loc => $m ) {
 
 $o['nav_menus'] = $nav;
 $o->save();
+
+
+// ── Звіт засувки ────────────────────────────────────────────────────
+$fr_skipped = fr_seed_guard_off();
+if ( $fr_skipped ) {
+	WP_CLI::log( '  не чіпав (правлено в адмінці): ' . count( $fr_skipped ) );
+	foreach ( $fr_skipped as [ $pid, $name ] ) {
+		WP_CLI::log( '    ' . fr_seed_skip_label( $pid, $name ) );
+	}
+}
 
 WP_CLI::success( 'Англійські сторінки створено.' );
