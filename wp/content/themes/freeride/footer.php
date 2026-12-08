@@ -37,7 +37,18 @@
       <?php if ( $c['email'] ) : ?>
         <a href="mailto:<?php echo esc_attr( $c['email'] ); ?>"><?php echo esc_html( $c['email'] ); ?></a>
       <?php endif; ?>
-      <?php if ( $c['address'] ) : ?><span><?php echo esc_html( $c['address'] ); ?></span><?php endif; ?>
+      <?php
+      // Адреса — посилання на готовий маршрут у Картах. Людина, яка
+      // дочитала до підвалу, зазвичай уже вирішила приїхати: копіювати
+      // рядок і вставляти його в навігатор їй більше не треба.
+      $route = $c['address'] ? fr_route_url() : '';
+      if ( $route ) : ?>
+        <a class="sfoot-adr" href="<?php echo esc_url( $route ); ?>" target="_blank" rel="noopener">
+          <?php echo esc_html( $c['address'] ); ?><?php echo fr_icon( 'i-ext', 14 ); ?>
+        </a>
+      <?php elseif ( $c['address'] ) : ?>
+        <span><?php echo esc_html( $c['address'] ); ?></span>
+      <?php endif; ?>
       <?php if ( $c['hours'] ) : ?><span><?php echo esc_html( $c['hours'] ); ?></span><?php endif; ?>
     </div>
 

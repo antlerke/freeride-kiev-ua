@@ -121,6 +121,36 @@ function fr_final_media( int $pid = 0 ): void {
 	echo '</div>';
 }
 
+/**
+ * Посилання «прокласти маршрут» у Google Картах.
+ *
+ * Ведемо на координати, а не на текст адреси: «вул. Братиславська, 52,
+ * Київ — сервісний центр МВС, 5-й поверх» Google розбирає як завгодно
+ * і може привести до під'їзду з іншого боку кварталу, а пара чисел —
+ * рівно на ворота майданчика. Координат немає — лишається адреса:
+ * приблизний маршрут усе ж кращий за жодного.
+ *
+ * `api=1` — це документована форма посилання, вона не потребує ключа
+ * й однаково працює в браузері та в застосунку Карт на телефоні.
+ *
+ * @param array|null $place Майданчик із fr_contacts(); null — поточний.
+ */
+function fr_route_url( ?array $place = null ): string {
+	$place = $place ?: fr_contacts();
+	$geo   = $place['geo'] ?? null;
+	$adr   = (string) ( $place['address'] ?? '' );
+
+	if ( is_array( $geo ) && 2 === count( $geo ) ) {
+		$dest = $geo[0] . ',' . $geo[1];
+	} elseif ( $adr ) {
+		$dest = $adr;
+	} else {
+		return '';
+	}
+
+	return 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( $dest );
+}
+
 /** Підписи каналів — в одному місці, бо потрібні і у віджеті, і в контактах. */
 function fr_channel_labels(): array {
 	return [
@@ -140,6 +170,12 @@ function fr_channel_labels(): array {
  * Віджет звʼязку — рейка праворуч, вужче 1380px згортається в кнопку.
  * Порожній список месенджерів ховає віджет цілком: краще нічого,
  * ніж кнопка, яка нікуди не веде.
+ *
+ * Клас `ch-<канал>` на кожному посиланні потрібен стилям: вони
+ * фарбують піктограму у фірмовий колір месенджера. Підпис показує
+ * лише наведення, а на телефоні наведення немає — і два однакові
+ * сірі контури слухавки в кружечку (Viber і WhatsApp) розрізнити
+ * нічим. Колір тут не прикраса, а єдина підказка.
  */
 function fr_contact_widget(): void {
 	$c = fr_contacts();
@@ -163,7 +199,7 @@ function fr_contact_widget(): void {
 				[ $icon, $label ] = $labels[ $kind ];
 				$external = str_starts_with( $url, 'http' );
 				?>
-				<a href="<?php echo esc_url( $url ); ?>"<?php echo $external ? ' target="_blank" rel="noopener"' : ''; ?>>
+				<a class="ch-<?php echo esc_attr( $kind ); ?>" href="<?php echo esc_url( $url ); ?>"<?php echo $external ? ' target="_blank" rel="noopener"' : ''; ?>>
 					<?php echo fr_icon( $icon, 21 ); ?><span><?php echo esc_html( $label ); ?></span>
 				</a>
 			<?php endforeach; ?>

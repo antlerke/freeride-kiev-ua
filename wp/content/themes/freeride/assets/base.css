@@ -290,6 +290,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); ou
   border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(30,31,28,.15);
   text-decoration: none; cursor: pointer; padding: 0;
 }
+/* Фірмові кольори месенджерів.
+   Підпис біля кружечка зʼявляється на наведення, а на телефоні
+   наведення немає — там від Viber до WhatsApp лишається та сама
+   слухавка в тому самому сірому. Колір розводить їх з першого
+   погляду. Відтінки трохи темніші за брендові: на білому
+   #25D366 дає 2:1, а це вже не видно на сонці.
+   Пошта й телефон кольору не мають навмисно — вони не бренди. */
+.callme-list a.ch-viber { color: #7360F2; }
+.callme-list a.ch-wa    { color: #189D4A; }
+.callme-list a.ch-tg    { color: #2590C6; }
+
 /* Перша кнопка — телефон — зелена: головна дія рейки */
 .callme-list a:first-child, .callme-toggle {
   background: var(--go-grad); border-color: var(--go-edge);
@@ -358,6 +369,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); ou
 .sfoot-col a, .sfoot-col span { display: block; font-size: 15px; line-height: 1.45; margin-bottom: 11px; }
 .sfoot-col a:not(.btn) { text-decoration: none; }
 .sfoot-col a:not(.btn):hover { text-decoration: underline; }
+/* Адреса веде одразу на побудову маршруту, тож поводиться як
+   посилання, а не як рядок тексту. Стрілка «назовні» доганяє
+   останнє слово: так видно, що звідси йдемо в Карти. */
+.sfoot-adr svg { vertical-align: -2px; margin-left: 6px; opacity: .8; }
+
 .sfoot-tel {
   font-family: 'Montserrat', sans-serif; font-weight: 800; font-style: italic;
   font-size: 19px !important; letter-spacing: -0.01em;

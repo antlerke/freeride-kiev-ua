@@ -127,9 +127,17 @@ while ( have_posts() ) :
 					<?php if ( $m = get_field( 'loc_metro', $pid ) ) : ?>
 						<p class="loc-row"><?php echo fr_icon( 'i-pin', 21 ); ?><b><?php echo esc_html( $m ); ?></b></p>
 					<?php endif; ?>
-					<?php if ( $c['address'] ) : ?>
+					<?php
+					// Адреса веде просто в маршрут Google Карт: сюди приходять
+					// за тим, щоб доїхати, а не щоб прочитати назву вулиці.
+					$route = $c['address'] ? fr_route_url() : '';
+					if ( $c['address'] ) : ?>
 						<p class="loc-row"><?php echo fr_icon( 'i-moto', 21 ); ?><span>
-							<b><?php echo esc_html( $c['address'] ); ?></b>
+							<?php if ( $route ) : ?>
+								<b><a class="loc-adr" href="<?php echo esc_url( $route ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $c['address'] ); ?><?php echo fr_icon( 'i-ext', 15 ); ?></a></b>
+							<?php else : ?>
+								<b><?php echo esc_html( $c['address'] ); ?></b>
+							<?php endif; ?>
 							<?php
 							$note = array_filter( [
 								$c['other'] ? mb_strtolower( $c['label'] ) . ' ми тут' : '',
