@@ -15,7 +15,7 @@ while ( have_posts() ) :
 	?>
 	<section class="hero hero-page">
 		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
-			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : '[ФОТО: мотоцикліст і міський краєвид]'; ?>
+			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : esc_html__( '[ФОТО: мотоцикліст і міський краєвид]', 'freeride' ); ?>
 		</div>
 		<div class="hero-veil"></div>
 		<div class="wrap hero-in">
@@ -67,7 +67,7 @@ while ( have_posts() ) :
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
-				<?php $calc = get_page_by_path( 'kalkulyator' ); ?>
+				<?php $calc = get_post( fr_translated_id( (int) ( get_page_by_path( 'kalkulyator' )->ID ?? 0 ) ) ); ?>
 				<?php if ( $calc ) : ?>
 					<p class="certrow-hint"><?php echo fr_icon( 'i-calc', 20 ); ?><span><?php
 						printf(

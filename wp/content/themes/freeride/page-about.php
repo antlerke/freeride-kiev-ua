@@ -15,7 +15,7 @@ while ( have_posts() ) :
 	?>
 	<section class="hero hero-page">
 		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
-			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : '[ФОТО: мотоцикліст на тлі Києва]'; ?>
+			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : esc_html__( '[ФОТО: мотоцикліст на тлі Києва]', 'freeride' ); ?>
 		</div>
 		<div class="hero-veil"></div>
 		<div class="wrap hero-in">
@@ -32,7 +32,7 @@ while ( have_posts() ) :
 			<div class="founder" data-rev="up">
 				<?php $fp = (int) get_field( 'founder_photo', $pid ); ?>
 				<div class="founder-photo<?php echo $fp ? '' : ' ph'; ?>">
-					<?php echo $fp ? wp_get_attachment_image( $fp, 'fr-card', false, [ 'alt' => esc_attr( (string) $fname ), 'loading' => 'lazy' ] ) : '[ФОТО: вертикальний портрет засновника]'; ?>
+					<?php echo $fp ? wp_get_attachment_image( $fp, 'fr-card', false, [ 'alt' => esc_attr( (string) $fname ), 'loading' => 'lazy' ] ) : esc_html__( '[ФОТО: вертикальний портрет засновника]', 'freeride' ); ?>
 				</div>
 				<div class="founder-body">
 					<p class="kicker-sm"><?php esc_html_e( 'Засновник FreeRide', 'freeride' ); ?></p>
@@ -68,7 +68,7 @@ while ( have_posts() ) :
 		?>
 		<section class="mission">
 			<div class="mission-media<?php echo $mi ? '' : ' ph'; ?>">
-				<?php echo $mi ? wp_get_attachment_image( $mi, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО: гірська дорога]'; ?>
+				<?php echo $mi ? wp_get_attachment_image( $mi, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : esc_html__( '[ФОТО: гірська дорога]', 'freeride' ); ?>
 			</div>
 			<div class="mission-veil"></div>
 			<div class="wrap mission-in">
@@ -97,7 +97,7 @@ while ( have_posts() ) :
 			<div class="head-row" data-rev="up">
 				<h2><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Команда інструкторів', 'freeride' ); ?></h2>
 				<?php
-				$team = get_page_by_path( 'komanda' );
+				$team = get_post( fr_translated_id( (int) ( get_page_by_path( 'komanda' )->ID ?? 0 ) ) );
 				if ( $team ) :
 					?>
 					<a href="<?php echo esc_url( (string) get_permalink( $team ) ); ?>" style="font-weight:700; font-size:15px"><?php esc_html_e( 'Уся команда →', 'freeride' ); ?></a>
@@ -140,7 +140,7 @@ while ( have_posts() ) :
 							</div>
 							<?php $si = (int) get_field( 'steps_image', $pid ); ?>
 							<div class="duo-photo<?php echo $si ? '' : ' ph'; ?>">
-								<?php echo $si ? wp_get_attachment_image( $si, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО: мотоцикл у русі]'; ?>
+								<?php echo $si ? wp_get_attachment_image( $si, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : esc_html__( '[ФОТО: мотоцикл у русі]', 'freeride' ); ?>
 							</div>
 						</div>
 					</div>
@@ -151,7 +151,7 @@ while ( have_posts() ) :
 						<h2><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Наша техніка та екіпірування', 'freeride' ); ?></h2>
 						<?php $gi = (int) get_field( 'gear_image', $pid ); ?>
 						<div class="duo-wide<?php echo $gi ? '' : ' ph'; ?>">
-							<?php echo $gi ? wp_get_attachment_image( $gi, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО: мотоцикли школи в ряд]'; ?>
+							<?php echo $gi ? wp_get_attachment_image( $gi, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : esc_html__( '[ФОТО: мотоцикли школи в ряд]', 'freeride' ); ?>
 						</div>
 						<div class="chips">
 							<?php foreach ( $chips as $ch ) : ?>

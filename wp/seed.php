@@ -788,6 +788,9 @@ $titles = array_merge( $titles, [
 	'title-archive-wpseo'          => '%%date%% %%page%% %%sep%% %%sitename%%',
 
 	// Хлібні крихти Yoast показує і в розмітці для Google.
+	// `bctitle-…` — те, як зветься архів курсів у крихтах: без нього
+	// Yoast бере ярлик типу записів і перекласти його нема як.
+	'bctitle-ptarchive-fr_course'  => 'Курси',
 	'breadcrumbs-home'             => 'Головна',
 	'breadcrumbs-sep'              => '›',
 	'breadcrumbs-404crumb'         => 'Помилка 404: сторінку не знайдено',

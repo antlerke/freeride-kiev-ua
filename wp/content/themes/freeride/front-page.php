@@ -15,7 +15,7 @@ $fid = (int) get_option( 'page_on_front' );
 	<div class="hero-media<?php echo has_post_thumbnail( $fid ) ? '' : ' ph'; ?>">
 		<?php echo has_post_thumbnail( $fid )
 			? get_the_post_thumbnail( $fid, 'fr-hero', [ 'alt' => '' ] )
-			: '[ФОТО: мотоцикліст на трасі, вечірнє світло]'; ?>
+			: esc_html__( '[ФОТО: мотоцикліст на трасі, вечірнє світло]', 'freeride' ); ?>
 	</div>
 	<div class="hero-veil"></div>
 	<div class="wrap hero-in">
@@ -78,7 +78,7 @@ $fid = (int) get_option( 'page_on_front' );
 					<div class="lvl-media<?php echo has_post_thumbnail( $c->ID ) ? '' : ' ph'; ?>">
 						<?php echo has_post_thumbnail( $c->ID )
 							? get_the_post_thumbnail( $c->ID, 'fr-card', [ 'alt' => '', 'loading' => 'lazy' ] )
-							: '[ФОТО не додано]'; ?>
+							: esc_html__( '[ФОТО не додано]', 'freeride' ); ?>
 					</div>
 					<div class="lvl-foot">
 						<span class="lvl-hrs"><?php echo fr_icon( 'i-clock', 19 ); ?><?php echo esc_html( (string) $h ); ?> <?php echo esc_html( fr_plural( $h, 'година', 'години', 'годин' ) ); ?></span>

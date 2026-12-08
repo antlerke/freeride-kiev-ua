@@ -13,7 +13,7 @@ get_header();
 ?>
 <section class="hero hero-page">
 	<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
-		<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : '[ФОТО: мотоцикл на майданчику між конусами]'; ?>
+		<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : esc_html__( '[ФОТО: мотоцикл на майданчику між конусами]', 'freeride' ); ?>
 	</div>
 	<div class="hero-veil"></div>
 	<div class="wrap hero-in">

@@ -12,7 +12,7 @@ $intro = fr_t( (string) get_field( 'archive_intro', 'option' ) );
 <section class="hero hero-page">
 	<?php $ah = (int) get_field( 'courses_hero', 'option' ); ?>
 	<div class="hero-media<?php echo $ah ? '' : ' ph'; ?>">
-		<?php echo $ah ? wp_get_attachment_image( $ah, 'fr-hero', false, [ 'alt' => '' ] ) : '[ФОТО: шолом крупним планом]'; ?>
+		<?php echo $ah ? wp_get_attachment_image( $ah, 'fr-hero', false, [ 'alt' => '' ] ) : esc_html__( '[ФОТО: шолом крупним планом]', 'freeride' ); ?>
 	</div>
 	<div class="hero-veil"></div>
 	<div class="wrap hero-in">

@@ -224,9 +224,11 @@ function fr_booking_slots_route( WP_REST_Request $req ): WP_REST_Response {
 	$people = [];
 	foreach ( $users as $id => $u ) {
 		if ( isset( $busy[ (int) $id ] ) ) {
-			$people[ $id ] = $u['name'];
+			$people[ (int) $id ] = $u['name'];
 		}
 	}
+	// Імена — мовою сторінки: з CRM вони приходять лише українською.
+	$people = fr_instructor_names( $people, $lang );
 
 	$r = new WP_REST_Response( [
 		'ok'          => true,
@@ -434,7 +436,11 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 		'ok'    => true,
 		'event' => $eid,
 		'when'  => $date . ' ' . $time,
-		'who'   => ( fr_ap_instructors()[ $uid ]['name'] ?? 'інструктор' ),
+		'who'   => fr_instructor_name(
+			$uid,
+			(string) ( fr_ap_instructors()[ $uid ]['name'] ?? __( 'інструктор', 'freeride-core' ) ),
+			$lang
+		),
 	];
 	set_transient( $once, $ok, 2 * MINUTE_IN_SECONDS );
 	return new WP_REST_Response( $ok, 201 );

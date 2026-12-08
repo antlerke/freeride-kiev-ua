@@ -55,9 +55,26 @@
   var only = +((location.search.match(/[?&]instructor=(\d+)/) || [])[1] || 0);
   var note = null;
 
-  var dayFmt = new Intl.DateTimeFormat('uk-UA', { weekday: 'short' });
-  var numFmt = new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'short' });
-  var uahFmt = new Intl.NumberFormat('uk-UA');
+  /* Підписи приходять із PHP (wp_localize_script): вони двомовні, а
+     мову сторінки знає тільно сервер. Запас українською — щоб форма
+     працювала навіть якщо скрипт підключили без словника. */
+  var T = window.FR_BOOKING_I18N || {};
+  function t(key, fallback) {
+    return typeof T[key] === 'string' && T[key] !== '' ? T[key] : fallback;
+  }
+  /* Підстановка %s / %1$s у готовий рядок: нумерація аргументів
+     потрібна тому, що інші мови ставлять їх в іншому порядку. */
+  function fmt(tpl) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return tpl.replace(/%(\d+\$)?s/g, function (m, n) {
+      return String(n ? args[parseInt(n, 10) - 1] : args.shift());
+    });
+  }
+
+  var locale = t('locale', 'uk-UA');
+  var dayFmt = new Intl.DateTimeFormat(locale, { weekday: 'short' });
+  var numFmt = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' });
+  var uahFmt = new Intl.NumberFormat(locale);
 
   function show(el, on) { if (el) el.hidden = !on; }
 
@@ -88,8 +105,8 @@
     var p = iso.split('-');
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
     var diff = Math.round((d - t) / 86400000);
-    if (diff === 0) return 'Сьогодні';
-    if (diff === 1) return 'Завтра';
+    if (diff === 0) return t('today', 'Сьогодні');
+    if (diff === 1) return t('tomorrow', 'Завтра');
     return dayFmt.format(d);
   }
 
@@ -147,14 +164,22 @@
      людина приходить сюди з каталогу, і друге ім'я для тієї ж програми
      змусило б її здогадуватися, чи то взагалі той курс. */
   function courseName(c) {
-    if (!c) return DATA.service && DATA.service.name ? DATA.service.name : '';
+    // Назва послуги в CRM лишається українською — вона для адміна,
+    // не для відвідувача. Тому в запасі код програми, він мовний
+    // нейтральний, а якщо й його немає — нічого не пишемо.
+    if (!c) return DATA.service && DATA.service.code ? DATA.service.code : '';
     return c.code || c.title;
   }
 
   function hoursWord(n) {
-    if (n % 10 === 1 && n % 100 !== 11) return 'година';
-    if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return 'години';
-    return 'годин';
+    var one = t('hourOne', 'година');
+    var few = t('hourFew', 'години');
+    var many = t('hourMany', 'годин');
+    // Три форми — українські. Решта мов обходиться двома.
+    if (locale.indexOf('uk') !== 0) return n === 1 ? one : many;
+    if (n % 10 === 1 && n % 100 !== 11) return one;
+    if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return few;
+    return many;
   }
 
   /* Вибір програми. На сторінці курсу його немає: там курс один
@@ -211,7 +236,7 @@
       b.appendChild(name);
 
       var sub = document.createElement('s');
-      sub.textContent = '1 година · ' + uahFmt.format(e.rate) + ' грн';
+      sub.textContent = fmt(t('extraRate', '1 година · %s грн'), uahFmt.format(e.rate));
       b.appendChild(sub);
 
       extraB.appendChild(b);
@@ -239,10 +264,11 @@
       note.className = 'bk-note';
       body.insertBefore(note, body.firstChild);
     }
-    var who = DATA.instructors[only] || 'обраного інструктора';
-    note.innerHTML = (empty ? 'У ' + who + ' вільних годин поки немає. '
-                            : 'Показано вільні години: <b>' + who + '</b>. ') +
-                     '<button type="button" class="bk-all">показати всіх</button>';
+    var who = DATA.instructors[only] || t('thatInstructor', 'обраного інструктора');
+    note.innerHTML = (empty ? fmt(t('noneFree', 'У %s вільних годин поки немає. '), who)
+                            : fmt(t('onlyFree', 'Показано вільні години: <b>%s</b>. '), who)) +
+                     '<button type="button" class="bk-all">' +
+                     t('showAll', 'показати всіх') + '</button>';
   }
 
   function renderDays() {
@@ -261,7 +287,7 @@
       b.setAttribute('role', 'tab');
       b.dataset.date = iso;
       b.innerHTML = '<s>' + dayLabel(iso) + '</s><b>' + dayNum(iso) + '</b>' +
-                    '<i>' + n + ' ' + (n === 1 ? 'година' : (n < 5 ? 'години' : 'годин')) + '</i>';
+                    '<i>' + n + ' ' + hoursWord(n) + '</i>';
       daysB.appendChild(b);
     });
 
@@ -293,7 +319,7 @@
     });
 
     // Підпис обраного стосувався години, якої вже немає.
-    chosen.textContent = keep ? 'Виберіть, будь ласка, іншу годину.' : '';
+    chosen.textContent = keep ? t('pickAnother', 'Виберіть, будь ласка, іншу годину.') : '';
 
     show(timeS, true);
     show(whoS, false);
@@ -311,12 +337,14 @@
      курсу стоїть на сторінці курсу й у каталозі, а оплата проходить
      на місці — про це нижче окремий рядок. */
   function describe() {
-    var who = pick.who ? (DATA.instructors[pick.who] || 'інструктор')
-                       : 'будь-хто з вільних інструкторів';
+    var who = pick.who ? (DATA.instructors[pick.who] || t('instructor', 'інструктор'))
+                       : t('anyInstructor', 'будь-хто з вільних інструкторів');
     var name = courseName(current());
     chosen.textContent = (name ? name + ': ' : '') +
-                         dayLabel(pick.date).toLowerCase() + ', ' + dayNum(pick.date) +
-                         ' о ' + pick.time + ' — ' + who;
+                         fmt(
+                           t('chosenLine', '%1$s, %2$s о %3$s — %4$s'),
+                           dayLabel(pick.date).toLowerCase(), dayNum(pick.date), pick.time, who
+                         );
   }
 
   /* Інструкторів показуємо лише тоді, коли на цю годину їх кілька.
@@ -335,7 +363,7 @@
       b.setAttribute('role', 'tab');
       b.setAttribute('aria-selected', id === pick.who ? 'true' : 'false');
       b.dataset.who = id;
-      b.textContent = id ? (DATA.instructors[id] || 'Інструктор') : 'Будь-хто';
+      b.textContent = id ? (DATA.instructors[id] || t('instructorCap', 'Інструктор')) : t('anyone', 'Будь-хто');
       whoB.appendChild(b);
     });
 
@@ -427,7 +455,7 @@
     var phone = form.querySelector('[name="phone"]').value.trim();
 
     if (phone.replace(/\D/g, '').length < 9) {
-      errBox.textContent = 'Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567.';
+      errBox.textContent = t('badPhone', 'Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567.');
       return show(errBox, true);
     }
 
@@ -458,8 +486,10 @@
         if (res.j && res.j.ok) {
           finished = true;
           track('booking_success');
-          root.querySelector('.bk-done-t').textContent =
-            'Чекаємо вас ' + dayNum(pick.date) + ' о ' + pick.time + '. Інструктор — ' + (res.j.who || '');
+          root.querySelector('.bk-done-t').textContent = fmt(
+            t('doneLine', 'Чекаємо вас %1$s о %2$s. Інструктор — %3$s'),
+            dayNum(pick.date), pick.time, res.j.who || ''
+          );
           show(form, false);
           show(timeS, false);
           show(whoS, false);
@@ -468,7 +498,7 @@
           return;
         }
 
-        errBox.textContent = (res.j && res.j.error) || 'Не вдалося записати. Спробуйте ще раз.';
+        errBox.textContent = (res.j && res.j.error) || t('failed', 'Не вдалося записати. Спробуйте ще раз.');
         show(errBox, true);
         track('booking_error', { reason: (res.j && res.j.code) || 'unknown' });
 
@@ -482,7 +512,7 @@
       })
       .catch(function () {
         btn.disabled = false;
-        errBox.textContent = 'Немає звʼязку. Спробуйте ще раз.';
+        errBox.textContent = t('offline', 'Немає звʼязку. Спробуйте ще раз.');
         show(errBox, true);
         track('booking_error', { reason: 'network' });
       });

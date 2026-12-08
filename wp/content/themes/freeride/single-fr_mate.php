@@ -41,7 +41,8 @@ while ( have_posts() ) :
 		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
 			<?php echo has_post_thumbnail()
 				? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] )
-				: '[ФОТО: інструктор ' . esc_html( get_the_title() ) . ']'; ?>
+				/* translators: %s — імʼя інструктора. */
+				: sprintf( esc_html__( '[ФОТО: інструктор %s]', 'freeride' ), esc_html( get_the_title() ) ); ?>
 		</div>
 		<div class="hero-veil"></div>
 		<div class="wrap hero-in">

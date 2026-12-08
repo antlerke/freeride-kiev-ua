@@ -21,7 +21,7 @@ while ( have_posts() ) :
 	?>
 	<section class="hero hero-page">
 		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
-			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : '[ФОТО: мотоцикліст на тлі Києва]'; ?>
+			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : esc_html__( '[ФОТО: мотоцикліст на тлі Києва]', 'freeride' ); ?>
 		</div>
 		<div class="hero-veil"></div>
 		<div class="wrap hero-in">
@@ -66,7 +66,7 @@ while ( have_posts() ) :
 						<span class="gl-album-img">
 							<?php echo $img
 								? wp_get_attachment_image( $img, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] )
-								: '<span class="gl-ph" style="aspect-ratio:4/3">[ФОТО]</span>'; ?>
+								: '<span class="gl-ph" style="aspect-ratio:4/3">' . esc_html__( '[ФОТО]', 'freeride' ) . '</span>'; ?>
 							<?php if ( $n ) : ?>
 								<span class="gl-kind"><?php echo fr_icon( 'i-ext', 15 ); ?><?php echo esc_html( (string) $n ); ?></span>
 							<?php endif; ?>
@@ -116,7 +116,7 @@ while ( have_posts() ) :
 			<div class="gl-cta">
 				<?php $ci = (int) get_field( 'cta_image', $pid ); ?>
 				<div class="gl-cta-media<?php echo $ci ? '' : ' ph'; ?>">
-					<?php echo $ci ? wp_get_attachment_image( $ci, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : '[ФОТО: мотоцикліст на серпантині]'; ?>
+					<?php echo $ci ? wp_get_attachment_image( $ci, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] ) : esc_html__( '[ФОТО: мотоцикліст на серпантині]', 'freeride' ); ?>
 				</div>
 				<div class="gl-cta-veil"></div>
 				<div class="gl-cta-in">

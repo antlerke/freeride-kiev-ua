@@ -45,7 +45,7 @@ while ( have_posts() ) :
 	?>
 	<section class="chero">
 		<div class="chero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
-			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : '[ФОТО курсу: горизонтальний кадр під усю ширину]'; ?>
+			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : esc_html__( '[ФОТО курсу: горизонтальний кадр під усю ширину]', 'freeride' ); ?>
 		</div>
 		<div class="chero-veil"></div>
 		<div class="wrap chero-in">
@@ -114,7 +114,7 @@ while ( have_posts() ) :
 				<a class="btn btn-go" href="<?php echo $bookable ? '#booking' : '#final'; ?>">
 					<?php echo fr_icon( 'i-cal', 19 ); ?><?php echo esc_html( $bookable ? __( 'Вибрати час', 'freeride' ) : __( 'Записатися на курс', 'freeride' ) ); ?>
 				</a>
-				<?php $calc = get_page_by_path( 'kalkulyator' ); ?>
+				<?php $calc = get_post( fr_translated_id( (int) ( get_page_by_path( 'kalkulyator' )->ID ?? 0 ) ) ); ?>
 				<?php if ( $calc ) : ?>
 					<a class="btn btn-ghost" href="<?php echo esc_url( (string) get_permalink( $calc ) ); ?>"><?php echo fr_icon( 'i-calc', 19 ); ?><?php esc_html_e( 'Розрахувати свій курс', 'freeride' ); ?></a>
 				<?php endif; ?>
@@ -123,7 +123,7 @@ while ( have_posts() ) :
 					<div class="pay">
 						<p class="pay-t"><?php echo esc_html( (string) ( fr_t( (string) get_field( 'pay_title', 'option' ) ) ?: __( 'Оплата частинами', 'freeride' ) ) ); ?></p>
 						<div class="pay-row">
-							<?php foreach ( $banks as $b ) : ?><span><?php echo esc_html( (string) $b['name'] ); ?></span><?php endforeach; ?>
+							<?php foreach ( $banks as $b ) : ?><span><?php echo esc_html( fr_t( (string) $b['name'] ) ); ?></span><?php endforeach; ?>
 						</div>
 					</div>
 				<?php endif; ?>

@@ -19,7 +19,7 @@ while ( have_posts() ) :
 	?>
 	<section class="hero hero-page">
 		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
-			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : '[ФОТО: мотоцикліст на тлі Києва]'; ?>
+			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : esc_html__( '[ФОТО: мотоцикліст на тлі Києва]', 'freeride' ); ?>
 		</div>
 		<div class="hero-veil"></div>
 		<div class="wrap hero-in">
@@ -195,7 +195,7 @@ while ( have_posts() ) :
 				<div class="loc-photo<?php echo $photo ? '' : ' ph'; ?>">
 					<?php echo $photo
 						? wp_get_attachment_image( $photo, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] )
-						: '[ФОТО: майданчик із конусами]'; ?>
+						: esc_html__( '[ФОТО: майданчик із конусами]', 'freeride' ); ?>
 				</div>
 			</div>
 		</section>

@@ -139,6 +139,7 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 		fr_style( 'fr-contacts', 'contacts.css', [ 'fr-base' ] );   // поля й кнопка
 		fr_style( 'fr-booking', 'booking.css', [ 'fr-contacts' ] );
 		fr_script( 'fr-booking', 'booking.js' );
+		wp_localize_script( 'fr-booking', 'FR_BOOKING_I18N', fr_booking_i18n() );
 	}
 	if ( is_page_template( 'page-reviews.php' ) ) {
 		fr_script( 'fr-reviews', 'reviews.js' );
@@ -167,6 +168,11 @@ add_action( 'wp_enqueue_scripts', static function (): void {
  */
 function fr_booking_url(): string {
 	$page = get_page_by_path( 'zapys' );
+	if ( $page instanceof WP_Post ) {
+		// Сторінка запису в кожної мови своя: англійця з англійської
+		// сторінки не можна відправляти на українську форму.
+		$page = get_post( fr_translated_id( (int) $page->ID ) );
+	}
 	if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
 		return (string) get_permalink( $page );
 	}
@@ -177,10 +183,27 @@ function fr_booking_url(): string {
 		'numberposts' => 1,
 	] );
 	if ( $course ) {
-		return (string) get_permalink( $course[0] ) . '#booking';
+		return (string) get_permalink( fr_translated_id( (int) $course[0]->ID ) ) . '#booking';
 	}
 
 	return home_url( '/' );
+}
+
+/**
+ * Той самий запис мовою поточної сторінки.
+ *
+ * Шаблони шукають службові сторінки за українським слагом — він
+ * один і не змінюється. Без цього кроку посилання вело б на
+ * українську копію з англійської сторінки. Перекладу немає —
+ * лишаємо оригінал, це краще за битий лінк.
+ */
+function fr_translated_id( int $id ): int {
+	if ( ! $id || ! function_exists( 'pll_get_post' ) || ! function_exists( 'fr_lang' ) ) {
+		return $id;
+	}
+	$lang = fr_lang();
+
+	return $lang ? ( (int) pll_get_post( $id, $lang ) ?: $id ) : $id;
 }
 
 function fr_booking_course(): string {

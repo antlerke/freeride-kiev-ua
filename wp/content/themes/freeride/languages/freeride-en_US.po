@@ -37,17 +37,17 @@ msgid "Подивитися курси"
 msgstr "See the courses"
 
 #: archive-fr_course.php:19
-#: inc/template-tags.php:278
+#: inc/template-tags.php:284
 msgid "Навігація сторінками"
 msgstr "Breadcrumbs"
 
 #: archive-fr_course.php:20
-#: inc/template-tags.php:279
+#: inc/template-tags.php:285
 msgid "Головна"
 msgstr "Home"
 
 #: archive-fr_course.php:20
-#: inc/template-tags.php:283
+#: inc/template-tags.php:289
 msgid "Курси"
 msgstr "Courses"
 
@@ -146,27 +146,27 @@ msgid_plural "відгуків"
 msgstr[0] "review"
 msgstr[1] "reviews"
 
-#: inc/template-tags.php:126
+#: inc/template-tags.php:132
 msgid "Узимку"
 msgstr "Winter"
 
-#: inc/template-tags.php:126
+#: inc/template-tags.php:132
 msgid "Улітку"
 msgstr "Summer"
 
-#: inc/template-tags.php:208
+#: inc/template-tags.php:214
 msgid "Подзвонити"
 msgstr "Call us"
 
-#: inc/template-tags.php:212
+#: inc/template-tags.php:218
 msgid "Написати на пошту"
 msgstr "Email us"
 
-#: inc/template-tags.php:241
+#: inc/template-tags.php:247
 msgid "Звʼязатися з нами"
 msgstr "Get in touch"
 
-#: inc/template-tags.php:269
+#: inc/template-tags.php:275
 #: parts/certificate-card.php:17
 msgid "мотошкола"
 msgstr "riding school"
@@ -468,7 +468,7 @@ msgid "Дякуємо! Передзвонимо найближчим часом.
 msgstr "Thank you! We will call you back shortly."
 
 #: page-contacts.php:232
-#: parts/booking.php:117
+#: parts/booking.php:118
 msgid "Записатися"
 msgstr "Book"
 
@@ -610,7 +610,7 @@ msgstr "Tell us when you book and we will find a time that works."
 
 #. translators: %s — імʼя інструктора в родовому відмінку.
 #: parts/booking.php:14
-#: single-fr_mate.php:107
+#: single-fr_mate.php:108
 msgid "Записатися на заняття"
 msgstr "Book a lesson"
 
@@ -618,111 +618,111 @@ msgstr "Book a lesson"
 msgid "Виберіть день і час — інструктор чекатиме."
 msgstr "Pick a day and a time — your instructor will be waiting."
 
-#: parts/booking.php:39
+#: parts/booking.php:40
 msgid "Дивимося вільні години…"
 msgstr "Checking available times…"
 
-#: parts/booking.php:46
+#: parts/booking.php:47
 msgid "Щоб вибрати час онлайн, потрібен JavaScript."
 msgstr "Choosing a time online needs JavaScript."
 
-#: parts/booking.php:48
+#: parts/booking.php:49
 msgid "Або просто подзвоніть:"
 msgstr "Or simply call us:"
 
-#: parts/booking.php:57
+#: parts/booking.php:58
 msgid "Яка програма"
 msgstr "Which programme"
 
-#: parts/booking.php:58
+#: parts/booking.php:59
 msgid "Програми"
 msgstr "Programmes"
 
-#: parts/booking.php:68
+#: parts/booking.php:69
 msgid "Додаткові заняття"
 msgstr "Extra lessons"
 
-#: parts/booking.php:69
+#: parts/booking.php:70
 msgid "Одна година з інструктором — потренуватися або відновити навички."
 msgstr "One hour with an instructor — to practise or to get your skills back."
 
-#: parts/booking.php:70
+#: parts/booking.php:71
 msgid "Окремі заняття"
 msgstr "Single lessons"
 
-#: parts/booking.php:74
+#: parts/booking.php:75
 msgid "Коли вам зручно"
 msgstr "When suits you"
 
-#: parts/booking.php:75
+#: parts/booking.php:76
 msgid "Дні"
 msgstr "Days"
 
-#: parts/booking.php:79
+#: parts/booking.php:80
 msgid "Вільні години"
 msgstr "Available times"
 
-#: parts/booking.php:80
+#: parts/booking.php:81
 msgid "Години"
 msgstr "Times"
 
-#: parts/booking.php:85
+#: parts/booking.php:86
 msgid "Хто проведе заняття"
 msgstr "Who will teach you"
 
-#: parts/booking.php:86
+#: parts/booking.php:87
 msgid "Інструктори"
 msgstr "Instructors"
 
-#: parts/booking.php:94
+#: parts/booking.php:95
 #: parts/lead-form.php:37
 msgid "Не заповнюйте це поле"
 msgstr "Do not fill in this field"
 
-#: parts/booking.php:99
+#: parts/booking.php:100
 #: parts/lead-form.php:45
 msgid "Ваше імʼя"
 msgstr "Your name"
 
-#: parts/booking.php:110
+#: parts/booking.php:111
 msgid "Є досвід? Напишіть кілька слів (за бажанням)"
 msgstr "Ridden before? Tell us briefly (optional)"
 
-#: parts/booking.php:120
+#: parts/booking.php:121
 msgid "Передоплати немає — платите на місці. Якщо плани зміняться, попередьте"
 msgstr "No prepayment — you pay on site. If your plans change, let us know"
 
-#: parts/booking.php:121
+#: parts/booking.php:122
 msgid "за телефоном"
 msgstr "by phone"
 
-#: parts/booking.php:127
+#: parts/booking.php:128
 msgid "Записали!"
 msgstr "You are booked!"
 
-#: parts/booking.php:131
+#: parts/booking.php:132
 msgid "Адміністратор зателефонує, щоб підтвердити. До зустрічі."
 msgstr "An administrator will call to confirm. See you soon."
 
-#: parts/booking.php:142
+#: parts/booking.php:143
 msgid "Нагадати вам про заняття?"
 msgstr "Shall we remind you about the lesson?"
 
 #. translators: %1$s і %2$s — відкривальний і закривальний теги <b>.
-#: parts/booking.php:146
+#: parts/booking.php:147
 #, php-format
 msgid "Відкрийте бота школи, натисніть %1$sСтарт%2$s і %1$sподіліться номером телефону%2$s — інакше Telegram не дасть йому вам написати. Нагадаємо за добу й за дві години до заняття."
 msgstr "Open the school bot, tap %1$sStart%2$s and %1$sshare your phone number%2$s — otherwise Telegram will not let it message you. We will remind you a day before and two hours before the lesson."
 
-#: parts/booking.php:155
+#: parts/booking.php:156
 msgid "Підписатися в Telegram"
 msgstr "Subscribe on Telegram"
 
-#: parts/booking.php:163
+#: parts/booking.php:164
 msgid "Онлайн-запис зараз недоступний."
 msgstr "Online booking is unavailable right now."
 
-#: parts/booking.php:165
+#: parts/booking.php:166
 msgid "Зателефонуйте, будь ласка:"
 msgstr "Please call us:"
 
@@ -757,7 +757,7 @@ msgid "Сторінка інструктора %s"
 msgstr "Instructor page: %s"
 
 #. translators: 1 — оцінка на кшталт «4,9», 2 — кількість відгуків, 3 — слово «відгук» у потрібній формі.
-#: parts/mate-card.php:46
+#: parts/mate-card.php:47
 #, php-format
 msgid "Оцінка учнів: %1$s з 5, %2$d %3$s"
 msgstr "Student rating: %1$s out of 5, %2$d %3$s"
@@ -903,45 +903,221 @@ msgid "Готові почати?"
 msgstr "Ready to start?"
 
 #. translators: %s — оцінка на кшталт «4,9».
-#: single-fr_mate.php:68
+#: single-fr_mate.php:69
 #, php-format
 msgid "Оцінка %s з 5"
 msgstr "Rated %s out of 5"
 
 #. translators: 1 — кількість, 2 — слово «відгук» у потрібній формі.
-#: single-fr_mate.php:76
+#: single-fr_mate.php:77
 #, php-format
 msgid "%1$d %2$s після занять"
 msgstr "%1$d %2$s after lessons"
 
 #. translators: %s — імʼя інструктора в родовому відмінку.
-#: single-fr_mate.php:107
+#: single-fr_mate.php:108
 #, php-format
 msgid "Записатися до %s"
 msgstr "Book with %s"
 
-#: single-fr_mate.php:117
+#: single-fr_mate.php:118
 msgid "Що кажуть учні"
 msgstr "What students say"
 
-#: single-fr_mate.php:121
+#: single-fr_mate.php:122
 msgid "Після занять"
 msgstr "After lessons"
 
 #. translators: %d — оцінка від 1 до 5.
-#: single-fr_mate.php:129
+#: single-fr_mate.php:130
 #, php-format
 msgid "%d з 5"
 msgstr "%d out of 5"
 
-#: single-fr_mate.php:136
+#: single-fr_mate.php:137
 msgid "Перевірений"
 msgstr "Verified"
 
-#: single-fr_mate.php:147
+#: single-fr_mate.php:148
 msgid "Запрошення лишити відгук приходить лише тому, хто був на занятті. Тому ці оцінки без імен — і тому їх неможливо написати збоку."
 msgstr "The invitation to leave a review goes only to someone who actually attended a lesson. That is why these ratings carry no names — and why they cannot be written from the outside."
 
-#: single-fr_mate.php:152
+#: single-fr_mate.php:153
 msgid "Історії випускників"
 msgstr "Graduate stories"
+
+#: archive-fr_course.php:15
+msgid "[ФОТО: шолом крупним планом]"
+msgstr "[PHOTO: a helmet, close up]"
+
+#: front-page.php:18
+msgid "[ФОТО: мотоцикліст на трасі, вечірнє світло]"
+msgstr "[PHOTO: a rider on the highway, evening light]"
+
+#: front-page.php:81
+#: parts/course-card.php:22
+msgid "[ФОТО не додано]"
+msgstr "[NO PHOTO ADDED]"
+
+#: inc/template-tags.php:177
+msgid "[ФОТО: мотоцикліст на серпантині, захід сонця]"
+msgstr "[PHOTO: a rider on a mountain road at sunset]"
+
+#: page-about.php:18
+#: page-contacts.php:22
+#: page-gallery.php:24
+msgid "[ФОТО: мотоцикліст на тлі Києва]"
+msgstr "[PHOTO: a rider against the Kyiv skyline]"
+
+#: page-about.php:35
+msgid "[ФОТО: вертикальний портрет засновника]"
+msgstr "[PHOTO: a vertical portrait of the founder]"
+
+#: page-about.php:71
+msgid "[ФОТО: гірська дорога]"
+msgstr "[PHOTO: a mountain road]"
+
+#: page-about.php:143
+msgid "[ФОТО: мотоцикл у русі]"
+msgstr "[PHOTO: a motorcycle in motion]"
+
+#: page-about.php:154
+msgid "[ФОТО: мотоцикли школи в ряд]"
+msgstr "[PHOTO: the school's motorcycles in a row]"
+
+#: page-bikepick.php:18
+msgid "[ФОТО: огляд мотоцикла, руки й ключ]"
+msgstr "[PHOTO: inspecting a motorcycle, hands and a spanner]"
+
+#: page-bikepick.php:125
+msgid "[ФОТО: огляд мотоцикла перед купівлею]"
+msgstr "[PHOTO: inspecting a motorcycle before buying]"
+
+#: page-booking.php:17
+msgid "[ФОТО: інструктор і учень перед заняттям]"
+msgstr "[PHOTO: an instructor and a student before the lesson]"
+
+#: page-calculator.php:16
+msgid "[ФОТО: мотоцикл на майданчику між конусами]"
+msgstr "[PHOTO: a motorcycle between the cones on the training ground]"
+
+#: page-certificate.php:18
+msgid "[ФОТО: мотоцикліст і міський краєвид]"
+msgstr "[PHOTO: a rider and the city view]"
+
+#: page-contacts.php:198
+msgid "[ФОТО: майданчик із конусами]"
+msgstr "[PHOTO: the training ground with cones]"
+
+#: page-gallery.php:69
+msgid "[ФОТО]"
+msgstr "[PHOTO]"
+
+#: page-gallery.php:119
+msgid "[ФОТО: мотоцикліст на серпантині]"
+msgstr "[PHOTO: a rider on a mountain road]"
+
+#: page-reviews.php:42
+msgid "[ФОТО: мотоцикліст зі спини на тлі Києва]"
+msgstr "[PHOTO: a rider from behind against the Kyiv skyline]"
+
+#: page-team.php:16
+msgid "[ФОТО: інструктори школи]"
+msgstr "[PHOTO: the school's instructors]"
+
+#: page.php:11
+msgid "[ФОТО сторінки]"
+msgstr "[PAGE PHOTO]"
+
+#: single-fr_course.php:48
+msgid "[ФОТО курсу: горизонтальний кадр під усю ширину]"
+msgstr "[COURSE PHOTO: a full-width horizontal shot]"
+
+#. translators: %s — імʼя інструктора.
+#: parts/mate-card.php:31
+#: single-fr_mate.php:45
+#, php-format
+msgid "[ФОТО: інструктор %s]"
+msgstr "[PHOTO: instructor %s]"
+
+#: parts/course-card.php:53
+msgid " А та А1"
+msgstr " for A and A1"
+
+#: inc/template-tags.php:309
+msgid "Сьогодні"
+msgstr "Today"
+
+#: inc/template-tags.php:310
+msgid "Завтра"
+msgstr "Tomorrow"
+
+#. translators: %s — ставка за годину.
+#: inc/template-tags.php:318
+#, php-format
+msgid "1 година · %s грн"
+msgstr "1 hour · %s UAH"
+
+#: inc/template-tags.php:319
+msgid "обраного інструктора"
+msgstr "the instructor you picked"
+
+#. translators: %s — імʼя інструктора.
+#: inc/template-tags.php:321
+#, php-format
+msgid "У %s вільних годин поки немає. "
+msgstr "%s has no free hours yet. "
+
+#. translators: %s — імʼя інструктора, уже в теґах <b>.
+#: inc/template-tags.php:323
+#, php-format
+msgid "Показано вільні години: <b>%s</b>. "
+msgstr "Showing free hours for <b>%s</b>. "
+
+#: inc/template-tags.php:324
+msgid "показати всіх"
+msgstr "show everyone"
+
+#: inc/template-tags.php:325
+msgid "Виберіть, будь ласка, іншу годину."
+msgstr "Please pick another hour."
+
+#: inc/template-tags.php:326
+msgid "інструктор"
+msgstr "instructor"
+
+#: inc/template-tags.php:327
+msgid "будь-хто з вільних інструкторів"
+msgstr "any instructor who is free"
+
+#. translators: 1: день словом, 2: дата, 3: час, 4: інструктор.
+#: inc/template-tags.php:329
+#, php-format
+msgid "%1$s, %2$s о %3$s — %4$s"
+msgstr "%1$s, %2$s at %3$s — %4$s"
+
+#: inc/template-tags.php:330
+msgid "Інструктор"
+msgstr "Instructor"
+
+#: inc/template-tags.php:331
+msgid "Будь-хто"
+msgstr "Anyone"
+
+#: inc/template-tags.php:332
+msgid "Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567."
+msgstr "Check the number. Ukrainian — 067 123 45 67; international — with the country code: +48 601 234 567."
+
+#. translators: 1: дата, 2: час, 3: імʼя інструктора.
+#: inc/template-tags.php:334
+#, php-format
+msgid "Чекаємо вас %1$s о %2$s. Інструктор — %3$s"
+msgstr "See you on %1$s at %2$s. Your instructor is %3$s"
+
+#: inc/template-tags.php:335
+msgid "Не вдалося записати. Спробуйте ще раз."
+msgstr "The booking did not go through. Please try again."
+
+#: inc/template-tags.php:336
+msgid "Немає звʼязку. Спробуйте ще раз."
+msgstr "No connection. Please try again."

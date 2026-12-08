@@ -135,6 +135,11 @@ function fr_translatable_strings(): array {
 		$add( 'Заняття: ' . $id, $r['label'] ?? '' );
 		$add( 'Заняття, опис: ' . $id, $r['desc'] ?? '' );
 	}
+	// Банки: «ПриватБанк» англійською пишеться PrivatBank, і це не
+	// переклад за смаком, а власне написання банку.
+	foreach ( (array) get_field( 'pay_banks', 'option' ) as $r ) {
+		$add( 'Банк: ' . (string) ( $r['name'] ?? '' ), $r['name'] ?? '' );
+	}
 	foreach ( (array) get_field( 'extras', 'option' ) as $r ) {
 		$add( 'Окреме заняття: ' . (string) ( $r['type'] ?? '' ), $r['label'] ?? '' );
 	}
@@ -184,3 +189,26 @@ add_action( 'init', static function (): void {
 		pll_register_string( $name, $value, FR_STR_GROUP, mb_strlen( $value ) > 80 );
 	}
 } );
+
+/**
+ * Поля головної — і на її перекладі.
+ *
+ * Група `group_fr_front` прив'язана до правила «page_type ==
+ * front_page», а головною WordPress вважає лише українську сторінку.
+ * Без цього фільтра редактор англійської головної бачив би порожній
+ * екран без жодного поля, хоча сама сторінка малюється з них.
+ */
+add_filter( 'acf/location/rule_match/page_type', static function ( $match, $rule, $options ) {
+	// Лише правило «дорівнює»: при «не дорівнює» хибний $match
+	// означає якраз головну, і перекладу тут нічого додавати.
+	if ( 'front_page' !== ( $rule['value'] ?? '' ) || '==' !== ( $rule['operator'] ?? '==' ) || $match ) {
+		return $match;
+	}
+	$front = (int) get_option( 'page_on_front' );
+	$post  = (int) ( $options['post_id'] ?? 0 );
+	if ( ! $front || ! $post || ! function_exists( 'pll_get_post_translations' ) ) {
+		return $match;
+	}
+
+	return in_array( $post, array_map( 'intval', pll_get_post_translations( $front ) ), true );
+}, 10, 3 );

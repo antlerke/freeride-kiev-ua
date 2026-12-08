@@ -97,8 +97,8 @@ $pages = [
 	'home'                      => [ 'home-en',           'Home' ],
 	'pro-nas'                   => [ 'about',             'About us' ],
 	'komanda'                   => [ 'team',              'Team' ],
-	'otzyvy'                    => [ 'reviews',           'Reviews' ],
-	'galereya'                  => [ 'gallery',           'Gallery' ],
+	'otzyvy'                    => [ 'reviews',           'FreeRide reviews' ],
+	'galereya'                  => [ 'gallery',           'FreeRide media' ],
 	'kalkulyator'               => [ 'calculator',        'Course calculator' ],
 	'podbor-motoczikla'         => [ 'choosing-a-bike',   'Choosing a motorcycle' ],
 	'sertifikat'                => [ 'gift-certificate',  'Gift certificate' ],
@@ -107,8 +107,13 @@ $pages = [
 	'polityka-konfidencijnosti' => [ 'privacy-policy',    'Privacy policy' ],
 ];
 $excerpts = [
-	'kontakty' => 'Get in touch to ask a question, choose a course or book your first lesson.',
-	'zapys'    => 'Pick a free hour — your instructor will be waiting at the training ground.',
+	'pro-nas'           => 'A school that teaches riding with awareness: from the first metres on the training ground to confident city traffic.',
+	'otzyvy'            => 'What the people who have already ridden their first kilometres with us have to say.',
+	'galereya'          => 'Training, events, people and motorcycles — life at our school in photos and video.',
+	'sertifikat'        => 'A present to remember: a first lesson or a whole course at the motorcycle school. The certificate comes in an envelope, delivered the same day.',
+	'podbor-motoczikla' => 'We will find a motorcycle for your budget and height, check the paperwork, run a diagnostic and bargain with the seller.',
+	'kontakty'          => 'Get in touch to ask a question, choose a course or book your first lesson.',
+	'zapys'             => 'Pick a free hour — your instructor will be waiting at the training ground.',
 ];
 
 $en_pages = [];
@@ -126,7 +131,7 @@ foreach ( $pages as $uk_slug => [ $en_slug, $title ] ) {
 // одному місці: змінили українською, англійська підхопила сама.
 $copy_raw = [
 	'code', 'legacy', 'icon', 'field_fr_price', 'docs', 'in_calculator', 'mix',
-	'video_url', 'video_poster', 'video_length', 'field_fr_fimg',
+	'field_fr_vurl', 'video_poster', 'video_length', 'field_fr_fimg',
 ];
 
 $courses_en = [
@@ -381,6 +386,9 @@ $strings_en = [
 	'Чотири рівні — від перших метрів на майданчику до повного контролю в реальному міському русі. Мотоцикл, екіпірування, інструктор і паливо входять у вартість кожної програми.'
 		=> 'Four levels — from your first metres on the training ground to full control in real city traffic. The motorcycle, the gear, the instructor and the fuel are included in the price of every programme.',
 	'Оплата частинами' => 'Pay in instalments',
+	'ПриватБанк' => 'PrivatBank',
+	'monobank' => 'monobank',
+	'ABank' => 'ABank',
 	'Мотошкола в Києві. Вчимо керувати мотоциклом впевнено, безпечно та з задоволенням — від перших метрів на майданчику до реального міського руху.'
 		=> 'A motorcycle school in Kyiv. We teach you to ride confidently, safely and with pleasure — from your first metres on the training ground to real city traffic.',
 	'Броварський проспект, 15, Київ — майданчик 1А, біля м. Лівобережна'
@@ -406,6 +414,23 @@ if ( class_exists( 'PLL_MO' ) ) {
 		pll_register_string( $name, $value, FR_STR_GROUP, mb_strlen( $value ) > 80 );
 	}
 
+	// Назва сайту й гасло — теж рядки, тільки реєструє їх сам
+	// Polylang, у групі «WordPress». Без них англійська сторінка
+	// лишалася з «FreeRide — мотошкола» в <title> і з українським
+	// гаслом у шапці та підвалі.
+	$site_en = [
+		'FreeRide — мотошкола'      => 'FreeRide — riding school',
+		'Якість перемагає кількість' => 'Quality beats quantity',
+	];
+	foreach ( [ 'blogname', 'blogdescription' ] as $opt ) {
+		$value = (string) get_option( $opt );
+		if ( isset( $site_en[ $value ] ) ) {
+			$mo->add_entry( $mo->make_entry( $value, $site_en[ $value ] ) );
+		} else {
+			WP_CLI::warning( $opt . ' без перекладу: ' . $value );
+		}
+	}
+
 	$done = 0;
 	$miss = [];
 	foreach ( array_unique( array_values( $known ) ) as $value ) {
@@ -423,6 +448,278 @@ if ( class_exists( 'PLL_MO' ) ) {
 		WP_CLI::warning( 'без перекладу: ' . mb_substr( $m, 0, 60 ) );
 	}
 }
+
+// ── Тексти сторінок ─────────────────────────────────────────────────
+// Поля, назви яких повторюються в кількох групях (`steps`, `stats`,
+// `final_text`, `form_intro`, `elfsight_app`), пишемо за ключем:
+// update_field() за назвою сам вибирає групу й може влучити не в ту.
+//
+// Зображення не перекладаються — беремо ті самі, що українською.
+// Якщо замовник поставить інше фото в українській версії, після
+// наступного сіду англійська підхопить його сама.
+
+/** Копіює значення полів-картинок з українського двійника. */
+$copy_img = static function ( array $fields, int $uk_id, int $en_id ): void {
+	foreach ( $fields as $f ) {
+		$v = get_field( $f, $uk_id, false );
+		update_field( $f, $v ?: '', $en_id );
+	}
+};
+
+// Головна ────────────────────────────────────────────────────────────
+$fp_uk = get_page_by_path( 'home' )->ID;
+$fp    = $en_pages['home'];
+update_field( 'hero_sub',   'Learn to ride a motorcycle confidently, safely and with pleasure.', $fp );
+// Останнє слово підсвічується зеленим — хай ним буде «quantity».
+update_field( 'hero_motto', 'Quality beats quantity', $fp );
+update_field( 'video_label', 'Watch the video', $fp );
+// За ключем: `video_url` є і в курсі, і на головній.
+update_field( 'field_fr_fp_vurl', (string) get_field( 'field_fr_fp_vurl', $fp_uk, false ), $fp );
+update_field( 'perks', [
+	[ 'icon' => 'i-shield', 'title' => 'Safety',              'text' => 'comes first' ],
+	[ 'icon' => 'i-layers', 'title' => 'Systematic training', 'text' => 'to a clear method' ],
+	[ 'icon' => 'i-people', 'title' => 'Experienced',         'text' => 'hands-on instructors' ],
+], $fp );
+update_field( 'rider_lede', 'Your progress in training', $fp );
+update_field( 'rider_points', array_map(
+	static fn( $t ) => [ 'text' => $t ],
+	[ '50 key skills', 'An assessment after every lesson', 'A result you can see' ]
+), $fp );
+// Порожньо, як і українською: блок Rider Card прихований, доки
+// самої картки немає.
+update_field( 'rider_text', '', $fp );
+update_field( 'rider_url',  '#rider', $fp );
+update_field( 'reviews_title', 'What people say about us', $fp );
+update_field( 'reviews_link',  get_permalink( $en_pages['otzyvy'] ), $fp );
+// Той самий віджет Elfsight: відгуки в ньому справжні й ті самі.
+update_field( 'field_fr_fp_elf', (string) get_field( 'field_fr_fp_elf', $fp_uk, false ), $fp );
+update_field( 'field_fr_fp_ftxt', 'Book a trial lesson and feel what it is like to ride with confidence.', $fp );
+$copy_img( [ 'field_fr_fp_fimg' ], $fp_uk, $fp );
+
+// Про нас ────────────────────────────────────────────────────────────
+$ab_uk = get_page_by_path( 'pro-nas' )->ID;
+$ab    = $en_pages['pro-nas'];
+update_field( 'founder_name',  'Kostiantyn Kolot', $ab );
+update_field( 'founder_role',  'Founder and head of the FreeRide motorcycle school.', $ab );
+update_field( 'founder_quote', 'Motorcycles are my passion, my path of growth and freedom. I started FreeRide to share that experience, to build a sound riding culture and to turn out confident, attentive and responsible motorcyclists.', $ab );
+update_field( 'founder_sign',  'K. Kolot', $ab );
+update_field( 'founder_facts', [
+	[ 'icon' => 'i-moto',   'value' => '15+ years', 'label' => 'riding motorcycles' ],
+	[ 'icon' => 'i-people', 'value' => '7+ years',  'label' => 'teaching' ],
+	[ 'icon' => 'i-medal',  'value' => '1,500+',    'label' => 'graduates' ],
+	[ 'icon' => 'i-shield', 'value' => 'Veteran',   'label' => 'of the Russo-Ukrainian war' ],
+], $ab );
+update_field( 'mission_text', 'To shape aware and safe motorcyclists who feel confident on the road, in the city and beyond it.', $ab );
+update_field( 'principles', [
+	[ 'icon' => 'i-shield', 'title' => "Safety\nfirst of all" ],
+	[ 'icon' => 'i-cap',    'title' => "Quality\nof teaching" ],
+	[ 'icon' => 'i-people', 'title' => "Respect\nand partnership" ],
+	[ 'icon' => 'i-target', 'title' => "Real\nresults" ],
+], $ab );
+update_field( 'field_fr_ab_stats', [
+	[ 'icon' => 'i-people', 'value' => '1,500+', 'label' => 'graduates' ],
+	[ 'icon' => 'i-star',   'value' => '4.9/5',  'label' => 'average rating' ],
+	[ 'icon' => 'i-cal',    'value' => '98%',    'label' => 'recommend us' ],
+	[ 'icon' => 'i-moto',   'value' => '4',      'label' => 'levels of training' ],
+	[ 'icon' => 'i-pin',    'value' => 'Kyiv',   'label' => 'training ground' ],
+], $ab );
+update_field( 'field_fr_ab_steps', [
+	[ 'icon' => 'i-cone',   'title' => 'A step-by-step programme',    'text' => 'from basic skills to confident riding in the city' ],
+	[ 'icon' => 'i-target', 'title' => 'Practice in real conditions', 'text' => 'the training ground, the city, different scenarios' ],
+	[ 'icon' => 'i-chart',  'title' => 'Measurable progress',         'text' => 'a Rider Card and clear assessment criteria' ],
+	[ 'icon' => 'i-cert',   'title' => 'The result',                  'text' => 'a certificate of successful course completion' ],
+], $ab );
+update_field( 'gear_chips', [
+	[ 'icon' => 'i-helmet', 'text' => 'Modern motorcycles' ],
+	[ 'icon' => 'i-jacket', 'text' => 'A full set of riding gear' ],
+	[ 'icon' => 'i-wrench', 'text' => 'Regular servicing' ],
+], $ab );
+update_field( 'field_fr_ab_ftxt', 'Book a trial lesson — and start with your first confident metre.', $ab );
+$copy_img( [ 'founder_photo', 'mission_image', 'steps_image', 'gear_image', 'field_fr_ab_fimg' ], $ab_uk, $ab );
+
+// Контакти ───────────────────────────────────────────────────────────
+$kc_uk = get_page_by_path( 'kontakty' )->ID;
+$kc    = $en_pages['kontakty'];
+update_field( 'loc_eyebrow', 'Our location', $kc );
+update_field( 'loc_title',   'Where to find us', $kc );
+update_field( 'loc_metro',   '', $kc );
+update_field( 'loc_note',    'theory and practice both on site; we send directions once you have booked', $kc );
+update_field( 'form_title',  'Get in touch', $kc );
+update_field( 'form_button', 'Send the request', $kc );
+update_field( 'form_success','Thank you! We will call you back shortly.', $kc );
+update_field( 'form_topics', array_map(
+	static fn( $t ) => [ 'topic' => $t ],
+	[ 'Choosing a course', 'Trial lesson', 'Gift certificate', 'Choosing a motorcycle', 'Another question' ]
+), $kc );
+update_field( 'book_title',  'The simplest way is to book a time online', $kc );
+update_field( 'book_text',   'Pick a free hour, a course and an instructor. No deposit — you pay on site.', $kc );
+update_field( 'book_button', 'Book a lesson', $kc );
+// Порожньо: кнопка веде на /en/booking/, а не в кабінет Appointer.
+update_field( 'field_fr_cp_burl', '', $kc );
+update_field( 'benefits', [
+	[ 'icon' => 'i-pin',    'title' => 'Two training grounds',  'text' => 'summer and winter' ],
+	[ 'icon' => 'i-moto',   'title' => 'Parking',               'text' => 'for cars and motorcycles' ],
+	[ 'icon' => 'i-helmet', 'title' => 'Modern facilities',     'text' => 'and a safe training ground' ],
+	[ 'icon' => 'i-shield', 'title' => 'Comfortable conditions','text' => 'for learning' ],
+], $kc );
+$copy_img( [ 'loc_map', 'loc_photo', 'book_image' ], $kc_uk, $kc );
+
+// Медіа ──────────────────────────────────────────────────────────────
+// Альбоми наповнює `photos/old-site.php` справжніми кадрами зі
+// старого сайту, тож англійською беремо ті самі знімки, а назви
+// проводимо через словник. Чого в словнику немає (BMW GS Trophy,
+// Geon OpenDay) лишається як є — це власні назви.
+$gl_uk = get_page_by_path( 'galereya' )->ID;
+$gl    = $en_pages['galereya'];
+update_field( 'eyebrow',    'Photo / Video / Life at the school', $gl );
+update_field( 'cta_title',  'More from us on social media', $gl );
+update_field( 'cta_button', 'Follow FreeRide', $gl );
+update_field( 'cta_url',    (string) get_field( 'cta_url', $gl_uk, false ), $gl );
+update_field( 'hero_video', (string) get_field( 'hero_video', $gl_uk, false ), $gl );
+$album_titles = [
+	'Тренування'              => 'Training',
+	'Відкритий урок'          => 'An open lesson',
+	'Мотоцикли учнів'         => 'Students’ motorcycles',
+	'МРЕО'                    => 'At the licensing centre',
+	'Майданчик біля МВЦ'      => 'The ground by the test centre',
+	'Діти'                    => 'Kids',
+	'Іспанія'                 => 'Spain',
+	'Наша участь у перегонах' => 'Our team at the races',
+	'Cossacks CUP 2019, етап 1' => 'Cossacks CUP 2019, round 1',
+	'Cossacks CUP 2019, етап 3' => 'Cossacks CUP 2019, round 3',
+	'Мотобайк 2018'           => 'Motobike 2018',
+	'Мотобайк 2015'           => 'Motobike 2015',
+	'Геон'                    => 'Geon',
+];
+// Форматоване значення, не сире: get_field() із format_value=false
+// повертає на повторювачі лише кількість рядків, а не самі рядки.
+// Зображення й галерея віддаються як ID — саме те, що треба на запис.
+$albums_uk = get_field( 'albums', $gl_uk );
+if ( is_array( $albums_uk ) ) {
+	foreach ( $albums_uk as &$row ) {
+		$t = (string) ( $row['title'] ?? '' );
+		$row['title'] = $album_titles[ $t ] ?? $t;
+	}
+	unset( $row );
+	update_field( 'albums', $albums_uk, $gl );
+}
+$copy_img( [ 'cta_image' ], $gl_uk, $gl );
+
+// Подарунковий сертифікат ────────────────────────────────────────────
+$ct_uk = get_page_by_path( 'sertifikat' )->ID;
+$ct    = $en_pages['sertifikat'];
+update_field( 'card_caption',  'Gift certificate', $ct );
+update_field( 'card_note',     'FreeRide motorcycle school · Kyiv', $ct );
+update_field( 'card_value',    '5,000 UAH', $ct );
+update_field( 'card_term',     'valid for 12 months', $ct );
+update_field( 'envelope_note', 'The certificate comes with an envelope', $ct );
+// Курс у подарунку вказуємо англійський: інакше картка поведе
+// читача на українську сторінку програми.
+$en_course = static fn( string $uk_slug ): int => (int) pll_get_post( (int) get_posts( [
+	'post_type'   => FR_COURSE,
+	'name'        => $uk_slug,
+	'numberposts' => 1,
+	'fields'      => 'ids',
+] )[0], 'en' );
+update_field( 'gifts', [
+	[ 'title' => 'Trial lesson', 'icon' => 'i-cal', 'course' => $en_course( 'probnyj' ),
+	  'text' => 'An hour with an instructor: the motorcycle, the gear and an assessment of your skills.' ],
+	[ 'title' => 'Any course', 'icon' => 'i-medal', 'course' => 0,
+	  'text' => 'From the first metres on the training ground to confident riding in the city.',
+	  'price_note' => 'from 13,500 UAH' ],
+	[ 'title' => 'A certificate for an amount', 'icon' => 'i-cert', 'course' => 0,
+	  'text' => 'Values of 2,000, 5,000 and 10,000 UAH — the recipient picks the programme.',
+	  'price_note' => 'from 2,000 UAH' ],
+], $ct );
+update_field( 'field_fr_ct_steps', [
+	[ 'title' => 'You choose the gift',       'text' => 'A lesson, a course or an amount of your own — we will suggest what suits a beginner.' ],
+	[ 'title' => 'We prepare the certificate','text' => 'Personalised, in a branded envelope. The electronic one is ready at once.' ],
+	[ 'title' => 'You hand it over',          'text' => 'The recipient calls us and picks a convenient date for the first lesson.' ],
+], $ct );
+update_field( 'delivery', [
+	[ 'icon' => 'i-mail', 'title' => 'By email',    'text' => 'We send the file right after payment — it will arrive even an hour before the celebration.' ],
+	[ 'icon' => 'i-pin',  'title' => 'Pick-up',     'text' => 'Collect it at the training ground in Kyiv.' ],
+	[ 'icon' => 'i-ext',  'title' => 'Nova Poshta', 'text' => 'We ship to any branch in Ukraine.' ],
+], $ct );
+update_field( 'field_fr_ct_ftxt', 'Leave your number — we will call back, suggest an amount and issue the certificate.', $ct );
+
+// Підбір мотоцикла ───────────────────────────────────────────────────
+$pk_uk = get_page_by_path( 'podbor-motoczikla' )->ID;
+$pk    = $en_pages['podbor-motoczikla'];
+update_field( 'intro', 'The FreeRide team will find a motorcycle to your brief — budget, class and model. We work one on one and see the deal through to the end.', $pk );
+update_field( 'field_fr_pk_steps', [
+	[ 'title' => 'We settle on a model',        'text' => 'Class, engine size and riding position to suit your height and experience.' ],
+	[ 'title' => 'We search within the budget', 'text' => 'We pick options that genuinely match what you asked for.' ],
+	[ 'title' => 'We check the paperwork',      'text' => 'The legal status and the numbers of the vehicle — before we even drive to the seller.' ],
+	[ 'title' => 'We go and look at it',        'text' => 'We see the motorcycle in the flesh and write a detailed report.' ],
+	[ 'title' => 'We run a diagnostic',         'text' => 'A professional inspection of the mechanical condition.' ],
+	[ 'title' => 'We bargain with the seller',  'text' => 'With arguments, based on what the diagnostic found.' ],
+	[ 'title' => 'We see the purchase through', 'text' => 'Until the registration of the vehicle is fully complete.' ],
+], $pk );
+update_field( 'deliverables', [
+	[ 'icon' => 'i-doc',    'title' => 'A detailed report', 'text' => 'What is wrong with the motorcycle and what it costs to put right.' ],
+	[ 'icon' => 'i-shield', 'title' => 'Checked paperwork', 'text' => 'Numbers and documents — before you hand over any money.' ],
+	[ 'icon' => 'i-wrench', 'title' => 'A diagnostic',      'text' => 'The mechanical condition through a mechanic\'s eyes, not the seller\'s.' ],
+], $pk );
+update_field( 'price_first',       '100 $', $pk );
+update_field( 'price_first_note',  'A required advance for the work: the search, the paperwork check and the trip to inspect the bike.', $pk );
+update_field( 'price_second',      'Half of what we knock off', $pk );
+update_field( 'price_second_note', 'Half of the sum our specialist talked the seller down by on the strength of the diagnostic.', $pk );
+update_field( 'price_logic',       'Nothing knocked off — you do not pay the second part.', $pk );
+update_field( 'proof_value', '50%+', $pk );
+update_field( 'proof_text',  'of our clients come by recommendation', $pk );
+update_field( 'field_fr_pk_ftxt',  'Tell us what motorcycle you are after and for how much — we will call and talk it through.', $pk );
+$copy_img( [ 'proof_image' ], $pk_uk, $pk );
+
+// Відгуки ────────────────────────────────────────────────────────────
+// Самі відгуки не перекладаємо: їх пишуть справжні люди, і машинний
+// переклад чужої прямої мови — це вже не їхні слова. Віджет Elfsight
+// показує те саме, що українською.
+$rv_uk = get_page_by_path( 'otzyvy' )->ID;
+$rv    = $en_pages['otzyvy'];
+update_field( 'field_fr_rp_stats', [
+	[ 'icon' => 'i-check',  'value' => '98%',    'label' => 'recommend us' ],
+	[ 'icon' => 'i-people', 'value' => '1,500+', 'label' => 'graduates' ],
+], $rv );
+update_field( 'google_url',    (string) get_field( 'google_url', $rv_uk, false ), $rv );
+update_field( 'google_rating', (string) get_field( 'google_rating', $rv_uk, false ), $rv );
+update_field( 'google_count',  '161 reviews on Maps', $rv );
+update_field( 'field_fr_rp_elf', (string) get_field( 'field_fr_rp_elf', $rv_uk, false ), $rv );
+$press_names = [ 'Ми — ветерани' => 'We Are Veterans' ];
+$press_uk    = get_field( 'press', $rv_uk );
+if ( is_array( $press_uk ) ) {
+	foreach ( $press_uk as &$row ) {
+		$n = (string) ( $row['name'] ?? '' );
+		$row['name'] = $press_names[ $n ] ?? $n;
+	}
+	unset( $row );
+	update_field( 'press', $press_uk, $rv );
+}
+
+// Політика конфіденційності ──────────────────────────────────────────
+// Текст-риба, як і українською: справжній документ замовник ще не
+// давав. Заголовки перекладені, щоб зміст збоку був англійським.
+$pl = $en_pages['polityka-konfidencijnosti'];
+$fish = '';
+foreach ( [
+	'What data we collect',
+	'Why we need it',
+	'Who we pass it to',
+	'How long we keep it',
+	'Cookies and analytics',
+	'Your rights',
+	'How to contact us',
+] as $h ) {
+	$fish .= '<h2>' . $h . '</h2>' . "\n";
+	$fish .= '<p><em>This section has not been written yet.</em> It will describe how '
+		. 'the motorcycle school\'s site actually handles personal data: the enquiry form, '
+		. 'booking through Appointer, cookies and analytics. To be filled in before launch.</p>' . "\n";
+}
+wp_update_post( [ 'ID' => $pl, 'post_content' => $fish ] );
+update_field( 'updated',  (string) get_field( 'updated', get_page_by_path( 'polityka-konfidencijnosti' )->ID, false ), $pl );
+update_field( 'show_toc', 1, $pl );
+
+WP_CLI::log( '  тексти сторінок: 8' );
 
 // ── Меню ────────────────────────────────────────────────────────────
 // Polylang тримає по меню на мову й запамʼятовує, яке з них стоїть

@@ -24,8 +24,11 @@ const FR_COURSE = 'fr_course';
 function fr_register_course_cpt(): void {
 	register_post_type( FR_COURSE, [
 		'labels' => [
-			'name'                  => 'Курси',
-			'singular_name'         => 'Курс',
+			// Ці два ярлики видно й відвідувачеві: з них WordPress
+			// робить назву архіву та заголовок RSS. Решта — суто
+			// адмінка, і адмінка в нас українська.
+			'name'                  => __( 'Курси', 'freeride-core' ),
+			'singular_name'         => __( 'Курс', 'freeride-core' ),
 			'add_new'               => 'Додати курс',
 			'add_new_item'          => 'Новий курс',
 			'edit_item'             => 'Редагувати курс',

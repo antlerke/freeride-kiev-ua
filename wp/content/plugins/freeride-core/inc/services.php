@@ -333,3 +333,45 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			: WP_CLI::log( "\n  Це лише перегляд. Щоб виконати — додати аргумент yes" );
 	} );
 }
+
+/**
+ * Імена інструкторів мовою сторінки.
+ *
+ * У CRM імена записані українською — вона для адміністратора. Для
+ * відвідувача беремо заголовок картки інструктора потрібною мовою:
+ * картки звʼязані з CRM полем `appointer_id`, і переклад у них уже
+ * є. Кого в картках немає — лишається як у CRM: це краще, ніж
+ * показати людині номер співробітника.
+ *
+ * @param array<int, string> $crm id у CRM → імʼя звідти.
+ * @return array<int, string>
+ */
+function fr_instructor_names( array $crm, string $lang = '' ): array {
+	if ( '' === $lang || ! $crm ) {
+		return $crm;
+	}
+	$mates = get_posts( [
+		'post_type'   => FR_MATE,
+		'numberposts' => -1,
+		'post_status' => 'publish',
+		'lang'        => $lang,
+		'meta_query'  => [
+			[ 'key' => 'appointer_id', 'compare' => 'EXISTS' ],
+		],
+	] );
+	foreach ( $mates as $m ) {
+		$id = (int) get_post_meta( $m->ID, 'appointer_id', true );
+		if ( $id && isset( $crm[ $id ] ) ) {
+			$crm[ $id ] = get_the_title( $m );
+		}
+	}
+
+	return $crm;
+}
+
+/** Те саме для одного інструктора. */
+function fr_instructor_name( int $crm_id, string $fallback, string $lang = '' ): string {
+	$one = fr_instructor_names( [ $crm_id => $fallback ], $lang );
+
+	return (string) ( $one[ $crm_id ] ?? $fallback );
+}

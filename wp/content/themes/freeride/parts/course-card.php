@@ -19,7 +19,7 @@ $docs  = (array) ( get_field( 'docs', $cid ) ?: [] );
 		if ( has_post_thumbnail( $cid ) ) {
 			echo get_the_post_thumbnail( $cid, 'fr-card', [ 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ] );
 		} else {
-			echo '[ФОТО не додано]';
+			echo esc_html__( '[ФОТО не додано]', 'freeride' );
 		}
 		?>
 		<?php if ( $hours ) : ?>
@@ -50,7 +50,7 @@ $docs  = (array) ( get_field( 'docs', $cid ) ?: [] );
 			<div class="prog-price">
 				<?php echo esc_html( number_format_i18n( $price ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?>
 				<?php if ( $docs ) : ?>
-					<s><?php esc_html_e( 'разом із документами', 'freeride' ); ?><?php echo count( $docs ) > 1 ? ' А та А1' : ''; ?></s>
+					<s><?php esc_html_e( 'разом із документами', 'freeride' ); ?><?php echo count( $docs ) > 1 ? esc_html__( ' А та А1', 'freeride' ) : ''; ?></s>
 				<?php endif; ?>
 			</div>
 			<a class="btn btn-go" style="font-size: 15px; padding: 12px 18px" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Детальніше', 'freeride' ); ?>

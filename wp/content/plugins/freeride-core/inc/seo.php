@@ -117,19 +117,37 @@ add_filter( 'wpseo_schema_graph', static function ( $graph, $context ) {
  */
 function fr_seo_page_desc(): array {
 	return [
-		'pro-nas' => 'Мотошкола, яка вчить керувати свідомо: методика, інструктори-практики і власний майданчик у Києві. Про засновника, підхід до навчання та мотопарк FreeRide.',
-		'komanda' => 'Інструктори мотошколи FreeRide: хто навчає, скільки років практики та на чому спеціалізується кожен. У кожного — сторінка з відгуками учнів.',
-		'otzyvy' => 'Відгуки учнів мотошколи FreeRide: відео й текстові історії за кожним курсом — від пробного уроку до повної програми.',
-		'galereya' => 'Фото й відео мотошколи FreeRide у Києві: заняття на майданчику, міські виїзди, події та життя школи.',
-		'kalkulyator' => 'Порахуйте вартість навчання в мотошколі FreeRide: оберіть курс, додайте окремі заняття й документи — калькулятор покаже підсумок і економію.',
-		'podbor-motoczikla' => 'Підбір мотоцикла в Києві під ваш бюджет і зріст: перевірка документів, діагностика технічного стану, торг із продавцем і детальний звіт.',
-		'sertifikat' => 'Подарунковий сертифікат мотошколи FreeRide: пробний урок або цілий курс. Діє 12 місяців, доставка в день замовлення.',
+		'pro-nas' => __( 'Мотошкола, яка вчить керувати свідомо: методика, інструктори-практики і власний майданчик у Києві. Про засновника, підхід до навчання та мотопарк FreeRide.', 'freeride-core' ),
+		'komanda' => __( 'Інструктори мотошколи FreeRide: хто навчає, скільки років практики та на чому спеціалізується кожен. У кожного — сторінка з відгуками учнів.', 'freeride-core' ),
+		'otzyvy' => __( 'Відгуки учнів мотошколи FreeRide: відео й текстові історії за кожним курсом — від пробного уроку до повної програми.', 'freeride-core' ),
+		'galereya' => __( 'Фото й відео мотошколи FreeRide у Києві: заняття на майданчику, міські виїзди, події та життя школи.', 'freeride-core' ),
+		'kalkulyator' => __( 'Порахуйте вартість навчання в мотошколі FreeRide: оберіть курс, додайте окремі заняття й документи — калькулятор покаже підсумок і економію.', 'freeride-core' ),
+		'podbor-motoczikla' => __( 'Підбір мотоцикла в Києві під ваш бюджет і зріст: перевірка документів, діагностика технічного стану, торг із продавцем і детальний звіт.', 'freeride-core' ),
+		'sertifikat' => __( 'Подарунковий сертифікат мотошколи FreeRide: пробний урок або цілий курс. Діє 12 місяців, доставка в день замовлення.', 'freeride-core' ),
 		// Без орієнтира на метро: майданчиків два й вони міняються за
 		// сезоном, а опис у видачі живе довше за сезон.
-		'kontakty' => 'Контакти мотошколи FreeRide у Києві: +38 (099) 757-99-57, freerideshkola@gmail.com. Літній майданчик і зимовий клас, графік і карти проїзду.',
-		'zapys' => 'Запис на заняття в мотошколі FreeRide онлайн: оберіть вільну годину й інструктора. Передоплати немає — оплата на місці.',
-		'polityka-konfidencijnosti' => 'Як мотошкола FreeRide збирає, зберігає та використовує персональні дані відвідувачів сайту й учнів.',
+		'kontakty' => __( 'Контакти мотошколи FreeRide у Києві: +38 (099) 757-99-57, freerideshkola@gmail.com. Літній майданчик і зимовий клас, графік і карти проїзду.', 'freeride-core' ),
+		'zapys' => __( 'Запис на заняття в мотошколі FreeRide онлайн: оберіть вільну годину й інструктора. Передоплати немає — оплата на місці.', 'freeride-core' ),
+		'polityka-konfidencijnosti' => __( 'Як мотошкола FreeRide збирає, зберігає та використовує персональні дані відвідувачів сайту й учнів.', 'freeride-core' ),
 	];
+}
+
+/**
+ * Слаг українського оригіналу сторінки.
+ *
+ * Описи вище складені під українські сторінки й ключовані їхніми
+ * слагами. В англійської копії слаг власний (`about`, `contacts`),
+ * тому питаємо Polylang, чий це переклад, і беремо слаг оригіналу.
+ */
+function fr_seo_uk_slug( int $id ): string {
+	if ( function_exists( 'pll_get_post' ) && function_exists( 'pll_default_language' ) ) {
+		$uk = (int) pll_get_post( $id, (string) pll_default_language( 'slug' ) );
+		if ( $uk ) {
+			$id = $uk;
+		}
+	}
+
+	return (string) get_post_field( 'post_name', $id );
 }
 
 /**
@@ -139,11 +157,20 @@ function fr_seo_page_desc(): array {
  * а сліпуватий збирач посилань у месенджері покаже «32&nbsp;200».
  */
 function fr_seo_money( int $price ): string {
-	return number_format( $price, 0, ',', ' ' );
+	// Англійською розділник тисяч — кома: так само, як його малює
+	// сама сторінка, і два написання однієї ціни не розходяться.
+	$thousands = str_starts_with( get_locale(), 'uk' ) ? ' ' : ',';
+
+	return number_format( $price, 0, '.', $thousands );
 }
 
 /** 1 година, 2–4 години, 5 і більше — годин. Плюс 11–14, які виняток. */
 function fr_seo_hours_word( int $n ): string {
+	// Інша мова — інші правила множини: віддаємо їх gettext.
+	if ( ! str_starts_with( get_locale(), 'uk' ) ) {
+		return _n( 'година', 'годин', $n, 'freeride-core' );
+	}
+
 	$hundred = $n % 100;
 	if ( $hundred >= 11 && $hundred <= 14 ) {
 		return 'годин';
@@ -169,10 +196,14 @@ function fr_seo_course_desc( int $id ): string {
 		$bits[] = rtrim( $summary, '.' ) . '.';
 	}
 	if ( $hours ) {
-		$bits[] = $hours . ' ' . fr_seo_hours_word( $hours ) . ' практики'
-			. ( $price ? ', ' . fr_seo_money( $price ) . ' грн' : '' ) . '.';
+		$bits[] = trim( sprintf(
+			/* translators: 1: кількість годин зі словом, 2: ціна з гривнями або порожньо. */
+			__( '%1$s практики%2$s.', 'freeride-core' ),
+			$hours . ' ' . fr_seo_hours_word( $hours ),
+			$price ? ', ' . fr_seo_money( $price ) . ' ' . __( 'грн', 'freeride-core' ) : ''
+		) );
 	}
-	$bits[] = 'Мотошкола FreeRide у Києві.';
+	$bits[] = __( 'Мотошкола FreeRide у Києві.', 'freeride-core' );
 
 	return implode( ' ', $bits );
 }
@@ -184,7 +215,7 @@ function fr_seo_course_desc( int $id ): string {
 function fr_seo_role( int $id ): string {
 	$role = trim( (string) get_field( 'role', $id ) );
 	if ( '' === $role ) {
-		return 'інструктор';
+		return __( 'інструктор', 'freeride-core' );
 	}
 	return mb_strtolower( mb_substr( $role, 0, 1 ) ) . mb_substr( $role, 1 );
 }
@@ -193,11 +224,12 @@ function fr_seo_role( int $id ): string {
 function fr_seo_mate_desc( int $id ): string {
 	$exp = trim( (string) get_field( 'experience', $id ) );
 
-	return get_the_title( $id ) . ', ' . fr_seo_role( $id ) . ' у мотошколі FreeRide.'
+	/* translators: 1: імʼя інструктора, 2: посада з малої літери. */
+	return sprintf( __( '%1$s, %2$s у мотошколі FreeRide.', 'freeride-core' ), get_the_title( $id ), fr_seo_role( $id ) )
 		. ( '' !== $exp ? ' ' . rtrim( $exp, '.' ) . '.' : '' )
 		// Не «відгуки учнів»: у нового інструктора їх ще немає,
 		// і опис обіцяв би те, чого на сторінці не буде.
-		. ' Досвід, спеціалізація та запис на заняття онлайн.';
+		. ' ' . __( 'Досвід, спеціалізація та запис на заняття онлайн.', 'freeride-core' );
 }
 
 /**
@@ -210,10 +242,10 @@ add_filter( 'wpseo_metadesc', static function ( $desc ) {
 	}
 
 	if ( is_front_page() ) {
-		return 'Мотошкола FreeRide у Києві: навчання керуванню мотоциклом від майданчика до реального міського руху. Чотири програми, мотоцикл і екіпірування наші.';
+		return __( 'Мотошкола FreeRide у Києві: навчання керуванню мотоциклом від майданчика до реального міського руху. Чотири програми, мотоцикл і екіпірування наші.', 'freeride-core' );
 	}
 	if ( is_post_type_archive( FR_COURSE ) ) {
-		return 'Курси мотошколи FreeRide у Києві: чотири програми від майданчика до міського руху, від 5 до 20 годин практики. Мотоцикл і екіпірування входять у ціну.';
+		return __( 'Курси мотошколи FreeRide у Києві: чотири програми від майданчика до міського руху, від 5 до 20 годин практики. Мотоцикл і екіпірування входять у ціну.', 'freeride-core' );
 	}
 	if ( is_singular( FR_COURSE ) ) {
 		return fr_seo_course_desc( (int) get_the_ID() );
@@ -222,8 +254,7 @@ add_filter( 'wpseo_metadesc', static function ( $desc ) {
 		return fr_seo_mate_desc( (int) get_the_ID() );
 	}
 	if ( is_page() ) {
-		$slug = (string) get_post_field( 'post_name', (int) get_the_ID() );
-		return fr_seo_page_desc()[ $slug ] ?? $desc;
+		return fr_seo_page_desc()[ fr_seo_uk_slug( (int) get_the_ID() ) ] ?? $desc;
 	}
 
 	return $desc;
@@ -262,15 +293,20 @@ function fr_seo_course_title( int $id ): string {
 	$name  = get_the_title( $id );
 	$hours = fr_course_hours( $id );
 	$price = (int) get_field( 'price', $id );
-	$money = $price ? fr_seo_money( $price ) . ' грн' : '';
+	$money = $price ? fr_seo_money( $price ) . ' ' . __( 'грн', 'freeride-core' ) : '';
 
 	if ( 'TRIAL' === (string) get_field( 'code', $id ) ) {
-		return trim( $name . ' на мотоциклі в Києві'
+		/* translators: %s — назва пробного уроку. */
+		return trim( sprintf( __( '%s на мотоциклі в Києві', 'freeride-core' ), $name )
 			. ( $money ? ' — ' . $money : '' ) ) . ' | FreeRide';
 	}
 
 	// «Повний курс» уже зі словом «курс» — удруге його не треба.
-	$head = false !== mb_stripos( $name, 'курс' ) ? $name : 'Курс «' . $name . '»';
+	// Слово для перевірки перекладається разом із шаблоном: англійською
+	// це «course», і «Full course» так само не треба подвоювати.
+	$word = __( 'курс', 'freeride-core' );
+	/* translators: %s — назва курсу. */
+	$head = false !== mb_stripos( $name, $word ) ? $name : sprintf( __( 'Курс «%s»', 'freeride-core' ), $name );
 
 	$tail = array_filter( [
 		$hours ? $hours . ' ' . fr_seo_hours_word( $hours ) : '',
@@ -298,7 +334,7 @@ function fr_seo_auto_title(): string {
 	// «title-home-wpseo» з налаштувань. Виходило «Головна | FreeRide —
 	// мотошкола»: слово, яке нічого не означає, на найважливішій адресі.
 	if ( is_front_page() ) {
-		return 'Мотошкола FreeRide у Києві — навчання на категорію А';
+		return __( 'Мотошкола FreeRide у Києві — навчання на категорію А', 'freeride-core' );
 	}
 
 	if ( $id && is_singular( FR_COURSE ) ) {
@@ -312,7 +348,8 @@ function fr_seo_auto_title(): string {
 	// зʼїдає ті 60 символів, які показує Google. Коли бренд уже є
 	// в назві сторінки, дописуємо замість нього те, чого бракує.
 	if ( $id && is_page() && false !== mb_stripos( (string) get_the_title( $id ), 'FreeRide' ) ) {
-		return get_the_title( $id ) . ' — мотошкола у Києві';
+		/* translators: %s — назва сторінки, у якій уже є слово FreeRide. */
+		return sprintf( __( '%s — мотошкола у Києві', 'freeride-core' ), get_the_title( $id ) );
 	}
 
 	return '';
@@ -340,3 +377,60 @@ foreach ( [
 	}, 10, 1 );
 }
 unset( $fr_hook, $fr_meta );
+
+/* ------------------------------------------------------------------ *
+ *  Налаштування Yoast іншою мовою
+ * ------------------------------------------------------------------ */
+
+/**
+ * Налаштування Yoast одні на весь сайт, а тексти в них видимі: назва
+ * архіву курсів, хлібні крихти, назва організації в розмітці. Без
+ * перекладу англійська сторінка показувала «Головна › Курси».
+ *
+ * Перекладаємо лише те, що сід сам і поставив: якщо сеошник змінив
+ * значення в адмінці, воно вже не наше — лишаємо як є. І лише на
+ * фронті, щоб у полях адмінки стояв той самий текст, який там ввели.
+ *
+ * @return array<string, string> ключ налаштування → наш типовий текст.
+ */
+function fr_seo_yoast_defaults(): array {
+	return [
+		'title-ptarchive-fr_course'        => 'Курси та ціни мотошколи FreeRide у Києві',
+		'social-title-ptarchive-fr_course' => 'Курси мотошколи FreeRide',
+		'bctitle-ptarchive-fr_course'     => 'Курси',
+		'breadcrumbs-home'                => 'Головна',
+		'breadcrumbs-404crumb'            => 'Помилка 404: сторінку не знайдено',
+		'breadcrumbs-archiveprefix'       => 'Архів',
+		'breadcrumbs-searchprefix'        => 'Результати пошуку для',
+		'company_name'                    => 'Мотошкола FreeRide',
+	];
+}
+
+/** Переклади тих самих рядків. Окремо, щоб make-pot їх побачив. */
+function fr_seo_yoast_translated(): array {
+	return [
+		'title-ptarchive-fr_course'        => __( 'Курси та ціни мотошколи FreeRide у Києві', 'freeride-core' ),
+		'social-title-ptarchive-fr_course' => __( 'Курси мотошколи FreeRide', 'freeride-core' ),
+		'bctitle-ptarchive-fr_course'     => __( 'Курси', 'freeride-core' ),
+		'breadcrumbs-home'                => __( 'Головна', 'freeride-core' ),
+		'breadcrumbs-404crumb'            => __( 'Помилка 404: сторінку не знайдено', 'freeride-core' ),
+		'breadcrumbs-archiveprefix'       => __( 'Архів', 'freeride-core' ),
+		'breadcrumbs-searchprefix'        => __( 'Результати пошуку для', 'freeride-core' ),
+		'company_name'                    => __( 'Мотошкола FreeRide', 'freeride-core' ),
+	];
+}
+
+add_filter( 'option_wpseo_titles', static function ( $value ) {
+	if ( ! is_array( $value ) || is_admin() || str_starts_with( get_locale(), 'uk' ) ) {
+		return $value;
+	}
+	$defaults = fr_seo_yoast_defaults();
+	$ours     = fr_seo_yoast_translated();
+	foreach ( $defaults as $key => $default ) {
+		if ( ( $value[ $key ] ?? '' ) === $default ) {
+			$value[ $key ] = $ours[ $key ];
+		}
+	}
+
+	return $value;
+}, 10, 1 );

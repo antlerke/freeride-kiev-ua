@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T18:40:36+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:10:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: freeride\n"
@@ -36,18 +36,22 @@ msgstr ""
 msgid "Подивитися курси"
 msgstr ""
 
+#: archive-fr_course.php:15
+msgid "[ФОТО: шолом крупним планом]"
+msgstr ""
+
 #: archive-fr_course.php:19
-#: inc/template-tags.php:278
+#: inc/template-tags.php:284
 msgid "Навігація сторінками"
 msgstr ""
 
 #: archive-fr_course.php:20
-#: inc/template-tags.php:279
+#: inc/template-tags.php:285
 msgid "Головна"
 msgstr ""
 
 #: archive-fr_course.php:20
-#: inc/template-tags.php:283
+#: inc/template-tags.php:289
 msgid "Курси"
 msgstr ""
 
@@ -77,6 +81,10 @@ msgstr ""
 msgid "Політика конфіденційності"
 msgstr ""
 
+#: front-page.php:18
+msgid "[ФОТО: мотоцикліст на трасі, вечірнє світло]"
+msgstr ""
+
 #: front-page.php:22
 msgid "Мотошкола"
 msgstr ""
@@ -95,6 +103,11 @@ msgstr ""
 
 #: front-page.php:69
 msgid "Усі курси та ціни →"
+msgstr ""
+
+#: front-page.php:81
+#: parts/course-card.php:22
+msgid "[ФОТО не додано]"
 msgstr ""
 
 #: front-page.php:114
@@ -146,29 +159,111 @@ msgid_plural "відгуків"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:126
+#: inc/template-tags.php:132
 msgid "Узимку"
 msgstr ""
 
-#: inc/template-tags.php:126
+#: inc/template-tags.php:132
 msgid "Улітку"
 msgstr ""
 
-#: inc/template-tags.php:208
+#: inc/template-tags.php:177
+msgid "[ФОТО: мотоцикліст на серпантині, захід сонця]"
+msgstr ""
+
+#: inc/template-tags.php:214
 msgid "Подзвонити"
 msgstr ""
 
-#: inc/template-tags.php:212
+#: inc/template-tags.php:218
 msgid "Написати на пошту"
 msgstr ""
 
-#: inc/template-tags.php:241
+#: inc/template-tags.php:247
 msgid "Звʼязатися з нами"
 msgstr ""
 
-#: inc/template-tags.php:269
+#: inc/template-tags.php:275
 #: parts/certificate-card.php:17
 msgid "мотошкола"
+msgstr ""
+
+#: inc/template-tags.php:309
+msgid "Сьогодні"
+msgstr ""
+
+#: inc/template-tags.php:310
+msgid "Завтра"
+msgstr ""
+
+#. translators: %s — ставка за годину.
+#: inc/template-tags.php:318
+#, php-format
+msgid "1 година · %s грн"
+msgstr ""
+
+#: inc/template-tags.php:319
+msgid "обраного інструктора"
+msgstr ""
+
+#. translators: %s — імʼя інструктора.
+#: inc/template-tags.php:321
+#, php-format
+msgid "У %s вільних годин поки немає. "
+msgstr ""
+
+#. translators: %s — імʼя інструктора, уже в теґах <b>.
+#: inc/template-tags.php:323
+#, php-format
+msgid "Показано вільні години: <b>%s</b>. "
+msgstr ""
+
+#: inc/template-tags.php:324
+msgid "показати всіх"
+msgstr ""
+
+#: inc/template-tags.php:325
+msgid "Виберіть, будь ласка, іншу годину."
+msgstr ""
+
+#: inc/template-tags.php:326
+msgid "інструктор"
+msgstr ""
+
+#: inc/template-tags.php:327
+msgid "будь-хто з вільних інструкторів"
+msgstr ""
+
+#. translators: 1: день словом, 2: дата, 3: час, 4: інструктор.
+#: inc/template-tags.php:329
+#, php-format
+msgid "%1$s, %2$s о %3$s — %4$s"
+msgstr ""
+
+#: inc/template-tags.php:330
+msgid "Інструктор"
+msgstr ""
+
+#: inc/template-tags.php:331
+msgid "Будь-хто"
+msgstr ""
+
+#: inc/template-tags.php:332
+msgid "Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567."
+msgstr ""
+
+#. translators: 1: дата, 2: час, 3: імʼя інструктора.
+#: inc/template-tags.php:334
+#, php-format
+msgid "Чекаємо вас %1$s о %2$s. Інструктор — %3$s"
+msgstr ""
+
+#: inc/template-tags.php:335
+msgid "Не вдалося записати. Спробуйте ще раз."
+msgstr ""
+
+#: inc/template-tags.php:336
+msgid "Немає звʼязку. Спробуйте ще раз."
 msgstr ""
 
 #: index.php:15
@@ -179,8 +274,22 @@ msgstr ""
 msgid "Про нас"
 msgstr ""
 
+#: page-about.php:18
+#: page-contacts.php:22
+#: page-gallery.php:24
+msgid "[ФОТО: мотоцикліст на тлі Києва]"
+msgstr ""
+
+#: page-about.php:35
+msgid "[ФОТО: вертикальний портрет засновника]"
+msgstr ""
+
 #: page-about.php:38
 msgid "Засновник FreeRide"
+msgstr ""
+
+#: page-about.php:71
+msgid "[ФОТО: гірська дорога]"
 msgstr ""
 
 #: page-about.php:76
@@ -203,8 +312,16 @@ msgstr ""
 msgid "Як ми навчаємо"
 msgstr ""
 
+#: page-about.php:143
+msgid "[ФОТО: мотоцикл у русі]"
+msgstr ""
+
 #: page-about.php:151
 msgid "Наша техніка та екіпірування"
+msgstr ""
+
+#: page-about.php:154
+msgid "[ФОТО: мотоцикли школи в ряд]"
 msgstr ""
 
 #: page-about.php:175
@@ -214,6 +331,10 @@ msgstr ""
 #. Template Name of the theme
 #: page-bikepick.php:120
 msgid "Підбір мотоцикла"
+msgstr ""
+
+#: page-bikepick.php:18
+msgid "[ФОТО: огляд мотоцикла, руки й ключ]"
 msgstr ""
 
 #: page-bikepick.php:49
@@ -234,12 +355,24 @@ msgstr ""
 msgid "Надіслати запит"
 msgstr ""
 
+#: page-bikepick.php:125
+msgid "[ФОТО: огляд мотоцикла перед купівлею]"
+msgstr ""
+
 #. Template Name of the theme
 msgid "Запис на заняття"
 msgstr ""
 
+#: page-booking.php:17
+msgid "[ФОТО: інструктор і учень перед заняттям]"
+msgstr ""
+
 #. Template Name of the theme
 msgid "Калькулятор курсу"
+msgstr ""
+
+#: page-calculator.php:16
+msgid "[ФОТО: мотоцикл на майданчику між конусами]"
 msgstr ""
 
 #: page-calculator.php:36
@@ -370,6 +503,10 @@ msgstr ""
 msgid "Подарунковий сертифікат"
 msgstr ""
 
+#: page-certificate.php:18
+msgid "[ФОТО: мотоцикліст і міський краєвид]"
+msgstr ""
+
 #: page-certificate.php:42
 msgid "Що можна подарувати"
 msgstr ""
@@ -457,6 +594,10 @@ msgstr ""
 msgid "на карті"
 msgstr ""
 
+#: page-contacts.php:198
+msgid "[ФОТО: майданчик із конусами]"
+msgstr ""
+
 #: page-contacts.php:210
 #: parts/lead-form.php:10
 msgid "Звʼяжіться з нами"
@@ -468,7 +609,7 @@ msgid "Дякуємо! Передзвонимо найближчим часом.
 msgstr ""
 
 #: page-contacts.php:232
-#: parts/booking.php:117
+#: parts/booking.php:118
 msgid "Записатися"
 msgstr ""
 
@@ -483,8 +624,16 @@ msgstr ""
 msgid "Дивитися%sвідео про FreeRide"
 msgstr ""
 
+#: page-gallery.php:69
+msgid "[ФОТО]"
+msgstr ""
+
 #: page-gallery.php:109
 msgid "Перегляд альбому"
+msgstr ""
+
+#: page-gallery.php:119
+msgid "[ФОТО: мотоцикліст на серпантині]"
 msgstr ""
 
 #: page-gallery.php:136
@@ -515,6 +664,10 @@ msgstr ""
 
 #. Template Name of the theme
 msgid "Відгуки"
+msgstr ""
+
+#: page-reviews.php:42
+msgid "[ФОТО: мотоцикліст зі спини на тлі Києва]"
 msgstr ""
 
 #. translators: 1 — кількість, 2 — слово «відгук» у потрібній формі.
@@ -596,6 +749,10 @@ msgstr ""
 msgid "Команда"
 msgstr ""
 
+#: page-team.php:16
+msgid "[ФОТО: інструктори школи]"
+msgstr ""
+
 #: page-team.php:35
 msgid "Інструкторів ще не додано. Розділ «Інструктори» в адмінці."
 msgstr ""
@@ -608,9 +765,13 @@ msgstr ""
 msgid "Скажіть про це при записі — підберемо зручний час."
 msgstr ""
 
+#: page.php:11
+msgid "[ФОТО сторінки]"
+msgstr ""
+
 #. translators: %s — імʼя інструктора в родовому відмінку.
 #: parts/booking.php:14
-#: single-fr_mate.php:107
+#: single-fr_mate.php:108
 msgid "Записатися на заняття"
 msgstr ""
 
@@ -618,116 +779,120 @@ msgstr ""
 msgid "Виберіть день і час — інструктор чекатиме."
 msgstr ""
 
-#: parts/booking.php:39
+#: parts/booking.php:40
 msgid "Дивимося вільні години…"
 msgstr ""
 
-#: parts/booking.php:46
+#: parts/booking.php:47
 msgid "Щоб вибрати час онлайн, потрібен JavaScript."
 msgstr ""
 
-#: parts/booking.php:48
+#: parts/booking.php:49
 msgid "Або просто подзвоніть:"
 msgstr ""
 
-#: parts/booking.php:57
+#: parts/booking.php:58
 msgid "Яка програма"
 msgstr ""
 
-#: parts/booking.php:58
+#: parts/booking.php:59
 msgid "Програми"
 msgstr ""
 
-#: parts/booking.php:68
+#: parts/booking.php:69
 msgid "Додаткові заняття"
 msgstr ""
 
-#: parts/booking.php:69
+#: parts/booking.php:70
 msgid "Одна година з інструктором — потренуватися або відновити навички."
 msgstr ""
 
-#: parts/booking.php:70
+#: parts/booking.php:71
 msgid "Окремі заняття"
 msgstr ""
 
-#: parts/booking.php:74
+#: parts/booking.php:75
 msgid "Коли вам зручно"
 msgstr ""
 
-#: parts/booking.php:75
+#: parts/booking.php:76
 msgid "Дні"
 msgstr ""
 
-#: parts/booking.php:79
+#: parts/booking.php:80
 msgid "Вільні години"
 msgstr ""
 
-#: parts/booking.php:80
+#: parts/booking.php:81
 msgid "Години"
 msgstr ""
 
-#: parts/booking.php:85
+#: parts/booking.php:86
 msgid "Хто проведе заняття"
 msgstr ""
 
-#: parts/booking.php:86
+#: parts/booking.php:87
 msgid "Інструктори"
 msgstr ""
 
-#: parts/booking.php:94
+#: parts/booking.php:95
 #: parts/lead-form.php:37
 msgid "Не заповнюйте це поле"
 msgstr ""
 
-#: parts/booking.php:99
+#: parts/booking.php:100
 #: parts/lead-form.php:45
 msgid "Ваше імʼя"
 msgstr ""
 
-#: parts/booking.php:110
+#: parts/booking.php:111
 msgid "Є досвід? Напишіть кілька слів (за бажанням)"
 msgstr ""
 
-#: parts/booking.php:120
+#: parts/booking.php:121
 msgid "Передоплати немає — платите на місці. Якщо плани зміняться, попередьте"
 msgstr ""
 
-#: parts/booking.php:121
+#: parts/booking.php:122
 msgid "за телефоном"
 msgstr ""
 
-#: parts/booking.php:127
+#: parts/booking.php:128
 msgid "Записали!"
 msgstr ""
 
-#: parts/booking.php:131
+#: parts/booking.php:132
 msgid "Адміністратор зателефонує, щоб підтвердити. До зустрічі."
 msgstr ""
 
-#: parts/booking.php:142
+#: parts/booking.php:143
 msgid "Нагадати вам про заняття?"
 msgstr ""
 
 #. translators: %1$s і %2$s — відкривальний і закривальний теги <b>.
-#: parts/booking.php:146
+#: parts/booking.php:147
 #, php-format
 msgid "Відкрийте бота школи, натисніть %1$sСтарт%2$s і %1$sподіліться номером телефону%2$s — інакше Telegram не дасть йому вам написати. Нагадаємо за добу й за дві години до заняття."
 msgstr ""
 
-#: parts/booking.php:155
+#: parts/booking.php:156
 msgid "Підписатися в Telegram"
 msgstr ""
 
-#: parts/booking.php:163
+#: parts/booking.php:164
 msgid "Онлайн-запис зараз недоступний."
 msgstr ""
 
-#: parts/booking.php:165
+#: parts/booking.php:166
 msgid "Зателефонуйте, будь ласка:"
 msgstr ""
 
 #: parts/course-card.php:53
 msgid "разом із документами"
+msgstr ""
+
+#: parts/course-card.php:53
+msgid " А та А1"
 msgstr ""
 
 #: parts/course-card.php:56
@@ -756,8 +921,15 @@ msgstr ""
 msgid "Сторінка інструктора %s"
 msgstr ""
 
+#. translators: %s — імʼя інструктора.
+#: parts/mate-card.php:31
+#: single-fr_mate.php:45
+#, php-format
+msgid "[ФОТО: інструктор %s]"
+msgstr ""
+
 #. translators: 1 — оцінка на кшталт «4,9», 2 — кількість відгуків, 3 — слово «відгук» у потрібній формі.
-#: parts/mate-card.php:46
+#: parts/mate-card.php:47
 #, php-format
 msgid "Оцінка учнів: %1$s з 5, %2$d %3$s"
 msgstr ""
@@ -799,6 +971,10 @@ msgstr ""
 #: single-fr_course.php:39
 #: single-fr_course.php:250
 msgid " та "
+msgstr ""
+
+#: single-fr_course.php:48
+msgid "[ФОТО курсу: горизонтальний кадр під усю ширину]"
 msgstr ""
 
 #: single-fr_course.php:63
@@ -903,45 +1079,45 @@ msgid "Готові почати?"
 msgstr ""
 
 #. translators: %s — оцінка на кшталт «4,9».
-#: single-fr_mate.php:68
+#: single-fr_mate.php:69
 #, php-format
 msgid "Оцінка %s з 5"
 msgstr ""
 
 #. translators: 1 — кількість, 2 — слово «відгук» у потрібній формі.
-#: single-fr_mate.php:76
+#: single-fr_mate.php:77
 #, php-format
 msgid "%1$d %2$s після занять"
 msgstr ""
 
 #. translators: %s — імʼя інструктора в родовому відмінку.
-#: single-fr_mate.php:107
+#: single-fr_mate.php:108
 #, php-format
 msgid "Записатися до %s"
 msgstr ""
 
-#: single-fr_mate.php:117
+#: single-fr_mate.php:118
 msgid "Що кажуть учні"
 msgstr ""
 
-#: single-fr_mate.php:121
+#: single-fr_mate.php:122
 msgid "Після занять"
 msgstr ""
 
 #. translators: %d — оцінка від 1 до 5.
-#: single-fr_mate.php:129
+#: single-fr_mate.php:130
 #, php-format
 msgid "%d з 5"
 msgstr ""
 
-#: single-fr_mate.php:136
+#: single-fr_mate.php:137
 msgid "Перевірений"
 msgstr ""
 
-#: single-fr_mate.php:147
+#: single-fr_mate.php:148
 msgid "Запрошення лишити відгук приходить лише тому, хто був на занятті. Тому ці оцінки без імен — і тому їх неможливо написати збоку."
 msgstr ""
 
-#: single-fr_mate.php:152
+#: single-fr_mate.php:153
 msgid "Історії випускників"
 msgstr ""

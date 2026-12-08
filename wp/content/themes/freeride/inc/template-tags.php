@@ -174,7 +174,7 @@ function fr_final_media( int $pid = 0 ): void {
 	printf( '<div class="final-media%s">', $id ? '' : ' ph' );
 	echo $id
 		? wp_get_attachment_image( $id, 'fr-hero', false, [ 'alt' => '', 'loading' => 'lazy' ] )
-		: '[ФОТО: мотоцикліст на серпантині, захід сонця]';
+		: esc_html__( '[ФОТО: мотоцикліст на серпантині, захід сонця]', 'freeride' );
 	echo '</div>';
 }
 
@@ -291,4 +291,48 @@ function fr_breadcrumbs(): void {
 	}
 	echo esc_html( wp_strip_all_tags( get_the_title() ) );
 	echo '</nav>';
+}
+
+/**
+ * Підписи, які малює booking.js.
+ *
+ * Скрипт будує день, години й підтвердження вже в браузері, тому
+ * тексти йому треба передати — самому йому мову сторінки взяти
+ * нізвідки. Нумеровані `%1$s` навмисно: інша мова ставить ті самі
+ * частини в іншому порядку.
+ *
+ * @return array<string, string>
+ */
+function fr_booking_i18n(): array {
+	return [
+		'locale'         => str_replace( '_', '-', get_locale() ),
+		'today'          => __( 'Сьогодні', 'freeride' ),
+		'tomorrow'       => __( 'Завтра', 'freeride' ),
+		// Через fr_plural(), а не через __(): форми години вже
+		// оголошені як множина, і окремий однинний рядок із тим
+		// самим текстом gettext не знайшов би.
+		'hourOne'        => fr_plural( 1, 'година', 'години', 'годин' ),
+		'hourFew'        => fr_plural( 2, 'година', 'години', 'годин' ),
+		'hourMany'       => fr_plural( 5, 'година', 'години', 'годин' ),
+		/* translators: %s — ставка за годину. */
+		'extraRate'      => __( '1 година · %s грн', 'freeride' ),
+		'thatInstructor' => __( 'обраного інструктора', 'freeride' ),
+		/* translators: %s — імʼя інструктора. */
+		'noneFree'       => __( 'У %s вільних годин поки немає. ', 'freeride' ),
+		/* translators: %s — імʼя інструктора, уже в теґах <b>. */
+		'onlyFree'       => __( 'Показано вільні години: <b>%s</b>. ', 'freeride' ),
+		'showAll'        => __( 'показати всіх', 'freeride' ),
+		'pickAnother'    => __( 'Виберіть, будь ласка, іншу годину.', 'freeride' ),
+		'instructor'     => __( 'інструктор', 'freeride' ),
+		'anyInstructor'  => __( 'будь-хто з вільних інструкторів', 'freeride' ),
+		/* translators: 1: день словом, 2: дата, 3: час, 4: інструктор. */
+		'chosenLine'     => __( '%1$s, %2$s о %3$s — %4$s', 'freeride' ),
+		'instructorCap'  => __( 'Інструктор', 'freeride' ),
+		'anyone'         => __( 'Будь-хто', 'freeride' ),
+		'badPhone'       => __( 'Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567.', 'freeride' ),
+		/* translators: 1: дата, 2: час, 3: імʼя інструктора. */
+		'doneLine'       => __( 'Чекаємо вас %1$s о %2$s. Інструктор — %3$s', 'freeride' ),
+		'failed'         => __( 'Не вдалося записати. Спробуйте ще раз.', 'freeride' ),
+		'offline'        => __( 'Немає звʼязку. Спробуйте ще раз.', 'freeride' ),
+	];
 }

@@ -27,7 +27,8 @@ $rating = ( $apid && function_exists( 'fr_ap_rating' ) ) ? fr_ap_rating( $apid )
 	<div class="mate-photo<?php echo has_post_thumbnail( $m->ID ) ? '' : ' ph'; ?>">
 		<?php echo has_post_thumbnail( $m->ID )
 			? get_the_post_thumbnail( $m->ID, 'fr-card', [ 'alt' => '', 'loading' => 'lazy' ] )
-			: '[ФОТО: інструктор ' . esc_html( get_the_title( $m ) ) . ']'; ?>
+			/* translators: %s — імʼя інструктора. */
+			: sprintf( esc_html__( '[ФОТО: інструктор %s]', 'freeride' ), esc_html( get_the_title( $m ) ) ); ?>
 	</div>
 	<div class="mate-body">
 		<div>
