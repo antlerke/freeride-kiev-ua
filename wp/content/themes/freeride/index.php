@@ -12,7 +12,7 @@ get_header();
 			</article>
 		<?php endwhile; ?>
 	<?php else : ?>
-		<p>Нічого не знайдено.</p>
+		<p><?php esc_html_e( 'Нічого не знайдено.', 'freeride' ); ?></p>
 	<?php endif; ?>
 </section>
 <?php get_footer();

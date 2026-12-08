@@ -23,7 +23,7 @@ $docs  = (array) ( get_field( 'docs', $cid ) ?: [] );
 		}
 		?>
 		<?php if ( $hours ) : ?>
-			<span class="prog-hours"><?php echo fr_icon( 'i-clock', 17 ); ?><?php echo esc_html( $hours ); ?> <?php echo esc_html( _n( 'година', 'годин', $hours, 'freeride' ) ); ?></span>
+			<span class="prog-hours"><?php echo fr_icon( 'i-clock', 17 ); ?><?php echo esc_html( $hours ); ?> <?php echo esc_html( fr_plural( $hours, 'година', 'години', 'годин' ) ); ?></span>
 		<?php endif; ?>
 	</div>
 	<div class="prog-body">
@@ -48,12 +48,12 @@ $docs  = (array) ( get_field( 'docs', $cid ) ?: [] );
 
 		<div class="prog-foot">
 			<div class="prog-price">
-				<?php echo esc_html( number_format_i18n( $price ) ); ?> грн
+				<?php echo esc_html( number_format_i18n( $price ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?>
 				<?php if ( $docs ) : ?>
-					<s>разом із документами<?php echo count( $docs ) > 1 ? ' А та А1' : ''; ?></s>
+					<s><?php esc_html_e( 'разом із документами', 'freeride' ); ?><?php echo count( $docs ) > 1 ? ' А та А1' : ''; ?></s>
 				<?php endif; ?>
 			</div>
-			<a class="btn btn-go" style="font-size: 15px; padding: 12px 18px" href="<?php the_permalink(); ?>">Детальніше
+			<a class="btn btn-go" style="font-size: 15px; padding: 12px 18px" href="<?php the_permalink(); ?>"><?php esc_html_e( 'Детальніше', 'freeride' ); ?>
 				<?php echo fr_icon( 'i-arrow', 18 ); ?></a>
 		</div>
 	</div>

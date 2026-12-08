@@ -16,10 +16,10 @@ $intro = get_field( 'archive_intro', 'option' );
 	</div>
 	<div class="hero-veil"></div>
 	<div class="wrap hero-in">
-		<nav class="crumbs" aria-label="Навігація сторінками">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>">Головна</a><span>›</span>Курси
+		<nav class="crumbs" aria-label="<?php esc_attr_e( 'Навігація сторінками', 'freeride' ); ?>">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Головна', 'freeride' ); ?></a><span>›</span><?php esc_html_e( 'Курси', 'freeride' ); ?>
 		</nav>
-		<h1><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( get_field( 'archive_title', 'option' ) ?: 'Програми навчання' ) ); ?></h1>
+		<h1><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( get_field( 'archive_title', 'option' ) ?: __( 'Програми навчання', 'freeride' ) ) ); ?></h1>
 		<?php if ( $intro ) : ?>
 			<p class="lede"><?php echo esc_html( $intro ); ?></p>
 		<?php endif; ?>
@@ -34,7 +34,7 @@ $intro = get_field( 'archive_intro', 'option' );
 			<?php endwhile; ?>
 		</div>
 	<?php else : ?>
-		<p>Курсів поки немає. Додайте їх у розділі «Курси» в адмінці.</p>
+		<p><?php esc_html_e( 'Курсів поки немає. Додайте їх у розділі «Курси» в адмінці.', 'freeride' ); ?></p>
 	<?php endif; ?>
 </section>
 

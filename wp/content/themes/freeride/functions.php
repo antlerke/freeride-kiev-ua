@@ -16,13 +16,19 @@ define( 'FR_THEME_DIR', get_stylesheet_directory() );
 define( 'FR_THEME_URI', get_stylesheet_directory_uri() );
 
 add_action( 'after_setup_theme', static function (): void {
+	// Мова оригіналу в коді — українська: msgid'и тут українські, а
+	// languages/freeride-en_US.mo містить англійські відповідники.
+	// Так воно навпаки до звички WordPress, зате безпечно: якщо
+	// перекладу бракує, українець бачить українське, а не англійське.
+	load_theme_textdomain( 'freeride', FR_THEME_DIR . '/languages' );
+
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', [ 'search-form', 'gallery', 'caption', 'style', 'script' ] );
 	add_theme_support( 'responsive-embeds' );
 	register_nav_menus( [
-		'primary' => 'Головне меню',
-		'footer'  => 'Меню в підвалі',
+		'primary' => __( 'Головне меню', 'freeride' ),
+		'footer'  => __( 'Меню в підвалі', 'freeride' ),
 	] );
 	// Розміри під наші картки, щоб не віддавати 3000px там, де треба 600
 	add_image_size( 'fr-card', 760, 520, true );

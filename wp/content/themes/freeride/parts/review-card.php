@@ -24,8 +24,10 @@ $shot   = (int) get_field( 'photo', $rid );
 
 // Підпис під імʼям: курс, інструктор або обидва
 $about = [];
-if ( $course ) { $about[] = 'Курс ' . (string) get_field( 'code', $course ); }
-if ( $mate )   { $about[] = 'інструктор ' . get_the_title( $mate ); }
+/* translators: %s — код курсу, наприклад STREET. */
+if ( $course ) { $about[] = sprintf( __( 'Курс %s', 'freeride' ), (string) get_field( 'code', $course ) ); }
+/* translators: %s — імʼя інструктора. */
+if ( $mate )   { $about[] = sprintf( __( 'інструктор %s', 'freeride' ), get_the_title( $mate ) ); }
 ?>
 <article class="rev" data-course="<?php echo esc_attr( $course ? (string) get_field( 'code', $course ) : '' ); ?>"
 	data-mate="<?php echo esc_attr( (string) $mate ); ?>">
@@ -46,7 +48,10 @@ if ( $mate )   { $about[] = 'інструктор ' . get_the_title( $mate ); }
 			<?php if ( $about ) : ?>
 				<span class="rev-course"><?php echo esc_html( implode( ', ', $about ) ); ?></span>
 			<?php endif; ?>
-			<span class="stars" role="img" aria-label="Оцінка <?php echo esc_attr( (string) $rate ); ?> з 5">
+			<span class="stars" role="img" aria-label="<?php
+				/* translators: %d — оцінка від 1 до 5. */
+				printf( esc_attr__( 'Оцінка %d з 5', 'freeride' ), (int) $rate );
+				?>">
 				<?php for ( $i = 0; $i < $rate; $i++ ) { echo fr_icon( 'i-star', 15 ); } ?>
 			</span>
 			<?php if ( $given ) : ?>

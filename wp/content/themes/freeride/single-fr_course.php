@@ -19,7 +19,15 @@ foreach ( $types as $t ) {
 		$byid[ $t['id'] ] = $t;
 	}
 }
-$doc_label = static fn( string $d ): string => 'A1' === $d ? 'А1' : ( 'A' === $d ? 'А' : $d );
+// Категорії прав українською пишуть кирилицею: латинська «A» в
+// українському рядку виглядає як друкарська помилка. В англійській
+// версії вона лишається латинською, як у самому посвідченні.
+$doc_label = static function ( string $d ): string {
+	if ( ! fr_is_uk() ) {
+		return $d;
+	}
+	return 'A1' === $d ? 'А1' : ( 'A' === $d ? 'А' : $d );
+};
 
 while ( have_posts() ) :
 	the_post();
@@ -28,7 +36,7 @@ while ( have_posts() ) :
 	$price  = (int) get_field( 'price', $cid );
 	$hours  = fr_course_hours( $cid );
 	$docs   = (array) ( get_field( 'docs', $cid ) ?: [] );
-	$doctxt = implode( ' та ', array_map( $doc_label, $docs ) );
+	$doctxt = implode( __( ' та ', 'freeride' ), array_map( $doc_label, $docs ) );
 
 	// Пробний урок — єдиний курс, що лягає в одну годину календаря,
 	// тож лише він записується онлайн. Решта це пакети на кілька занять:
@@ -52,7 +60,7 @@ while ( have_posts() ) :
 			<div class="facts">
 				<?php if ( $hours ) : ?>
 					<div class="fact"><?php echo fr_icon( 'i-clock', 26 ); ?>
-						<div><b><?php echo esc_html( (string) $hours ); ?> <?php echo esc_html( _n( 'година', 'годин', $hours, 'freeride' ) ); ?></b><span>практики</span></div></div>
+						<div><b><?php echo esc_html( (string) $hours ); ?> <?php echo esc_html( fr_plural( $hours, 'година', 'години', 'годин' ) ); ?></b><span><?php esc_html_e( 'практики', 'freeride' ); ?></span></div></div>
 				<?php endif; ?>
 				<?php foreach ( (array) ( get_field( 'facts', $cid ) ?: [] ) as $f ) : ?>
 					<div class="fact"><?php echo fr_icon( (string) ( $f['icon'] ?: 'i-check' ), 26 ); ?>
@@ -86,7 +94,7 @@ while ( have_posts() ) :
 			<?php $inc = (array) ( get_field( 'includes', $cid ) ?: [] ); ?>
 			<?php if ( $inc ) : ?>
 				<div class="plan" data-rev="up">
-					<h2 style="margin-bottom: 16px"><span class="slash"><i></i><i></i></span>Програма курсу</h2>
+					<h2 style="margin-bottom: 16px"><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Програма курсу', 'freeride' ); ?></h2>
 					<ul>
 						<?php foreach ( $inc as $row ) : ?>
 							<?php if ( empty( $row['text'] ) ) { continue; } ?>
@@ -97,22 +105,23 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<aside class="pricebox" data-rev="right">
-				<div class="sum"><?php echo esc_html( number_format_i18n( $price ) ); ?> грн</div>
+				<div class="sum"><?php echo esc_html( number_format_i18n( $price ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></div>
 				<p class="sum-note">
-					<?php echo esc_html( (string) $hours ); ?> <?php echo esc_html( _n( 'година', 'годин', $hours, 'freeride' ) ); ?> практики<?php
-					echo $doctxt ? ' · документи ' . esc_html( $doctxt ) . ' включені' : ''; ?>
+					<?php echo esc_html( (string) $hours ); ?> <?php echo esc_html( fr_plural( $hours, 'година', 'години', 'годин' ) ); ?> <?php esc_html_e( 'практики', 'freeride' ); ?><?php
+					/* translators: %s — перелік категорій, наприклад «А та А1». */
+					echo $doctxt ? ' · ' . esc_html( sprintf( __( 'документи %s включені', 'freeride' ), $doctxt ) ) : ''; ?>
 				</p>
 				<a class="btn btn-go" href="<?php echo $bookable ? '#booking' : '#final'; ?>">
-					<?php echo fr_icon( 'i-cal', 19 ); ?><?php echo $bookable ? 'Вибрати час' : 'Записатися на курс'; ?>
+					<?php echo fr_icon( 'i-cal', 19 ); ?><?php echo esc_html( $bookable ? __( 'Вибрати час', 'freeride' ) : __( 'Записатися на курс', 'freeride' ) ); ?>
 				</a>
 				<?php $calc = get_page_by_path( 'kalkulyator' ); ?>
 				<?php if ( $calc ) : ?>
-					<a class="btn btn-ghost" href="<?php echo esc_url( (string) get_permalink( $calc ) ); ?>"><?php echo fr_icon( 'i-calc', 19 ); ?>Розрахувати свій курс</a>
+					<a class="btn btn-ghost" href="<?php echo esc_url( (string) get_permalink( $calc ) ); ?>"><?php echo fr_icon( 'i-calc', 19 ); ?><?php esc_html_e( 'Розрахувати свій курс', 'freeride' ); ?></a>
 				<?php endif; ?>
 				<?php $banks = (array) ( get_field( 'pay_banks', 'option' ) ?: [] ); ?>
 				<?php if ( $banks ) : ?>
 					<div class="pay">
-						<p class="pay-t"><?php echo esc_html( (string) ( get_field( 'pay_title', 'option' ) ?: 'Оплата частинами' ) ); ?></p>
+						<p class="pay-t"><?php echo esc_html( (string) ( get_field( 'pay_title', 'option' ) ?: __( 'Оплата частинами', 'freeride' ) ) ); ?></p>
 						<div class="pay-row">
 							<?php foreach ( $banks as $b ) : ?><span><?php echo esc_html( (string) $b['name'] ); ?></span><?php endforeach; ?>
 						</div>
@@ -131,7 +140,10 @@ while ( have_posts() ) :
 	?>
 	<?php if ( $why ) : ?>
 		<section class="wrap" style="padding: 0 24px 48px">
-			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span>Чому <?php echo esc_html( $code ); ?></h2>
+			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span><?php
+				/* translators: %s — код курсу, наприклад STREET. */
+				printf( esc_html__( 'Чому %s', 'freeride' ), esc_html( $code ) );
+				?></h2>
 			<?php // Карток буває від двох до чотирьох — колонок рівно стільки ж. ?>
 			<div class="why n-<?php echo (int) min( 4, count( $why ) ); ?>" data-rev-group="up">
 				<?php foreach ( $why as $w ) : $wi = (int) ( $w['image'] ?? 0 ); ?>
@@ -161,12 +173,15 @@ while ( have_posts() ) :
 	if ( count( $mix ) > 1 ) :
 		?>
 		<section class="wrap" style="padding: 0 24px 48px">
-			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span>Із чого складаються <?php echo esc_html( (string) $hours ); ?> <?php echo esc_html( _n( 'година', 'годин', $hours, 'freeride' ) ); ?></h2>
+			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span><?php
+				/* translators: 1 — кількість годин, 2 — слово «година» у потрібній формі. */
+				printf( esc_html__( 'Із чого складаються %1$s %2$s', 'freeride' ), esc_html( (string) $hours ), esc_html( fr_plural( $hours, 'година', 'години', 'годин' ) ) );
+				?></h2>
 			<div class="mix" data-rev="up">
 				<?php $n = 0; foreach ( $mix as $type => $h ) : $n++; $t = $byid[ $type ] ?? []; ?>
 					<?php if ( $n > 1 ) : ?><span class="mix-op" aria-hidden="true">+</span><?php endif; ?>
 					<div class="mix-part">
-						<span class="pill pill-go"><?php echo esc_html( (string) $h ); ?> год</span>
+						<span class="pill pill-go"><?php echo esc_html( (string) $h ); ?> <?php esc_html_e( 'год', 'freeride' ); ?></span>
 						<?php echo fr_icon( (string) ( $t['icon'] ?? 'i-moto' ), 28 ); ?>
 						<b><?php echo esc_html( (string) ( $t['label'] ?? $type ) ); ?></b>
 						<span><?php echo esc_html( (string) ( $t['desc'] ?? '' ) ); ?></span>
@@ -175,7 +190,9 @@ while ( have_posts() ) :
 				<?php if ( $mr = get_field( 'mix_result', $cid ) ) : ?>
 					<span class="mix-op" aria-hidden="true">=</span>
 					<div class="mix-res">
-						<b>Результат<?php echo $doctxt ? ': категорії ' . esc_html( $doctxt ) : ''; ?></b>
+						<b><?php esc_html_e( 'Результат', 'freeride' ); ?><?php
+							/* translators: %s — перелік категорій, наприклад «А та А1». */
+							echo $doctxt ? esc_html( sprintf( __( ': категорії %s', 'freeride' ), $doctxt ) ) : ''; ?></b>
 						<span><?php echo esc_html( $mr ); ?></span>
 					</div>
 				<?php endif; ?>
@@ -200,14 +217,17 @@ while ( have_posts() ) :
 		}
 		?>
 		<section class="wrap" style="padding: 0 24px 48px">
-			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span><?php echo esc_html( $code ); ?> у порівнянні з іншими програмами</h2>
-			<div class="cmp-wrap" tabindex="0" role="region" aria-label="Таблиця порівняння програм, прокручується вбік">
+			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span><?php
+				/* translators: %s — код курсу, наприклад STREET. */
+				printf( esc_html__( '%s у порівнянні з іншими програмами', 'freeride' ), esc_html( $code ) );
+				?></h2>
+			<div class="cmp-wrap" tabindex="0" role="region" aria-label="<?php esc_attr_e( 'Таблиця порівняння програм, прокручується вбік', 'freeride' ); ?>">
 				<table class="cmp">
 					<thead>
 						<tr>
-							<th scope="col">Що входить</th>
+							<th scope="col"><?php esc_html_e( 'Що входить', 'freeride' ); ?></th>
 							<?php foreach ( $all as $c ) : $ch = fr_course_hours( $c->ID ); ?>
-								<th scope="col"><b><?php echo esc_html( (string) get_field( 'code', $c->ID ) ); ?></b><span><?php echo esc_html( (string) $ch ); ?> год</span></th>
+								<th scope="col"><b><?php echo esc_html( (string) get_field( 'code', $c->ID ) ); ?></b><span><?php echo esc_html( (string) $ch ); ?> <?php esc_html_e( 'год', 'freeride' ); ?></span></th>
 							<?php endforeach; ?>
 						</tr>
 					</thead>
@@ -219,22 +239,22 @@ while ( have_posts() ) :
 							<tr>
 								<th scope="row"><?php echo esc_html( (string) ( $t['label'] ?? $tid ) ); ?></th>
 								<?php foreach ( $all as $c ) : $h = $mixes[ $c->ID ][ $tid ] ?? 0; ?>
-									<td class="<?php echo $c->ID === $cid ? 'yes' : ( $h ? '' : 'no' ); ?>"><?php echo $h ? esc_html( $h . ' год' ) : '—'; ?></td>
+									<td class="<?php echo $c->ID === $cid ? 'yes' : ( $h ? '' : 'no' ); ?>"><?php echo $h ? esc_html( $h . ' ' . __( 'год', 'freeride' ) ) : '—'; ?></td>
 								<?php endforeach; ?>
 							</tr>
 						<?php endforeach; ?>
 						<tr>
-							<th scope="row">Категорії</th>
+							<th scope="row"><?php esc_html_e( 'Категорії', 'freeride' ); ?></th>
 							<?php foreach ( $all as $c ) :
 								$d   = (array) ( get_field( 'docs', $c->ID ) ?: [] );
-								$txt = implode( ' та ', array_map( $doc_label, $d ) ); ?>
+								$txt = implode( __( ' та ', 'freeride' ), array_map( $doc_label, $d ) ); ?>
 								<td class="<?php echo $c->ID === $cid ? 'yes' : ( $txt ? '' : 'no' ); ?>"><?php echo esc_html( $txt ?: '—' ); ?></td>
 							<?php endforeach; ?>
 						</tr>
 						<tr>
-							<th scope="row">Вартість</th>
+							<th scope="row"><?php esc_html_e( 'Вартість', 'freeride' ); ?></th>
 							<?php foreach ( $all as $c ) : ?>
-								<td class="sum"><?php echo esc_html( number_format_i18n( (int) get_field( 'price', $c->ID ) ) ); ?> грн</td>
+								<td class="sum"><?php echo esc_html( number_format_i18n( (int) get_field( 'price', $c->ID ) ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></td>
 							<?php endforeach; ?>
 						</tr>
 					</tbody>
@@ -249,7 +269,10 @@ while ( have_posts() ) :
 	if ( $crevs ) :
 		?>
 		<section class="wrap" style="padding: 0 24px 48px">
-			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span>Відгуки про <?php echo esc_html( $code ); ?></h2>
+			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span><?php
+				/* translators: %s — код курсу, наприклад STREET. */
+				printf( esc_html__( 'Відгуки про %s', 'freeride' ), esc_html( $code ) );
+				?></h2>
 			<div class="revs" data-rev-group="up">
 				<?php foreach ( $crevs as $r ) { get_template_part( 'parts/review-card', null, [ 'review' => $r ] ); } ?>
 			</div>
@@ -259,7 +282,7 @@ while ( have_posts() ) :
 	<?php $res = (array) ( get_field( 'results', $cid ) ?: [] ); ?>
 	<?php if ( $res ) : ?>
 		<section class="wrap" style="padding: 0 24px 48px">
-			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span>Результат</h2>
+			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Результат', 'freeride' ); ?></h2>
 			<div class="result" data-rev-group="up">
 				<?php foreach ( $res as $r ) : ?>
 					<div><?php echo fr_icon( (string) ( $r['icon'] ?: 'i-medal' ), 30 ); ?><b><?php echo esc_html( (string) $r['title'] ); ?></b></div>
@@ -284,10 +307,10 @@ while ( have_posts() ) :
 			$hours = fr_course_hours( $cid );
 			get_template_part( 'parts/booking', null, [
 				'course' => get_post_field( 'post_name', $cid ),
-				'title'  => 'Виберіть час',
+				'title'  => __( 'Виберіть час', 'freeride' ),
 				'intro'  => $hours > 1
-					? 'Бронюємо перше заняття — решту годин складете з інструктором. Передоплати немає, платите на місці.'
-					: 'Одна година з інструктором. Передоплати немає — платите на місці.',
+					? __( 'Бронюємо перше заняття — решту годин складете з інструктором. Передоплати немає, платите на місці.', 'freeride' )
+					: __( 'Одна година з інструктором. Передоплати немає — платите на місці.', 'freeride' ),
 			] );
 			?>
 		</section>
@@ -297,7 +320,7 @@ while ( have_posts() ) :
 		<?php fr_final_media( $cid ); ?>
 		<div class="final-veil"></div>
 		<div class="wrap final-in">
-			<h2>Готові почати?</h2>
+			<h2><?php esc_html_e( 'Готові почати?', 'freeride' ); ?></h2>
 			<?php if ( $ft = get_field( 'final_text', $cid ) ) : ?>
 				<p><?php echo esc_html( $ft ); ?></p>
 			<?php endif; ?>
@@ -306,7 +329,7 @@ while ( have_posts() ) :
 				      // вела б сама на себе — замість неї дорога до форми вище. ?>
 				<a class="btn btn-go btn-xl" href="#booking">
 					<?php echo fr_icon( 'i-cal', 21 ); ?>
-					<span><b>Вибрати час</b></span>
+					<span><b><?php esc_html_e( 'Вибрати час', 'freeride' ); ?></b></span>
 					<?php echo fr_icon( 'i-arrow', 20 ); ?>
 				</a>
 			<?php else : ?>

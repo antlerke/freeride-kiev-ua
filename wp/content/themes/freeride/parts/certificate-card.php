@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 	<div class="cert-card">
 		<div class="cert-sheen" aria-hidden="true"></div>
 		<div class="cert-top">
-			<span class="cert-logo"><b>FreeRide®</b><s>мотошкола</s></span>
+			<span class="cert-logo"><b>FreeRide®</b><s><?php esc_html_e( 'мотошкола', 'freeride' ); ?></s></span>
 			<?php echo fr_icon( 'i-barshield', 34, 'cert-mark' ); ?>
 		</div>
 		<div class="cert-mid">

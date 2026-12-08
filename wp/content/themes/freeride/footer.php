@@ -16,8 +16,8 @@
     </div>
 
     <?php if ( has_nav_menu( 'footer' ) ) : ?>
-      <nav class="sfoot-col" aria-label="Навчання">
-        <h3>Навчання</h3>
+      <nav class="sfoot-col" aria-label="<?php esc_attr_e( 'Навчання', 'freeride' ); ?>">
+        <h3><?php esc_html_e( 'Навчання', 'freeride' ); ?></h3>
         <?php wp_nav_menu( [
           'theme_location' => 'footer',
           'container'      => false,
@@ -30,7 +30,7 @@
     <?php endif; ?>
 
     <div class="sfoot-col">
-      <h3>Контакти</h3>
+      <h3><?php esc_html_e( 'Контакти', 'freeride' ); ?></h3>
       <?php if ( $c['phone'] ) : ?>
         <a class="sfoot-tel" href="tel:<?php echo esc_attr( $c['phone_raw'] ?: $c['phone'] ); ?>"><?php echo esc_html( $c['phone'] ); ?></a>
       <?php endif; ?>
@@ -54,7 +54,7 @@
 
     <?php if ( $c['socials'] ) : ?>
       <div class="sfoot-col">
-        <h3>Ми в мережах</h3>
+        <h3><?php esc_html_e( 'Ми в мережах', 'freeride' ); ?></h3>
         <div class="sfoot-soc">
           <?php foreach ( $c['socials'] as $s ) :
             $kind = (string) ( $s['kind'] ?? '' );
@@ -72,7 +72,7 @@
     <?php
     $privacy = get_option( 'wp_page_for_privacy_policy' );
     if ( $privacy ) :
-      ?><a href="<?php echo esc_url( (string) get_permalink( (int) $privacy ) ); ?>">Політика конфіденційності</a><?php
+      ?><a href="<?php echo esc_url( (string) get_permalink( (int) $privacy ) ); ?>"><?php esc_html_e( 'Політика конфіденційності', 'freeride' ); ?></a><?php
     endif;
     ?>
   </div>

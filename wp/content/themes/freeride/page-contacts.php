@@ -59,16 +59,16 @@ while ( have_posts() ) :
 				?>
 				<a class="qcon-card is-tel" href="tel:<?php echo esc_attr( $c['phone_raw'] ?: $c['phone'] ); ?>">
 					<span class="qcon-ic"><?php echo fr_icon( 'i-phone', 21 ); ?></span>
-					<span class="qcon-txt"><s>Телефон</s><b><?php echo esc_html( $c['phone'] ); ?></b></span>
-					<span class="qcon-copy" aria-live="polite">Скопіювати</span>
+					<span class="qcon-txt"><s><?php esc_html_e( 'Телефон', 'freeride' ); ?></s><b><?php echo esc_html( $c['phone'] ); ?></b></span>
+					<span class="qcon-copy" aria-live="polite"><?php esc_html_e( 'Скопіювати', 'freeride' ); ?></span>
 				</a>
 			<?php endif; ?>
 
 			<?php if ( $chat ) : ?>
 				<div class="qcon-card is-chat">
 					<span class="qcon-txt">
-						<s><?php echo $has_mail ? 'Месенджери і пошта' : 'Месенджери'; ?></s>
-						<b>Написати зараз</b>
+						<s><?php echo esc_html( $has_mail ? __( 'Месенджери і пошта', 'freeride' ) : __( 'Месенджери', 'freeride' ) ); ?></s>
+						<b><?php esc_html_e( 'Написати зараз', 'freeride' ); ?></b>
 					</span>
 					<span class="qcon-chans">
 						<?php foreach ( $chat as $m ) :
@@ -92,7 +92,7 @@ while ( have_posts() ) :
 				<div class="qcon-card is-static">
 					<span class="qcon-ic"><?php echo fr_icon( 'i-clock', 21 ); ?></span>
 					<span class="qcon-txt">
-						<s>Графік роботи<?php echo $c['other'] ? ', ' . esc_html( mb_strtolower( $c['label'] ) ) : ''; ?></s>
+						<s><?php esc_html_e( 'Графік роботи', 'freeride' ); ?><?php echo $c['other'] ? ', ' . esc_html( mb_strtolower( $c['label'] ) ) : ''; ?></s>
 						<b><?php echo esc_html( $c['hours'] ); ?></b>
 						<?php if ( $c['other'] && $c['other']['hours'] ) : ?>
 							<s><?php echo esc_html( $c['other']['label'] . ' — ' . $c['other']['hours'] ); ?></s>
@@ -113,7 +113,7 @@ while ( have_posts() ) :
 			<div class="loc" data-rev-group="up">
 				<div class="loc-map">
 					<?php if ( $map ) : ?>
-						<?php echo wp_get_attachment_image( $map, 'large', false, [ 'alt' => 'Карта проїзду', 'loading' => 'lazy' ] ); ?>
+						<?php echo wp_get_attachment_image( $map, 'large', false, [ 'alt' => esc_attr__( 'Карта проїзду', 'freeride' ), 'loading' => 'lazy' ] ); ?>
 					<?php elseif ( $c['geo'] ) : ?>
 						<?php
 						// Знімка карти немає, а місце показати треба.
@@ -125,14 +125,14 @@ while ( have_posts() ) :
 						$d   = 0.006;
 						$box = sprintf( '%F,%F,%F,%F', $lon - $d, $lat - $d / 2, $lon + $d, $lat + $d / 2 );
 						?>
-						<iframe class="loc-osm" loading="lazy" title="Карта: де нас знайти"
+						<iframe class="loc-osm" loading="lazy" title="<?php esc_attr_e( 'Карта: де нас знайти', 'freeride' ); ?>"
 							src="<?php echo esc_url( 'https://www.openstreetmap.org/export/embed.html?bbox=' . $box . '&layer=mapnik&marker=' . $lat . ',' . $lon ); ?>"></iframe>
 					<?php else : ?>
 						<div class="ph" style="aspect-ratio: 16/11">[КАРТА: статичний знімок]</div>
 					<?php endif; ?>
 					<?php if ( $c['map_url'] ) : ?>
 						<a class="loc-ext" href="<?php echo esc_url( $c['map_url'] ); ?>" target="_blank" rel="noopener"
-						   aria-label="Відкрити карту в новій вкладці"><?php echo fr_icon( 'i-ext', 18 ); ?></a>
+						   aria-label="<?php esc_attr_e( 'Відкрити карту в новій вкладці', 'freeride' ); ?>"><?php echo fr_icon( 'i-ext', 18 ); ?></a>
 					<?php endif; ?>
 				</div>
 
@@ -140,7 +140,7 @@ while ( have_posts() ) :
 					<?php if ( $e = get_field( 'loc_eyebrow', $pid ) ) : ?>
 						<p class="eyebrow"><i></i><?php echo esc_html( $e ); ?></p>
 					<?php endif; ?>
-					<h2><?php echo esc_html( (string) ( get_field( 'loc_title', $pid ) ?: 'Наш майданчик' ) ); ?></h2>
+					<h2><?php echo esc_html( (string) ( get_field( 'loc_title', $pid ) ?: __( 'Наш майданчик', 'freeride' ) ) ); ?></h2>
 					<?php if ( $m = get_field( 'loc_metro', $pid ) ) : ?>
 						<p class="loc-row"><?php echo fr_icon( 'i-pin', 21 ); ?><b><?php echo esc_html( $m ); ?></b></p>
 					<?php endif; ?>
@@ -157,7 +157,8 @@ while ( have_posts() ) :
 							<?php endif; ?>
 							<?php
 							$note = array_filter( [
-								$c['other'] ? mb_strtolower( $c['label'] ) . ' ми тут' : '',
+								/* translators: %s — «узимку» або «улітку». */
+								$c['other'] ? sprintf( __( '%s ми тут', 'freeride' ), mb_strtolower( $c['label'] ) ) : '',
 								(string) ( get_field( 'loc_note', $pid ) ?: '' ),
 							] );
 							if ( $note ) :
@@ -181,8 +182,9 @@ while ( have_posts() ) :
 								if ( $c['other']['map_url'] ) {
 									echo $c['other']['hours'] ? ' · ' : '';
 									printf(
-										'<a href="%s" target="_blank" rel="noopener">на карті</a>',
-										esc_url( $c['other']['map_url'] )
+										'<a href="%s" target="_blank" rel="noopener">%s</a>',
+										esc_url( $c['other']['map_url'] ),
+										esc_html__( 'на карті', 'freeride' )
 									);
 								}
 							?></s>
@@ -205,9 +207,9 @@ while ( have_posts() ) :
 
 			<?php
 			get_template_part( 'parts/lead-form', null, [
-				'title'   => (string) ( get_field( 'form_title', $pid ) ?: 'Звʼяжіться з нами' ),
-				'button'  => (string) ( get_field( 'form_button', $pid ) ?: 'Надіслати запит' ),
-				'success' => (string) ( get_field( 'form_success', $pid ) ?: 'Дякуємо! Передзвонимо найближчим часом.' ),
+				'title'   => (string) ( get_field( 'form_title', $pid ) ?: __( 'Звʼяжіться з нами', 'freeride' ) ),
+				'button'  => (string) ( get_field( 'form_button', $pid ) ?: __( 'Надіслати запит', 'freeride' ) ),
+				'success' => (string) ( get_field( 'form_success', $pid ) ?: __( 'Дякуємо! Передзвонимо найближчим часом.', 'freeride' ) ),
 				'topics'  => (array) ( get_field( 'form_topics', $pid ) ?: [] ),
 			] );
 			?>
@@ -227,7 +229,7 @@ while ( have_posts() ) :
 							<p><?php echo esc_html( $bt ); ?></p>
 						<?php endif; ?>
 						<a class="btn btn-go btn-xl" href="<?php echo esc_url( $bu ); ?>">
-							<span><b><?php echo esc_html( (string) ( get_field( 'book_button', $pid ) ?: 'Записатися' ) ); ?></b></span>
+							<span><b><?php echo esc_html( (string) ( get_field( 'book_button', $pid ) ?: __( 'Записатися', 'freeride' ) ) ); ?></b></span>
 							<?php echo fr_icon( 'i-arrow', 20 ); ?></a>
 					</div>
 					<?php

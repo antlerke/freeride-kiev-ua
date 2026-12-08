@@ -19,7 +19,7 @@ $fid = (int) get_option( 'page_on_front' );
 	</div>
 	<div class="hero-veil"></div>
 	<div class="wrap hero-in">
-		<h1><span class="slash"><i></i><i></i></span>Мотошкола<br>Free<span class="ride">Ride</span></h1>
+		<h1><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Мотошкола', 'freeride' ); ?><br>Free<span class="ride">Ride</span></h1>
 		<?php if ( $sub = get_field( 'hero_sub', $fid ) ) : ?>
 			<p class="hero-sub"><?php echo esc_html( $sub ); ?></p>
 		<?php endif; ?>
@@ -41,7 +41,7 @@ $fid = (int) get_option( 'page_on_front' );
 			<?php if ( $v = get_field( 'video_url', $fid ) ) : ?>
 				<a class="btn btn-ghost btn-xl" href="<?php echo esc_url( $v ); ?>" target="_blank" rel="noopener">
 					<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 1.6 15.5 9 3 16.4V1.6Z" fill="currentColor"/></svg>
-					<span><b><?php echo esc_html( (string) ( get_field( 'video_label', $fid ) ?: 'Дивитись відео' ) ); ?></b><s class="muted">про навчання</s></span></a>
+					<span><b><?php echo esc_html( (string) ( get_field( 'video_label', $fid ) ?: __( 'Дивитись відео', 'freeride' ) ) ); ?></b><s class="muted"><?php esc_html_e( 'про навчання', 'freeride' ); ?></s></span></a>
 			<?php endif; ?>
 		</div>
 	</div>
@@ -65,8 +65,8 @@ $fid = (int) get_option( 'page_on_front' );
 <?php if ( $courses ) : ?>
 	<section class="wrap" id="levels" style="padding: 44px 24px 48px">
 		<div data-rev="up" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; margin-bottom: 26px">
-			<h2 style="margin: 0; flex-grow: 1"><span class="slash"><i></i><i></i></span>Оберіть свій рівень навчання</h2>
-			<a href="<?php echo esc_url( (string) get_post_type_archive_link( FR_COURSE ) ); ?>" style="font-weight: 700; font-size: 15px">Усі курси та ціни →</a>
+			<h2 style="margin: 0; flex-grow: 1"><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Оберіть свій рівень навчання', 'freeride' ); ?></h2>
+			<a href="<?php echo esc_url( (string) get_post_type_archive_link( FR_COURSE ) ); ?>" style="font-weight: 700; font-size: 15px"><?php esc_html_e( 'Усі курси та ціни →', 'freeride' ); ?></a>
 		</div>
 		<div class="levels" data-rev-group="up">
 			<?php foreach ( $courses as $c ) : $h = fr_course_hours( $c->ID ); ?>
@@ -81,7 +81,7 @@ $fid = (int) get_option( 'page_on_front' );
 							: '[ФОТО не додано]'; ?>
 					</div>
 					<div class="lvl-foot">
-						<span class="lvl-hrs"><?php echo fr_icon( 'i-clock', 19 ); ?><?php echo esc_html( (string) $h ); ?> <?php echo esc_html( _n( 'година', 'годин', $h, 'freeride' ) ); ?></span>
+						<span class="lvl-hrs"><?php echo fr_icon( 'i-clock', 19 ); ?><?php echo esc_html( (string) $h ); ?> <?php echo esc_html( fr_plural( $h, 'година', 'години', 'годин' ) ); ?></span>
 						<span class="lvl-go"><?php echo fr_icon( 'i-arrow', 17 ); ?></span>
 					</div>
 				</a>
@@ -111,7 +111,7 @@ $fid = (int) get_option( 'page_on_front' );
 			<div class="rider-side">
 				<p><?php echo wp_kses( (string) $rt, [ 'br' => [] ] ); ?></p>
 				<?php if ( $ru = get_field( 'rider_url', $fid ) ) : ?>
-					<a class="btn btn-ghost" href="<?php echo esc_url( $ru ); ?>">Детальніше про Rider Card
+					<a class="btn btn-ghost" href="<?php echo esc_url( $ru ); ?>"><?php esc_html_e( 'Детальніше про Rider Card', 'freeride' ); ?>
 						<?php echo fr_icon( 'i-arrow', 19 ); ?></a>
 				<?php endif; ?>
 			</div>
@@ -142,9 +142,9 @@ if ( $elf ) :
 	?>
 	<section class="wrap" id="review" style="padding: 0 24px 40px">
 		<div data-rev="up" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; margin-bottom: 22px">
-			<h2 style="margin: 0; flex-grow: 1"><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( get_field( 'reviews_title', $fid ) ?: 'Що про нас кажуть' ) ); ?></h2>
+			<h2 style="margin: 0; flex-grow: 1"><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( get_field( 'reviews_title', $fid ) ?: __( 'Що про нас кажуть', 'freeride' ) ) ); ?></h2>
 			<?php if ( $rv_link ) : ?>
-				<a href="<?php echo esc_url( $rv_link ); ?>" style="font-weight: 700; font-size: 15px">Усі відгуки &rarr;</a>
+				<a href="<?php echo esc_url( $rv_link ); ?>" style="font-weight: 700; font-size: 15px"><?php esc_html_e( 'Усі відгуки', 'freeride' ); ?> &rarr;</a>
 			<?php endif; ?>
 		</div>
 		<div data-rev="up">
@@ -157,7 +157,7 @@ if ( $elf ) :
 	<?php fr_final_media( $fid ); ?>
 	<div class="final-veil"></div>
 	<div class="wrap final-in">
-		<h2>Готовий(а) розпочати?</h2>
+		<h2><?php esc_html_e( 'Готовий(а) розпочати?', 'freeride' ); ?></h2>
 		<?php if ( $ft = get_field( 'final_text', $fid ) ) : ?>
 			<p><?php echo esc_html( $ft ); ?></p>
 		<?php endif; ?>

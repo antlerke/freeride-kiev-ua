@@ -19,7 +19,10 @@ $rating = ( $apid && function_exists( 'fr_ap_rating' ) ) ? fr_ap_rating( $apid )
 ?>
 <article class="mate">
 	<a class="mate-link" href="<?php echo esc_url( (string) get_permalink( $m ) ); ?>">
-		<span class="sr">Сторінка інструктора <?php echo esc_html( get_the_title( $m ) ); ?></span>
+		<span class="sr"><?php
+			/* translators: %s — імʼя інструктора. */
+			printf( esc_html__( 'Сторінка інструктора %s', 'freeride' ), esc_html( get_the_title( $m ) ) );
+			?></span>
 	</a>
 	<div class="mate-photo<?php echo has_post_thumbnail( $m->ID ) ? '' : ' ph'; ?>">
 		<?php echo has_post_thumbnail( $m->ID )
@@ -37,10 +40,10 @@ $rating = ( $apid && function_exists( 'fr_ap_rating' ) ) ? fr_ap_rating( $apid )
 			<?php if ( $rating ) : ?>
 				<?php
 				$n     = (int) $rating['count'];
-				$word  = ( 1 === $n % 10 && 11 !== $n % 100 ) ? 'відгук'
-					: ( ( $n % 10 >= 2 && $n % 10 <= 4 && ( $n % 100 < 10 || $n % 100 >= 20 ) ) ? 'відгуки' : 'відгуків' );
+				$word  = fr_plural( $n, 'відгук', 'відгуки', 'відгуків' );
 				$full  = (int) round( (float) $rating['rate'] );
-				$label = sprintf( 'Оцінка учнів: %s з 5, %d %s', number_format_i18n( $rating['rate'], 1 ), $n, $word );
+				/* translators: 1 — оцінка на кшталт «4,9», 2 — кількість відгуків, 3 — слово «відгук» у потрібній формі. */
+				$label = sprintf( __( 'Оцінка учнів: %1$s з 5, %2$d %3$s', 'freeride' ), number_format_i18n( $rating['rate'], 1 ), $n, $word );
 				?>
 				<p class="mate-rate" title="<?php echo esc_attr( $label ); ?>">
 					<span class="mate-stars" role="img" aria-label="<?php echo esc_attr( $label ); ?>">

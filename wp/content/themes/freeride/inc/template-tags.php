@@ -14,6 +14,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Чи працює сторінка українською. Polylang виставляє локаль сам;
+ * без нього сайт одномовний і завжди український.
+ */
+function fr_is_uk(): bool {
+	return str_starts_with( get_locale(), 'uk' );
+}
+
+/**
+ * Множина. Українська рахується тут, англійська — через gettext.
+ *
+ * Стандартне правило WordPress для неперекладених рядків — «n не 1»,
+ * тобто дві форми. Українській потрібні три, і без них виходило
+ * «2 годин» замість «2 години». Оскільки оригінал у коді український
+ * (msgid'и українські), порахувати довелося самим.
+ *
+ * Для решти мов віддаємо рядок у _n(): у freeride-en_US.mo двох форм
+ * досить, і правило множини бере на себе gettext.
+ */
+function fr_plural( int $n, string $one, string $few, string $many ): string {
+	if ( ! fr_is_uk() ) {
+		return _n( $one, $many, $n, 'freeride' );
+	}
+	$mod10  = $n % 10;
+	$mod100 = $n % 100;
+	if ( 1 === $mod10 && 11 !== $mod100 ) {
+		return $one;
+	}
+	if ( $mod10 >= 2 && $mod10 <= 4 && ( $mod100 < 10 || $mod100 >= 20 ) ) {
+		return $few;
+	}
+	return $many;
+}
+
+/**
  * Іконка зі спрайта.
  *
  * viewBox береться з карти, а не задається тут одним числом: іконки
@@ -72,7 +106,7 @@ function fr_contacts(): array {
 	$pick = static function ( string $season ) use ( $f, $geo ): array {
 		return [
 			'season'  => $season,
-			'label'   => 'winter' === $season ? 'Узимку' : 'Улітку',
+			'label'   => 'winter' === $season ? __( 'Узимку', 'freeride' ) : __( 'Улітку', 'freeride' ),
 			'address' => $f( $season . '_address' ),
 			'hours'   => $f( $season . '_hours' ),
 			'map_url' => $f( $season . '_map' ),
@@ -154,11 +188,11 @@ function fr_route_url( ?array $place = null ): string {
 /** Підписи каналів — в одному місці, бо потрібні і у віджеті, і в контактах. */
 function fr_channel_labels(): array {
 	return [
-		'phone' => [ 'i-phone', 'Подзвонити' ],
+		'phone' => [ 'i-phone', __( 'Подзвонити', 'freeride' ) ],
 		'viber' => [ 'i-viber', 'Viber' ],
 		'wa'    => [ 'i-wa',    'WhatsApp' ],
 		'tg'    => [ 'i-tg',    'Telegram' ],
-		'mail'  => [ 'i-mail',  'Написати на пошту' ],
+		'mail'  => [ 'i-mail',  __( 'Написати на пошту', 'freeride' ) ],
 		'ig'    => [ 'i-ig',    'Instagram' ],
 		'fb'    => [ 'i-fb',    'Facebook' ],
 		'yt'    => [ 'i-yt',    'YouTube' ],
@@ -187,7 +221,7 @@ function fr_contact_widget(): void {
 	<div class="callme" id="callme">
 		<button class="callme-toggle" type="button" aria-expanded="false" aria-controls="callme-list">
 			<?php echo fr_icon( 'i-phone', 22 ); ?>
-			<span class="sr">Звʼязатися з нами</span>
+			<span class="sr"><?php esc_html_e( 'Звʼязатися з нами', 'freeride' ); ?></span>
 		</button>
 		<div class="callme-list" id="callme-list">
 			<?php foreach ( $c['messengers'] as $m ) :
@@ -211,10 +245,11 @@ function fr_contact_widget(): void {
 /** Логотип. Девіз — опис сайту, редагується в «Налаштування → Загальні». */
 function fr_logo( string $class = 'logo' ): void {
 	printf(
-		'<a class="%s" href="%s"><span><b>%s</b><s>мотошкола</s></span></a>',
+		'<a class="%s" href="%s"><span><b>%s</b><s>%s</s></span></a>',
 		esc_attr( $class ),
 		esc_url( home_url( '/' ) ),
-		esc_html( get_bloginfo( 'name' ) === 'FreeRide — мотошкола' ? 'FreeRide®' : get_bloginfo( 'name' ) )
+		esc_html( get_bloginfo( 'name' ) === 'FreeRide — мотошкола' ? 'FreeRide®' : get_bloginfo( 'name' ) ),
+		esc_html__( 'мотошкола', 'freeride' )
 	);
 }
 
@@ -223,12 +258,12 @@ function fr_breadcrumbs(): void {
 	if ( is_front_page() ) {
 		return;
 	}
-	echo '<nav class="crumbs" aria-label="Навігація сторінками">';
-	echo '<a href="' . esc_url( home_url( '/' ) ) . '">Головна</a><span>›</span>';
+	echo '<nav class="crumbs" aria-label="' . esc_attr__( 'Навігація сторінками', 'freeride' ) . '">';
+	echo '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Головна', 'freeride' ) . '</a><span>›</span>';
 	if ( is_singular( FR_COURSE ) ) {
 		$archive = get_post_type_archive_link( FR_COURSE );
 		if ( $archive ) {
-			echo '<a href="' . esc_url( $archive ) . '">Курси</a><span>›</span>';
+			echo '<a href="' . esc_url( $archive ) . '">' . esc_html__( 'Курси', 'freeride' ) . '</a><span>›</span>';
 		}
 	}
 	echo esc_html( wp_strip_all_tags( get_the_title() ) );

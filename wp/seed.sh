@@ -11,5 +11,10 @@ else
   echo "Не знайдено ні docker compose, ні docker-compose" >&2; exit 1
 fi
 COMPOSE_FILES=${COMPOSE_FILES:-}
-$DC $COMPOSE_FILES cp seed.php cli:/tmp/seed.php
-$DC $COMPOSE_FILES exec -T cli wp --allow-root eval-file /tmp/seed.php
+# Порядок важливий: мови мають існувати до того, як з'являться
+# записи, бо Polylang вимагає мову в кожного з них.
+for f in seed-i18n.php seed.php seed-en.php; do
+  [ -f "$f" ] || continue
+  $DC $COMPOSE_FILES cp "$f" "cli:/tmp/$f"
+  $DC $COMPOSE_FILES exec -T cli wp --allow-root eval-file "/tmp/$f"
+done

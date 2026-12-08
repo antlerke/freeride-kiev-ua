@@ -7,12 +7,12 @@
 declare( strict_types = 1 );
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-$title  = (string) ( $args['title']  ?? 'Звʼяжіться з нами' );
+$title  = (string) ( $args['title']  ?? __( 'Звʼяжіться з нами', 'freeride' ) );
 $intro  = (string) ( $args['intro']  ?? '' );
-$button = (string) ( $args['button'] ?? 'Надіслати запит' );
+$button = (string) ( $args['button'] ?? __( 'Надіслати запит', 'freeride' ) );
 $fixed  = (string) ( $args['topic']  ?? '' );
 $topics = (array)  ( $args['topics'] ?? [] );
-$ok     = (string) ( $args['success'] ?? 'Дякуємо! Передзвонимо найближчим часом.' );
+$ok     = (string) ( $args['success'] ?? __( 'Дякуємо! Передзвонимо найближчим часом.', 'freeride' ) );
 $msg    = isset( $_GET['fr'] ) ? sanitize_key( (string) $_GET['fr'] ) : '';
 ?>
 <div class="fcard" id="form">
@@ -24,9 +24,9 @@ $msg    = isset( $_GET['fr'] ) ? sanitize_key( (string) $_GET['fr'] ) : '';
 	<?php if ( 'ok' === $msg ) : ?>
 		<p class="fnote is-ok" role="status"><?php echo esc_html( $ok ); ?></p>
 	<?php elseif ( 'phone' === $msg ) : ?>
-		<p class="fnote is-err" role="alert">Перевірте номер телефону — без нього ми не зможемо передзвонити.</p>
+		<p class="fnote is-err" role="alert"><?php esc_html_e( 'Перевірте номер телефону — без нього ми не зможемо передзвонити.', 'freeride' ); ?></p>
 	<?php elseif ( 'error' === $msg ) : ?>
-		<p class="fnote is-err" role="alert">Не вдалося надіслати. Спробуйте ще раз або подзвоніть нам.</p>
+		<p class="fnote is-err" role="alert"><?php esc_html_e( 'Не вдалося надіслати. Спробуйте ще раз або подзвоніть нам.', 'freeride' ); ?></p>
 	<?php endif; ?>
 
 	<form class="fform" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -34,7 +34,7 @@ $msg    = isset( $_GET['fr'] ) ? sanitize_key( (string) $_GET['fr'] ) : '';
 		<?php wp_nonce_field( 'fr_lead', 'fr_nonce' ); ?>
 		<?php // Приманка для роботів: людина цього поля не бачить ?>
 		<div class="sr" aria-hidden="true">
-			<label>Не заповнюйте це поле<input type="text" name="fr_website" tabindex="-1" autocomplete="off"></label>
+			<label><?php esc_html_e( 'Не заповнюйте це поле', 'freeride' ); ?><input type="text" name="fr_website" tabindex="-1" autocomplete="off"></label>
 		</div>
 		<?php if ( $fixed ) : ?>
 			<input type="hidden" name="fr_topic" value="<?php echo esc_attr( $fixed ); ?>">
@@ -42,7 +42,7 @@ $msg    = isset( $_GET['fr'] ) ? sanitize_key( (string) $_GET['fr'] ) : '';
 
 		<label class="fld">
 			<span class="fld-ic"><?php echo fr_icon( 'i-people', 19 ); ?></span>
-			<input type="text" name="fr_name" placeholder="Ваше імʼя" autocomplete="name">
+			<input type="text" name="fr_name" placeholder="<?php esc_attr_e( 'Ваше імʼя', 'freeride' ); ?>" autocomplete="name">
 		</label>
 
 		<label class="fld">
@@ -55,7 +55,7 @@ $msg    = isset( $_GET['fr'] ) ? sanitize_key( (string) $_GET['fr'] ) : '';
 			<label class="fld">
 				<span class="fld-ic"><?php echo fr_icon( 'i-moto', 19 ); ?></span>
 				<select name="fr_topic">
-					<option value="">Тема запиту</option>
+					<option value=""><?php esc_html_e( 'Тема запиту', 'freeride' ); ?></option>
 					<?php foreach ( $topics as $t ) : ?>
 						<?php $t = is_array( $t ) ? ( $t['topic'] ?? '' ) : $t; ?>
 						<?php if ( ! $t ) { continue; } ?>
@@ -68,7 +68,7 @@ $msg    = isset( $_GET['fr'] ) ? sanitize_key( (string) $_GET['fr'] ) : '';
 
 		<label class="fld fld-area">
 			<span class="fld-ic"><?php echo fr_icon( 'i-quote', 19 ); ?></span>
-			<textarea name="fr_message" rows="3" placeholder="Ваше повідомлення (за бажанням)"></textarea>
+			<textarea name="fr_message" rows="3" placeholder="<?php esc_attr_e( 'Ваше повідомлення (за бажанням)', 'freeride' ); ?>"></textarea>
 		</label>
 
 		<button class="btn btn-go btn-xl fform-go" type="submit">

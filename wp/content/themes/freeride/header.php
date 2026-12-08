@@ -11,7 +11,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <?php fr_sprite(); ?>
-<a class="sr" href="#main">До основного вмісту</a>
+<a class="sr" href="#main"><?php esc_html_e( 'До основного вмісту', 'freeride' ); ?></a>
 
 <header class="bar">
   <div class="bar-in">
@@ -34,11 +34,11 @@
       ] );
       ?>
       <a class="btn btn-go hdr-cta" style="font-size: 15px; padding: 13px 20px" href="<?php echo esc_url( fr_booking_url() ); ?>">
-        <?php echo fr_icon( 'i-cal', 19 ); ?>Запис на урок</a>
+        <?php echo fr_icon( 'i-cal', 19 ); ?><?php esc_html_e( 'Запис на урок', 'freeride' ); ?></a>
     </div>
     <?php fr_lang_switcher(); ?>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
-      <span class="sr">Меню</span>
+      <span class="sr"><?php esc_html_e( 'Меню', 'freeride' ); ?></span>
       <span class="burger-box" aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
   </div>

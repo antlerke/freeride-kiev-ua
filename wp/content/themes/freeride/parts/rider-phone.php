@@ -12,7 +12,7 @@ declare( strict_types = 1 );
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 ?>
 <div class="phone">
-  <div class="phone-body" role="img" aria-label="Екран застосунку Rider Card: прогрес 128 зі 150 балів, 85 відсотків">
+  <div class="phone-body" role="img" aria-label="<?php esc_attr_e( 'Екран застосунку Rider Card: прогрес 128 зі 150 балів, 85 відсотків', 'freeride' ); ?>">
     <span class="phone-btn phone-btn-a" aria-hidden="true"></span>
     <span class="phone-btn phone-btn-b" aria-hidden="true"></span>
     <span class="phone-btn phone-btn-c" aria-hidden="true"></span>
@@ -38,12 +38,12 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
           <circle cx="75" cy="75" r="60" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="11"/>
           <circle cx="75" cy="75" r="60" fill="none" stroke="#69BE28" stroke-width="11" stroke-linecap="round"
                   stroke-dasharray="377" stroke-dashoffset="56.6" transform="rotate(-90 75 75)"/>
-          <text x="75" y="62" text-anchor="middle" fill="#D8DADB" font-size="13" font-family="Manrope, sans-serif">Прогрес</text>
+          <text x="75" y="62" text-anchor="middle" fill="#D8DADB" font-size="13" font-family="Manrope, sans-serif"><?php esc_html_e( 'Прогрес', 'freeride' ); ?></text>
           <text x="75" y="88" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-style="italic" font-family="Montserrat, sans-serif">128 / 150</text>
-          <text x="75" y="106" text-anchor="middle" fill="#D8DADB" font-size="13" font-family="Manrope, sans-serif">балів</text>
+          <text x="75" y="106" text-anchor="middle" fill="#D8DADB" font-size="13" font-family="Manrope, sans-serif"><?php esc_html_e( 'балів', 'freeride' ); ?></text>
           <text x="75" y="124" text-anchor="middle" fill="#69BE28" font-size="15" font-weight="700" font-family="Manrope, sans-serif">85%</text>
         </svg>
-        <span class="phone-hint">Наступна ціль: міський рух</span>
+        <span class="phone-hint"><?php esc_html_e( 'Наступна ціль: міський рух', 'freeride' ); ?></span>
       </div>
       <div class="phone-home" aria-hidden="true"></div>
     </div>
