@@ -424,4 +424,68 @@ if ( class_exists( 'PLL_MO' ) ) {
 	}
 }
 
+// ── Меню ────────────────────────────────────────────────────────────
+// Polylang тримає по меню на мову й запамʼятовує, яке з них стоїть
+// у якій позиції теми: nav_menus[тема][позиція][мова].
+$archive_en = trailingslashit( pll_home_url( 'en' ) ) . 'motocourses/';
+
+$menus_en = [
+	'primary' => [
+		'name'  => 'Main menu',
+		'items' => [
+			[ 'Training',    $archive_en ],
+			[ 'Calculator',  get_permalink( $en_pages['kalkulyator'] ) ],
+			[ 'Reviews',     get_permalink( $en_pages['otzyvy'] ) ],
+			[ 'About us',    get_permalink( $en_pages['pro-nas'] ) ],
+			[ 'Gallery',     get_permalink( $en_pages['galereya'] ) ],
+			[ 'Contact',     get_permalink( $en_pages['kontakty'] ) ],
+		],
+	],
+	'footer' => [
+		'name'  => 'Footer menu',
+		'items' => [
+			[ 'All courses and prices', $archive_en ],
+			[ 'Course calculator',      get_permalink( $en_pages['kalkulyator'] ) ],
+			[ 'Reviews',                get_permalink( $en_pages['otzyvy'] ) ],
+			[ 'Team',                   get_permalink( $en_pages['komanda'] ) ],
+			[ 'Gift certificate',       get_permalink( $en_pages['sertifikat'] ) ],
+			[ 'Choosing a motorcycle',  get_permalink( $en_pages['podbor-motoczikla'] ) ],
+		],
+	],
+];
+
+$theme   = get_option( 'stylesheet' );
+$o       = PLL()->options;
+$nav     = (array) $o['nav_menus'];
+$uk_locs = (array) get_theme_mod( 'nav_menu_locations', [] );
+
+foreach ( $menus_en as $loc => $m ) {
+	$menu = wp_get_nav_menu_object( $m['name'] );
+	if ( ! $menu ) {
+		$menu_id = (int) wp_create_nav_menu( $m['name'] );
+	} else {
+		$menu_id = (int) $menu->term_id;
+		foreach ( wp_get_nav_menu_items( $menu_id ) ?: [] as $it ) {
+			wp_delete_post( $it->ID, true );
+		}
+	}
+	pll_set_term_language( $menu_id, 'en' );
+
+	foreach ( $m['items'] as $i => [ $title, $url ] ) {
+		wp_update_nav_menu_item( $menu_id, 0, [
+			'menu-item-title'    => $title,
+			'menu-item-url'      => $url,
+			'menu-item-status'   => 'publish',
+			'menu-item-position' => $i + 1,
+		] );
+	}
+
+	$nav[ $theme ][ $loc ]['uk'] = (int) ( $uk_locs[ $loc ] ?? 0 );
+	$nav[ $theme ][ $loc ]['en'] = $menu_id;
+	WP_CLI::log( sprintf( '  меню %-12s → %s', $loc, $m['name'] ) );
+}
+
+$o['nav_menus'] = $nav;
+$o->save();
+
 WP_CLI::success( 'Англійські сторінки створено.' );

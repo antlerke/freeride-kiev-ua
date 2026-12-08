@@ -904,6 +904,12 @@ foreach ( [ 'primary' => 'Головне меню', 'footer' => 'Підвал' ]
 	$locations = get_theme_mod( 'nav_menu_locations', [] );
 	$locations[ $loc ] = $menu_id;
 	set_theme_mod( 'nav_menu_locations', $locations );
+
+	// Меню теж має мову: без неї Polylang вважає його нічийним і
+	// показує українські пункти на англійській сторінці.
+	if ( function_exists( 'pll_set_term_language' ) ) {
+		pll_set_term_language( $menu_id, 'uk' );
+	}
 }
 
 delete_transient( 'fr_pricing_payload' );
