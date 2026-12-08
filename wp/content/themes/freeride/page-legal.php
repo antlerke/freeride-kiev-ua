@@ -36,8 +36,15 @@ while ( have_posts() ) :
 		<h1><span class="slash"><i></i><i></i></span><?php the_title(); ?></h1>
 		<div class="legal-meta">
 			<?php if ( $updated ) : ?>
-				<?php // Українська локаль віддає місяць із великої — у середині речення це помилка
-				$d = mb_strtolower( (string) wp_date( 'j F Y', strtotime( (string) $updated ) ), 'UTF-8' ); ?>
+				<?php
+				// Українська локаль віддає місяць із великої — у середині
+				// речення це помилка. Англійською, навпаки, велика літера
+				// в назві місяця обовʼязкова, тож чіпаємо лише українську.
+				$d = (string) wp_date( 'j F Y', strtotime( (string) $updated ) );
+				if ( function_exists( 'fr_is_uk' ) && fr_is_uk() ) {
+					$d = mb_strtolower( $d, 'UTF-8' );
+				}
+				?>
 				<span><?php echo fr_icon( 'i-clock', 18 ); ?><?php
 				/* translators: %s — дата оновлення документа. */
 				printf( esc_html__( 'Оновлено %s', 'freeride' ), esc_html( $d ) );

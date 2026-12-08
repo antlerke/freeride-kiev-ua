@@ -13,6 +13,11 @@ fi
 COMPOSE_FILES=${COMPOSE_FILES:-}
 # Порядок важливий: мови мають існувати до того, як з'являться
 # записи, бо Polylang вимагає мову в кожного з них.
+# Юридичні тексти лежать окремими файлами — їх читають обидва сіди.
+if [ -d legal ]; then
+  $DC $COMPOSE_FILES cp legal "cli:/tmp/legal"
+fi
+
 for f in seed-i18n.php seed.php seed-en.php; do
   [ -f "$f" ] || continue
   $DC $COMPOSE_FILES cp "$f" "cli:/tmp/$f"

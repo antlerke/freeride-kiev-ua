@@ -39,15 +39,19 @@ function fr_seed_post( string $type, string $slug, array $data ): int {
 		}
 	}
 	$base = [
-		'post_type'    => $type,
-		'post_name'    => $slug,
-		'post_status'  => 'publish',
-		'post_content' => '',
+		'post_type'   => $type,
+		'post_name'   => $slug,
+		'post_status' => 'publish',
 	];
 	if ( $found ) {
 		$base['ID'] = $found[0]->ID;
 		$id = wp_update_post( array_merge( $base, $data ), true );
 	} else {
+		// Порожній вміст лише в нового запису: майже всі сторінки
+		// малюються з полів ACF. У старого не чіпаємо — на
+		// юридичних сторінках текст живе саме у вмісті, і сід
+		// затирав би кожним прогоном те, що правив юрист.
+		$base['post_content'] = '';
 		$id = wp_insert_post( array_merge( $base, $data ), true );
 	}
 	if ( is_wp_error( $id ) ) {
@@ -637,32 +641,57 @@ update_field( 'proof_text',  'клієнтів приходять за реко�
 update_field( 'field_fr_pk_ftxt',  'Розкажіть, який мотоцикл шукаєте й на яку суму — передзвонимо й обговоримо.', $pk );
 
 // ── Політика конфіденційності ───────────────────────────────────────
-// Текст-риба. Справжній напишемо окремо: стара сторінка — чужий шаблон
-// зі згадками liftmarketing і justclick.ru, її зміст брати не можна.
-$pl = $page_ids['polityka-konfidencijnosti'];
-$fish = '';
-$sections = [
-	'Які дані ми збираємо',
-	'Навіщо нам ці дані',
-	'Кому ми їх передаємо',
-	'Скільки ми їх зберігаємо',
-	'Файли cookie та аналітика',
-	'Ваші права',
-	'Як із нами звʼязатися',
-];
-foreach ( $sections as $h ) {
-	$fish .= '<h2>' . $h . '</h2>' . "\n";
-	$fish .= '<p><em>Текст цього розділу ще не написано.</em> Тут буде опис того, '
-		. 'як сайт мотошколи насправді працює з персональними даними: форма заявки, '
-		. 'запис через Appointer, кукі та аналітика. Заповнюється перед запуском.</p>' . "\n";
+// Текст описує те, що сайт справді робить: які поля є у формах, куди
+// йдуть заявки, які лічильники стоять. Зі старої сторінки брати було
+// нічого — там чужий шаблон зі згадками liftmarketing і justclick.ru.
+//
+// Дата оновлення стоїть у коді, а не береться з годинника: інакше
+// кожен деплой обіцяв би читачеві свіжу редакцію документа, у якому
+// нічого не змінилося.
+const FR_LEGAL_UPDATED = '2026-12-08';
+
+/**
+ * Кладе юридичний текст на сторінку — і більше його не чіпає.
+ *
+ * Політику правитиме юрист, а не ми, і правитиме в адмінці. Тому сід
+ * запамʼятовує відбиток того, що поклав; наступного разу він порівнює
+ * його з тим, що на сторінці зараз. Відрізняється — хтось редагував,
+ * і переписувати чужу роботу ми не маємо права.
+ *
+ * Щоб викотити нову редакцію з репозиторію після правок в адмінці,
+ * треба прибрати в сторінки поле `_fr_legal_seed`.
+ */
+if ( ! function_exists( 'fr_seed_legal' ) ) :
+function fr_seed_legal( int $pid, string $file, string $updated ): string {
+	if ( ! $pid ) {
+		return 'сторінки немає';
+	}
+	if ( ! is_readable( $file ) ) {
+		return 'немає файлу ' . basename( $file );
+	}
+	$html = trim( (string) file_get_contents( $file ) );
+	$was  = (string) get_post_meta( $pid, '_fr_legal_seed', true );
+	$now  = md5( (string) get_post_field( 'post_content', $pid ) );
+
+	if ( '' !== $was && $was !== $now ) {
+		return 'редагували в адмінці, не чіпаю';
+	}
+	if ( md5( $html ) === $now ) {
+		return 'без змін';
+	}
+
+	wp_update_post( [ 'ID' => $pid, 'post_content' => $html ] );
+	update_post_meta( $pid, '_fr_legal_seed', md5( (string) get_post_field( 'post_content', $pid ) ) );
+	update_field( 'updated', $updated, $pid );
+	update_field( 'show_toc', 1, $pid );
+
+	return 'оновлено';
 }
-wp_update_post( [
-	'ID'           => $pl,
-	'post_content' => $fish,
-	'post_excerpt' => '',
-] );
-update_field( 'updated', wp_date( 'Y-m-d' ), $pl );
-update_field( 'show_toc', 1, $pl );
+endif;
+
+$pl = $page_ids['polityka-konfidencijnosti'];
+wp_update_post( [ 'ID' => $pl, 'post_excerpt' => '' ] );
+WP_CLI::log( '  політика (uk): ' . fr_seed_legal( $pl, '/tmp/legal/privacy-uk.html', FR_LEGAL_UPDATED ) );
 
 // ── Відгуки ─────────────────────────────────────────────────────────
 // Відгуків у базі навмисно немає. Ті, що стояли тут, були написані

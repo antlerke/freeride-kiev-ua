@@ -48,16 +48,19 @@ function fr_en_twin( string $type, string $uk_slug, string $en_slug, array $data
 	] );
 
 	$base = [
-		'post_type'    => $type,
-		'post_name'    => $en_slug,
-		'post_status'  => get_post_status( $uk_id ),
-		'menu_order'   => (int) get_post_field( 'menu_order', $uk_id ),
-		'post_content' => '',
+		'post_type'   => $type,
+		'post_name'   => $en_slug,
+		'post_status' => get_post_status( $uk_id ),
+		'menu_order'  => (int) get_post_field( 'menu_order', $uk_id ),
 	];
 	if ( $found ) {
 		$base['ID'] = (int) $found[0]->ID;
 		$en_id = wp_update_post( array_merge( $base, $data ), true );
 	} else {
+		// Вміст порожній лише в нового двійника: сторінки малюються
+		// з полів. У старого не чіпаємо — інакше кожен прогін
+		// стирав би текст політики конфіденційності.
+		$base['post_content'] = '';
 		$en_id = wp_insert_post( array_merge( $base, $data ), true );
 	}
 	if ( is_wp_error( $en_id ) ) {
@@ -697,27 +700,56 @@ if ( is_array( $press_uk ) ) {
 }
 
 // Політика конфіденційності ──────────────────────────────────────────
-// Текст-риба, як і українською: справжній документ замовник ще не
-// давав. Заголовки перекладені, щоб зміст збоку був англійським.
-$pl = $en_pages['polityka-konfidencijnosti'];
-$fish = '';
-foreach ( [
-	'What data we collect',
-	'Why we need it',
-	'Who we pass it to',
-	'How long we keep it',
-	'Cookies and analytics',
-	'Your rights',
-	'How to contact us',
-] as $h ) {
-	$fish .= '<h2>' . $h . '</h2>' . "\n";
-	$fish .= '<p><em>This section has not been written yet.</em> It will describe how '
-		. 'the motorcycle school\'s site actually handles personal data: the enquiry form, '
-		. 'booking through Appointer, cookies and analytics. To be filled in before launch.</p>' . "\n";
+// Повноцінний переклад, а не переказ: документ однаково зобовʼязує
+// школу обома мовами, тож розходження в ньому — це не стилістика,
+// а дві різні обіцянки.
+
+/**
+ * Кладе юридичний текст на сторінку — і більше його не чіпає.
+ *
+ * Політику правитиме юрист, а не ми, і правитиме в адмінці. Тому сід
+ * запамʼятовує відбиток того, що поклав; наступного разу він порівнює
+ * його з тим, що на сторінці зараз. Відрізняється — хтось редагував,
+ * і переписувати чужу роботу ми не маємо права.
+ *
+ * Щоб викотити нову редакцію з репозиторію після правок в адмінці,
+ * треба прибрати в сторінки поле `_fr_legal_seed`.
+ */
+if ( ! function_exists( 'fr_seed_legal' ) ) :
+function fr_seed_legal( int $pid, string $file, string $updated ): string {
+	if ( ! $pid ) {
+		return 'сторінки немає';
+	}
+	if ( ! is_readable( $file ) ) {
+		return 'немає файлу ' . basename( $file );
+	}
+	$html = trim( (string) file_get_contents( $file ) );
+	$was  = (string) get_post_meta( $pid, '_fr_legal_seed', true );
+	$now  = md5( (string) get_post_field( 'post_content', $pid ) );
+
+	if ( '' !== $was && $was !== $now ) {
+		return 'редагували в адмінці, не чіпаю';
+	}
+	if ( md5( $html ) === $now ) {
+		return 'без змін';
+	}
+
+	wp_update_post( [ 'ID' => $pid, 'post_content' => $html ] );
+	update_post_meta( $pid, '_fr_legal_seed', md5( (string) get_post_field( 'post_content', $pid ) ) );
+	update_field( 'updated', $updated, $pid );
+	update_field( 'show_toc', 1, $pid );
+
+	return 'оновлено';
 }
-wp_update_post( [ 'ID' => $pl, 'post_content' => $fish ] );
-update_field( 'updated',  (string) get_field( 'updated', get_page_by_path( 'polityka-konfidencijnosti' )->ID, false ), $pl );
-update_field( 'show_toc', 1, $pl );
+endif;
+
+$pl = $en_pages['polityka-konfidencijnosti'];
+$uk_pl = (int) get_page_by_path( 'polityka-konfidencijnosti' )->ID;
+WP_CLI::log( '  політика (en): ' . fr_seed_legal(
+	$pl,
+	'/tmp/legal/privacy-en.html',
+	(string) get_field( 'updated', $uk_pl, false )
+) );
 
 WP_CLI::log( '  тексти сторінок: 8' );
 
