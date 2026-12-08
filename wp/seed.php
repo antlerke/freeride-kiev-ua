@@ -380,9 +380,11 @@ update_field( 'form_topics', array_map(
 	[ 'Обрати курс', 'Пробний урок', 'Подарунковий сертифікат', 'Підбір мотоцикла', 'Інше питання' ]
 ), $kc );
 update_field( 'book_title',  'Найпростіший спосіб — забронювати час онлайн', $kc );
-update_field( 'book_text',   'Оберіть зручну дату, курс і одразу оплатіть заняття в системі Appointer.', $kc );
+update_field( 'book_text',   'Оберіть вільну годину, курс і інструктора. Передоплати немає — оплата на місці.', $kc );
 update_field( 'book_button', 'Записатися на заняття', $kc );
-update_field( 'book_url',    'https://get.appointer.ua/', $kc );
+// Порожньо: кнопка веде на власну сторінку запису (fr_booking_url()).
+// Раніше тут був зовнішній кабінет Appointer — його треба затерти.
+update_field( 'field_fr_cp_burl', '', $kc );
 update_field( 'benefits', [
 	[ 'icon' => 'i-pin',    'title' => 'Два майданчики', 'text' => 'літній і зимовий' ],
 	[ 'icon' => 'i-moto',   'title' => 'Парковка',       'text' => 'для авто і мотоциклів' ],

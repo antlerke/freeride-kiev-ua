@@ -51,7 +51,7 @@ add_action( 'acf/init', static function (): void {
 			[ 'key' => 'field_fr_cp_btitle', 'name' => 'book_title', 'label' => 'Заголовок', 'type' => 'text', 'default_value' => 'Найпростіший спосіб — забронювати час онлайн' ],
 			[ 'key' => 'field_fr_cp_btext',  'name' => 'book_text',  'label' => 'Текст', 'type' => 'textarea', 'rows' => 2, 'new_lines' => '' ],
 			[ 'key' => 'field_fr_cp_bbtn',   'name' => 'book_button','label' => 'Кнопка', 'type' => 'text', 'default_value' => 'Записатися на заняття', 'wrapper' => [ 'width' => 40 ] ],
-			[ 'key' => 'field_fr_cp_burl',   'name' => 'book_url',   'label' => 'Посилання на запис', 'type' => 'url', 'wrapper' => [ 'width' => 60 ] ],
+			[ 'key' => 'field_fr_cp_burl',   'name' => 'book_url',   'label' => 'Посилання на запис', 'type' => 'url', 'instructions' => 'Порожньо — кнопка веде на сторінку «Запис на заняття». Заповніть, лише якщо треба відправити кудись інде.', 'wrapper' => [ 'width' => 60 ] ],
 			[ 'key' => 'field_fr_cp_bimg',   'name' => 'book_image', 'label' => 'Зображення', 'type' => 'image', 'return_format' => 'id' ],
 
 			[ 'key' => 'field_fr_cp_tab4', 'label' => 'Смуга переваг', 'type' => 'tab' ],

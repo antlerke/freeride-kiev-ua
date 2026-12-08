@@ -212,7 +212,13 @@ while ( have_posts() ) :
 			] );
 			?>
 
-			<?php if ( $bu = get_field( 'book_url', $pid ) ) : ?>
+			<?php
+			// Порожнє поле — ведемо на власну сторінку запису, а не
+			// в зовнішній кабінет Appointer. Заповнене — працює як
+			// ручне перевизначення.
+			$bu = (string) ( get_field( 'book_url', $pid ) ?: fr_booking_url() );
+			if ( $bu ) :
+				?>
 				<div class="bookcard">
 					<div class="bookcard-txt">
 						<?php echo fr_icon( 'i-cal', 28, 'bookcard-ic' ); ?>
