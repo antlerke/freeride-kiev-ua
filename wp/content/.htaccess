@@ -1,0 +1,32 @@
+# Скільки браузерові тримати в себе те, що лежить у wp-content.
+#
+# Без цього сервер не каже нічого, і браузер щоразу перепитує, чи файл
+# не змінився. На першому відкритті це нічого не коштує, на другому —
+# зайвий обмін з сервером на кожну картинку, кожен стиль і кожен шрифт.
+#
+# Чому різні строки. Стилі й скрипти тема просить із міткою ?ver=,
+# у якій записано час зміни файлу: правка в CSS міняє адресу, і
+# старого ніхто не побачить. Завантажені картинки WordPress кладе під
+# новим імʼям. Таким можна дати рік спокійно.
+#
+# Шрифтам — місяць. Їхні імена сталі (manrope.woff2), тож після
+# перезбірки через wp/tools/build-fonts.py адреса не міняється, і
+# той, хто вже був на сайті, певний час бачитиме старий файл. Нічого
+# не ламається — хіба що новий символ, доданий у набір, намалюється
+# системним шрифтом, — але тримати такий хвіст рік було б задовго.
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  ExpiresByType text/css                "access plus 1 year"
+  ExpiresByType application/javascript  "access plus 1 year"
+  ExpiresByType text/javascript         "access plus 1 year"
+
+  ExpiresByType image/jpeg              "access plus 1 year"
+  ExpiresByType image/png               "access plus 1 year"
+  ExpiresByType image/webp              "access plus 1 year"
+  ExpiresByType image/avif              "access plus 1 year"
+  ExpiresByType image/svg+xml           "access plus 1 year"
+  ExpiresByType image/x-icon            "access plus 1 year"
+
+  ExpiresByType font/woff2              "access plus 1 month"
+</IfModule>

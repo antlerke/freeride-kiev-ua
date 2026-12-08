@@ -68,6 +68,8 @@ services:
       - ./content/themes/freeride:/var/www/html/wp-content/themes/freeride
       - ./content/plugins/freeride-core:/var/www/html/wp-content/plugins/freeride-core
       - ./content/uploads:/var/www/html/wp-content/uploads
+      # Строки кешування для всього, що лежить у wp-content.
+      - ./content/.htaccess:/var/www/html/wp-content/.htaccess
 
   cli:
     image: wordpress:cli-php8.3
@@ -93,6 +95,8 @@ services:
       - ./content/themes/freeride:/var/www/html/wp-content/themes/freeride
       - ./content/plugins/freeride-core:/var/www/html/wp-content/plugins/freeride-core
       - ./content/uploads:/var/www/html/wp-content/uploads
+      # Строки кешування для всього, що лежить у wp-content.
+      - ./content/.htaccess:/var/www/html/wp-content/.htaccess
     entrypoint: ["tail", "-f", "/dev/null"]
 
 volumes:
