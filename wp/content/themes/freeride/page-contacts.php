@@ -32,8 +32,24 @@ while ( have_posts() ) :
 	</section>
 
 	<!-- Швидкі контакти: один клік, без форми -->
+	<?php
+	// Кожен канал — окреме посилання. Доти картка була одна на всіх
+	// і вела в перший канал зі списку: людина тиснула на значок
+	// Telegram, а відкривався WhatsApp. Пошта тут же, поруч із
+	// месенджерами: окрема картка під неї забирала чверть ряду, щоб
+	// показати адресу, яку однаково видно в підвалі. Канали беремо
+	// з «Контакти сайту», тож додати ще один можна з адмінки.
+	$chat = array_values( array_filter(
+		$c['messengers'],
+		static fn( $m ) => in_array( $m['kind'] ?? '', [ 'viber', 'wa', 'tg', 'mail' ], true ) && ! empty( $m['url'] )
+	) );
+	$has_mail = (bool) array_filter( $chat, static fn( $m ) => 'mail' === $m['kind'] );
+
+	// Карток у ряду буває різна кількість — колонок рівно стільки ж.
+	$qn = (int) (bool) $c['phone'] + (int) (bool) $chat + (int) (bool) $c['hours'];
+	?>
 	<section class="wrap" style="padding: 0 24px 40px">
-		<div class="qcon" data-rev-group="up">
+		<div class="qcon n-<?php echo (int) max( 1, $qn ); ?>" data-rev-group="up">
 			<?php if ( $c['phone'] ) : ?>
 				<a class="qcon-card" href="tel:<?php echo esc_attr( $c['phone_raw'] ?: $c['phone'] ); ?>">
 					<span class="qcon-ic"><?php echo fr_icon( 'i-phone', 21 ); ?></span>
@@ -42,42 +58,28 @@ while ( have_posts() ) :
 				</a>
 			<?php endif; ?>
 
-			<?php
-			// Кожен месенджер — окреме посилання. Доти картка була одна на
-			// всіх і вела в перший канал зі списку: людина тиснула на
-			// значок Telegram, а відкривався WhatsApp. Канали беремо з
-			// «Контакти сайту», тож додати четвертий можна з адмінки.
-			$chat = array_values( array_filter(
-				$c['messengers'],
-				static fn( $m ) => in_array( $m['kind'] ?? '', [ 'viber', 'wa', 'tg' ], true ) && ! empty( $m['url'] )
-			) );
-			if ( $chat ) :
-				?>
+			<?php if ( $chat ) : ?>
 				<div class="qcon-card is-chat">
 					<span class="qcon-txt">
-						<s>Месенджери</s>
+						<s><?php echo $has_mail ? 'Месенджери і пошта' : 'Месенджери'; ?></s>
 						<b>Написати зараз</b>
 					</span>
 					<span class="qcon-chans">
-						<?php foreach ( $chat as $m ) : ?>
+						<?php foreach ( $chat as $m ) :
+							// Для пошти підказкою ставимо саму адресу: окремої
+							// картки з нею більше немає, а людина часом хоче
+							// не натиснути, а скопіювати.
+							$tip = 'mail' === $m['kind'] && $c['email'] ? $c['email'] : $labels[ $m['kind'] ][1];
+							?>
 							<a class="qcon-chan ch-<?php echo esc_attr( $m['kind'] ); ?>"
-							   href="<?php echo esc_url( $m['url'] ); ?>" target="_blank" rel="noopener"
+							   href="<?php echo esc_url( $m['url'] ); ?>"<?php echo str_starts_with( $m['url'], 'http' ) ? ' target="_blank" rel="noopener"' : ''; ?>
 							   aria-label="<?php echo esc_attr( $labels[ $m['kind'] ][1] ); ?>"
-							   title="<?php echo esc_attr( $labels[ $m['kind'] ][1] ); ?>">
+							   title="<?php echo esc_attr( $tip ); ?>">
 								<?php echo fr_icon( $labels[ $m['kind'] ][0], 21 ); ?>
 							</a>
 						<?php endforeach; ?>
 					</span>
 				</div>
-			<?php endif; ?>
-
-			<?php if ( $c['email'] ) : ?>
-				<?php // `is-mail` розкладає картку інакше — див. contacts.css. ?>
-				<a class="qcon-card is-mail" href="mailto:<?php echo esc_attr( $c['email'] ); ?>">
-					<span class="qcon-ic"><?php echo fr_icon( 'i-mail', 21 ); ?></span>
-					<span class="qcon-txt"><s>E-mail</s><b><?php echo esc_html( $c['email'] ); ?></b></span>
-					<?php echo fr_icon( 'i-chev', 17, 'qcon-go' ); ?>
-				</a>
 			<?php endif; ?>
 
 			<?php if ( $c['hours'] ) : ?>

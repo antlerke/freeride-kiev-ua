@@ -286,7 +286,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); ou
 .callme-list a, .callme-toggle {
   width: 46px; height: 46px; border-radius: 50%; flex: none;
   display: grid; place-items: center; position: relative;
-  background: var(--ground); color: var(--ink);
+  background: var(--ground); color: var(--ch, var(--ink));
   border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(30,31,28,.15);
   text-decoration: none; cursor: pointer; padding: 0;
 }
@@ -299,9 +299,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); ou
    Пошта й телефон кольору не мають навмисно — вони не бренди.
    Перша кнопка рейки лишається зеленою: правило нижче має вищу
    вагу й перекриває колір каналу. */
-.ch-viber { color: #7360F2; }
-.ch-wa    { color: #189D4A; }
-.ch-tg    { color: #2590C6; }
+.ch-viber { --ch: #7360F2; }
+.ch-wa    { --ch: #189D4A; }
+.ch-tg    { --ch: #2590C6; }
+/* Пошта й телефон — не бренди, їм лишається звичайний колір тексту.
+   Задаємо явно: без цього кружечок пошти взяв би типовий зелений
+   колір посилань теми й став би схожий на WhatsApp.
+   Колір їде змінною, а не `color`, навмисно: інакше правило каналу
+   довелося б повторювати під кожну рейку з власною специфічністю. */
+.ch-mail, .ch-phone { --ch: var(--ink); }
 
 /* Перша кнопка — телефон — зелена: головна дія рейки */
 .callme-list a:first-child, .callme-toggle {
