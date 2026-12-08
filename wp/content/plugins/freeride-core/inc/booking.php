@@ -324,7 +324,7 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 	$pid   = (int) $req->get_param( 'service' );
 
 	if ( '' === $phone ) {
-		return fr_booking_err( 'phone', 'Перевірте номер: потрібен український, у вигляді 067 123 45 67.' );
+		return fr_booking_err( 'phone', 'Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567.' );
 	}
 	if ( mb_strlen( $name ) > 60 || mb_strlen( $note ) > 500 ) {
 		return fr_booking_err( 'long', 'Задовге поле.' );

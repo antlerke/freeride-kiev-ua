@@ -101,7 +101,8 @@ $c     = function_exists( 'fr_contacts' ) ? fr_contacts() : [ 'phone' => '', 'ph
 
 			<label class="fld">
 				<span class="fld-ic"><?php echo fr_icon( 'i-phone', 19 ); ?></span>
-				<input type="tel" name="phone" placeholder="+38 (067) 123 45 67" autocomplete="tel" required>
+				<?php // Підказка з кодом країни: номер приймаємо будь-який, не лише український. ?>
+				<input type="tel" name="phone" placeholder="+380 67 123 45 67" autocomplete="tel" inputmode="tel" required>
 			</label>
 
 			<label class="fld fld-area">

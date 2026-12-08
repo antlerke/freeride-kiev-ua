@@ -415,7 +415,7 @@
     var phone = form.querySelector('[name="phone"]').value.trim();
 
     if (phone.replace(/\D/g, '').length < 9) {
-      errBox.textContent = 'Перевірте номер: потрібен український, у вигляді 067 123 45 67.';
+      errBox.textContent = 'Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567.';
       return show(errBox, true);
     }
 

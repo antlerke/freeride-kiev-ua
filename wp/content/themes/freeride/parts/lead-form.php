@@ -47,7 +47,8 @@ $msg    = isset( $_GET['fr'] ) ? sanitize_key( (string) $_GET['fr'] ) : '';
 
 		<label class="fld">
 			<span class="fld-ic"><?php echo fr_icon( 'i-phone', 19 ); ?></span>
-			<input type="tel" name="fr_phone" placeholder="+38 (___) ___ __ __" required autocomplete="tel">
+			<?php // Підказка з кодом країни: номер приймаємо будь-який, не лише український. ?>
+			<input type="tel" name="fr_phone" placeholder="+380 67 123 45 67" required autocomplete="tel" inputmode="tel">
 		</label>
 
 		<?php if ( ! $fixed && $topics ) : ?>
