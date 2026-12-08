@@ -49,3 +49,39 @@
   if (mq.addEventListener) mq.addEventListener('change', sync);
   else if (mq.addListener) mq.addListener(sync);
 })();
+
+/* Телефон на сторінці контактів.
+
+   На телефоні посилання tel: відкриває набір — там усе гаразд. На
+   компʼютері воно не робить нічого видимого, і картка зі стрілкою
+   виглядає зламаною: натиснув — і тиша. Тому там, де є миша,
+   перехоплюємо клік і кладемо номер у буфер: саме це з ним і хочуть
+   зробити, щоб набрати з телефона чи переслати.
+
+   Нічого не вийшло — лишаємо tel: як було: гірше точно не стане. */
+(function () {
+  'use strict';
+
+  var card = document.querySelector('.qcon-card.is-tel');
+  if (!card) return;
+
+  var hint = card.querySelector('.qcon-copy');
+  if (!hint || !navigator.clipboard) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+  var idle = hint.textContent;
+  var timer = null;
+
+  card.addEventListener('click', function (e) {
+    e.preventDefault();
+    navigator.clipboard.writeText(card.getAttribute('href').replace(/^tel:/, '')).then(function () {
+      card.classList.add('is-done');
+      hint.textContent = 'Скопійовано';
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        card.classList.remove('is-done');
+        hint.textContent = idle;
+      }, 2000);
+    });
+  });
+})();

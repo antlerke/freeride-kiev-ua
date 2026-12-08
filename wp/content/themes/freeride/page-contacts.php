@@ -51,10 +51,16 @@ while ( have_posts() ) :
 	<section class="wrap" style="padding: 0 24px 40px">
 		<div class="qcon n-<?php echo (int) max( 1, $qn ); ?>" data-rev-group="up">
 			<?php if ( $c['phone'] ) : ?>
-				<a class="qcon-card" href="tel:<?php echo esc_attr( $c['phone_raw'] ?: $c['phone'] ); ?>">
+				<?php
+				// Шеврона тут більше немає: він обіцяв перехід, якого
+				// не відбувається. На телефоні tel: відкриває набір, а
+				// на компʼютері не робить нічого — там замість стрілки
+				// стоїть «Скопіювати», і клік справді копіює номер.
+				?>
+				<a class="qcon-card is-tel" href="tel:<?php echo esc_attr( $c['phone_raw'] ?: $c['phone'] ); ?>">
 					<span class="qcon-ic"><?php echo fr_icon( 'i-phone', 21 ); ?></span>
 					<span class="qcon-txt"><s>Телефон</s><b><?php echo esc_html( $c['phone'] ); ?></b></span>
-					<?php echo fr_icon( 'i-chev', 17, 'qcon-go' ); ?>
+					<span class="qcon-copy" aria-live="polite">Скопіювати</span>
 				</a>
 			<?php endif; ?>
 

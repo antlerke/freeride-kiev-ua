@@ -40,6 +40,17 @@
 .qcon-txt b { display: block; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 /* У спрайті шеврон дивиться вниз — тут він потрібен уперед */
 .qcon-go { flex: none; color: var(--ink-3); transform: rotate(-90deg); }
+/* Підказка на картці телефона. Її видно лише там, де є миша: на
+   телефоні tel: відкриває набір і копіювати нема чого, а на
+   компʼютері посилання веде в нікуди — тому там клік копіює номер.
+   display:none ховає підказку й від зчитувачів екрана, тож на
+   сенсорному пристрої посилання лишається просто номером. */
+.qcon-copy { display: none; flex: none; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+@media (hover: hover) and (pointer: fine) {
+  .qcon-copy { display: block; }
+  .is-tel:hover .qcon-copy { color: var(--accent-ink); }
+}
+.is-tel.is-done .qcon-copy { color: var(--accent-ink); }
 .qcon-card.is-static { cursor: default; }
 
 /* ── Локація ───────────────────────────────────────────────── */
