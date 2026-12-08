@@ -28,6 +28,7 @@ $c     = function_exists( 'fr_contacts' ) ? fr_contacts() : [ 'phone' => '', 'ph
 	data-slots="<?php echo esc_url( rest_url( 'freeride/v1/booking/slots' ) ); ?>"
 	data-book="<?php echo esc_url( rest_url( 'freeride/v1/booking' ) ); ?>"
 	data-nonce="<?php echo esc_attr( wp_create_nonce( 'fr_booking' ) ); ?>"
+	data-lang="<?php echo esc_attr( function_exists( 'fr_lang' ) ? fr_lang() : '' ); ?>"
 	data-course="<?php echo esc_attr( $course ); ?>"
 	data-fixed="<?php echo $fixed ? '1' : ''; ?>"
 	data-opened="<?php echo esc_attr( (string) time() ); ?>">

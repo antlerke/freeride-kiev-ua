@@ -7,7 +7,7 @@
   <div class="wrap sfoot-in">
     <div class="sfoot-brand">
       <?php fr_logo(); ?>
-      <?php if ( $about = get_field( 'footer_about', 'option' ) ) : ?>
+      <?php if ( $about = fr_t( (string) get_field( 'footer_about', 'option' ) ) ) : ?>
         <p><?php echo esc_html( $about ); ?></p>
       <?php endif; ?>
       <?php if ( $motto = get_bloginfo( 'description' ) ) : ?>

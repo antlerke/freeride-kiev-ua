@@ -76,13 +76,19 @@ add_action( 'pre_get_posts', static function ( WP_Query $q ): void {
  *
  * @return WP_Post[]
  */
-function fr_courses( bool $only_calculator = false ): array {
+function fr_courses( bool $only_calculator = false, string $lang = '' ): array {
 	$args = [
 		'post_type'      => FR_COURSE,
 		'posts_per_page' => -1,
 		'orderby'        => [ 'menu_order' => 'ASC', 'title' => 'ASC' ],
 		'post_status'    => 'publish',
 	];
+	// На сторінці мову підставляє Polylang сам, а в REST сторінки
+	// немає — там її передають явно, інакше у відповідь ідуть обидві
+	// мовні копії кожного курсу.
+	if ( '' !== $lang ) {
+		$args['lang'] = $lang;
+	}
 	if ( $only_calculator ) {
 		$args['meta_query'] = [ [ 'key' => 'in_calculator', 'value' => '1' ] ];
 	}

@@ -31,6 +31,18 @@
   // і не міняється; на спільній сторінці запису людина обирає сама.
   var course = root.dataset.course || '';
   var fixed  = !!root.dataset.fixed;
+  // Мова сторінки. Без неї ендпоінт віддає обидві мовні копії кожного
+  // курсу — у формі зʼявляється десять програм замість пʼяти.
+  var lang   = root.dataset.lang || '';
+
+  function withQuery(base, params) {
+    var q = [];
+    for (var k in params) {
+      if (params[k]) q.push(k + '=' + encodeURIComponent(params[k]));
+    }
+    if (!q.length) return base;
+    return base + (base.indexOf('?') === -1 ? '?' : '&') + q.join('&');
+  }
 
   var DATA = null;                                   // відповідь сервера
   var pick = { date: null, time: null, who: null };
@@ -95,7 +107,7 @@
     // Відповідь про вільні години кешується на хвилину — і це правильно,
     // поки нічого не сталося. Але після «годину зайняли» саме кеш і
     // показав би ту саму зайняту годину, тож тут питаємо навпростець.
-    var url = root.dataset.slots + (course ? '?course=' + encodeURIComponent(course) : '');
+    var url = withQuery(root.dataset.slots, { course: course, lang: lang });
     fetch(url, {
       cache: keep ? 'no-store' : 'default',
       headers: { Accept: 'application/json' }
@@ -429,6 +441,7 @@
       body: JSON.stringify({
         nonce: root.dataset.nonce,
         opened: root.dataset.opened,
+        lang: lang,
         website: form.querySelector('[name="website"]').value,
         name: name,
         phone: phone,

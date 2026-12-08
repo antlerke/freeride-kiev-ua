@@ -5,7 +5,7 @@
  * Version:           1.0.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
- * Text Domain:       freeride
+ * Text Domain:       freeride-core
  */
 
 declare( strict_types = 1 );
@@ -26,6 +26,7 @@ define( 'FR_DIR', plugin_dir_path( __FILE__ ) );
  * У плагіні вони переживають і зміну теми, і повне переписування
  * оформлення. Тема відповідає лише за те, як це виглядає.
  */
+require_once FR_DIR . 'inc/i18n.php';
 require_once FR_DIR . 'inc/cpt.php';
 require_once FR_DIR . 'inc/fields.php';
 require_once FR_DIR . 'inc/fields-pages.php';

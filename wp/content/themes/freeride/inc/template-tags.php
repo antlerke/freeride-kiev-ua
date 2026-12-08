@@ -106,7 +106,13 @@ function fr_contacts(): array {
 		return $c;
 	}
 
-	$f = static fn( string $k ): string => (string) ( get_field( $k, 'option' ) ?: '' );
+	// Адреси й графік — поля налаштувань, одні на весь сайт, тож
+	// копій під кожну мову в них немає. Англійський варіант лежить у
+	// «Переклади рядків» Polylang, звідки його й бере fr_t().
+	$f = static function ( string $k ): string {
+		$v = (string) ( get_field( $k, 'option' ) ?: '' );
+		return function_exists( 'fr_t' ) ? fr_t( $v ) : $v;
+	};
 
 	$now  = 'winter' === $f( 'season' ) ? 'winter' : 'summer';
 	$then = 'winter' === $now ? 'summer' : 'winter';

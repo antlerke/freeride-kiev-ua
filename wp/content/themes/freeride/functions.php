@@ -102,9 +102,15 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 		fr_script( 'fr-calc', 'calc.js' );
 		// Калькулятор читає прайс із адмінки тим самим кодом, яким раніше
 		// читав файл: схема відповіді збігається один в один.
+		// Мову дописуємо в адресу: REST викликають без сторінки, і сам
+		// він не здогадається, якою мовою підписувати заняття.
+		$price_url = rest_url( 'freeride/v1/pricing' );
+		if ( function_exists( 'fr_lang' ) && fr_lang() ) {
+			$price_url = add_query_arg( 'lang', fr_lang(), $price_url );
+		}
 		wp_add_inline_script(
 			'fr-calc',
-			'window.FR_PRICING_URL=' . wp_json_encode( rest_url( 'freeride/v1/pricing' ) ) . ';',
+			'window.FR_PRICING_URL=' . wp_json_encode( $price_url ) . ';',
 			'before'
 		);
 	}

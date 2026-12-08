@@ -58,7 +58,10 @@ $o['force_lang']    = 1;
 $o['hide_default']  = true;
 $o['rewrite']       = true;
 $o['browser']       = false;
-$o['redirect_lang'] = false;
+// Головна живе за /en/, а не за /en/<слаг сторінки>: інакше Polylang
+// веде перемикач на /en/home-en/ і адреса головної виглядає як
+// службова. З цим прапорцем слаг головної назовні не виходить узагалі.
+$o['redirect_lang'] = true;
 $o['media_support'] = false;
 $o['default_lang']  = 'uk';
 

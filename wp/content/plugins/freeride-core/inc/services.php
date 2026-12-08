@@ -38,8 +38,8 @@ function fr_course_service( int $course_id ): int {
  * Курси, на які можна записатися онлайн: опубліковані й з прив'язаною
  * послугою. Порядок — той самий, що в каталозі.
  */
-function fr_bookable_courses(): array {
-	$found = get_posts( [
+function fr_bookable_courses( string $lang = '' ): array {
+	$args = [
 		'post_type'      => FR_COURSE,
 		'post_status'    => 'publish',
 		'numberposts'    => -1,
@@ -47,7 +47,13 @@ function fr_bookable_courses(): array {
 		'order'          => 'ASC',
 		'meta_key'       => 'appointer_service',
 		'meta_compare'   => 'EXISTS',
-	] );
+	];
+	// Без мови REST віддав би і український курс, і його англійську
+	// копію — у формі зʼявлялося б десять програм замість пʼяти.
+	if ( '' !== $lang ) {
+		$args['lang'] = $lang;
+	}
+	$found = get_posts( $args );
 
 	$out = [];
 	foreach ( $found as $p ) {
@@ -125,7 +131,7 @@ function fr_extra_lessons(): array {
  * Слаг із префіксом `extra-`: ним заняття ходить у формі запису
  * нарівні з курсом, і сплутати його зі слагом курсу не можна.
  */
-function fr_bookable_extras(): array {
+function fr_bookable_extras( string $lang = '' ): array {
 	$by_code = [];
 	foreach ( fr_ap_services() as $s ) {
 		if ( '' !== ( $s['code'] ?? '' ) ) {
@@ -141,6 +147,9 @@ function fr_bookable_extras(): array {
 		}
 		$e['slug']    = 'extra-' . $e['id'];
 		$e['service'] = $pid;
+		// Назва в CRM лишається українською — її читає адміністратор
+		// школи. Перекладаємо лише те, що йде у форму на сайті.
+		$e['label']   = fr_t( $e['label'], $lang );
 		$out[ $e['slug'] ] = $e;
 	}
 	return $out;

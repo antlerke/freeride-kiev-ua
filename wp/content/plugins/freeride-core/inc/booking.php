@@ -131,11 +131,16 @@ function fr_booking_slots_route( WP_REST_Request $req ): WP_REST_Response {
 	// звіряємо зі своїм списком, тож обрати можна лише те, що сайт
 	// справді пропонує.
 	$course  = sanitize_title( (string) $req->get_param( 'course' ) );
-	$courses = fr_bookable_courses();
+	// Мова приходить параметром: у REST немає сторінки, за якою
+	// Polylang міг би її вгадати, а без неї у відповідь ідуть курси
+	// обох мов — у формі зʼявлялося б десять програм замість пʼяти.
+	$lang    = fr_rest_lang( $req );
+	fr_use_lang( $lang );
+	$courses = fr_bookable_courses( $lang );
 	// Окремі години йдуть тим самим шляхом, що й курси: та сама
 	// послуга на 60 хвилин, той самий календар. Різниця лише в тому,
 	// як їх підписати, тому у відповідь вони йдуть окремим списком.
-	$extras  = fr_bookable_extras();
+	$extras  = fr_bookable_extras( $lang );
 	$known   = $courses + $extras;
 	$pid     = $known[ $course ]['service'] ?? 0;
 	$service = $pid ? ( $services[ $pid ] ?? null ) : null;
@@ -296,7 +301,7 @@ function fr_booking_err( string $code, string $msg, int $status = 400 ): WP_REST
 
 function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 	if ( ! fr_ap_ready() ) {
-		return fr_booking_err( 'crm', 'Запис тимчасово недоступний. Зателефонуйте нам, будь ласка.', 503 );
+		return fr_booking_err( 'crm', __( 'Запис тимчасово недоступний. Зателефонуйте нам, будь ласка.', 'freeride-core' ), 503 );
 	}
 
 	// Приманка і час заповнення. Робот надсилає форму миттєво й
@@ -311,7 +316,7 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 
 	$nonce = (string) $req->get_param( 'nonce' );
 	if ( ! wp_verify_nonce( $nonce, 'fr_booking' ) ) {
-		return fr_booking_err( 'nonce', 'Сторінка відкрита надто давно. Онови її й спробуй ще раз.', 403 );
+		return fr_booking_err( 'nonce', __( 'Сторінка відкрита надто давно. Онови її й спробуй ще раз.', 'freeride-core' ), 403 );
 	}
 
 	$name  = trim( sanitize_text_field( (string) $req->get_param( 'name' ) ) );
@@ -324,39 +329,41 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 	$pid   = (int) $req->get_param( 'service' );
 
 	if ( '' === $phone ) {
-		return fr_booking_err( 'phone', 'Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567.' );
+		return fr_booking_err( 'phone', __( 'Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567.', 'freeride-core' ) );
 	}
 	if ( mb_strlen( $name ) > 60 || mb_strlen( $note ) > 500 ) {
-		return fr_booking_err( 'long', 'Задовге поле.' );
+		return fr_booking_err( 'long', __( 'Задовге поле.', 'freeride-core' ) );
 	}
 	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) || ! preg_match( '/^\d{2}:\d{2}$/', $time ) ) {
-		return fr_booking_err( 'slot', 'Виберіть дату й час.' );
+		return fr_booking_err( 'slot', __( 'Виберіть дату й час.', 'freeride-core' ) );
 	}
 
 	$services = fr_ap_services();
 	if ( ! isset( $services[ $pid ] ) ) {
-		return fr_booking_err( 'service', 'Такої послуги немає.' );
+		return fr_booking_err( 'service', __( 'Такої послуги немає.', 'freeride-core' ) );
 	}
 
 	// Записати можна лише на те, що сайт пропонує. У CRM послуг може
 	// бути більше — заведені для кабінету, старі, тимчасові; через
 	// форму вони недосяжні.
+	$lang    = fr_rest_lang( $req );
+	fr_use_lang( $lang );
 	$allowed = array_merge(
-		array_column( fr_bookable_courses(), 'service' ),
-		array_column( fr_bookable_extras(), 'service' )
+		array_column( fr_bookable_courses( $lang ), 'service' ),
+		array_column( fr_bookable_extras( $lang ), 'service' )
 	);
 	if ( $allowed && ! in_array( $pid, array_map( 'intval', $allowed ), true ) ) {
-		return fr_booking_err( 'service', 'На цю програму не записують онлайн.' );
+		return fr_booking_err( 'service', __( 'На цю програму не записують онлайн.', 'freeride-core' ) );
 	}
 
 	$service = $services[ $pid ];
 
 	$limit = fr_booking_rate_ok( $phone );
 	if ( 'phone' === $limit ) {
-		return fr_booking_err( 'rate', 'На цей номер уже є записи. Щоб додати ще один, зателефонуйте нам.', 429 );
+		return fr_booking_err( 'rate', __( 'На цей номер уже є записи. Щоб додати ще один, зателефонуйте нам.', 'freeride-core' ), 429 );
 	}
 	if ( 'ip' === $limit ) {
-		return fr_booking_err( 'rate', 'Забагато спроб поспіль. Зачекайте трохи або зателефонуйте нам.', 429 );
+		return fr_booking_err( 'rate', __( 'Забагато спроб поспіль. Зачекайте трохи або зателефонуйте нам.', 'freeride-core' ), 429 );
 	}
 
 	// Той самий слот і той самий телефон за останні дві хвилини — це
@@ -370,7 +377,7 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 	global $wpdb;
 	$lock = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', 'fr_booking', 7 ) );
 	if ( '1' !== $lock ) {
-		return fr_booking_err( 'busy', 'Саме зараз записується хтось інший. Спробуйте ще раз за секунду.', 503 );
+		return fr_booking_err( 'busy', __( 'Саме зараз записується хтось інший. Спробуйте ще раз за секунду.', 'freeride-core' ), 503 );
 	}
 
 	try {
@@ -390,7 +397,7 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 		if ( ! $free ) {
 			// Сюди ж потрапляє підроблений час: минуле, ніч, вихідний.
 			// Список вільних годин — єдине джерело правди про те, що можна.
-			return fr_booking_err( 'taken', 'Ця година вже недоступна. Виберіть іншу, будь ласка.', 409 );
+			return fr_booking_err( 'taken', __( 'Ця година вже недоступна. Виберіть іншу, будь ласка.', 'freeride-core' ), 409 );
 		}
 		// Нуль — свідоме «будь-хто вільний»: так форма надсилає вибір,
 		// коли людина не стала обирати інструктора сама.
@@ -401,18 +408,18 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 			// Його щойно зайняли, або він у цю годину взагалі не працює —
 			// для людини це одне й те саме. Підставляти іншого мовчки
 			// не можна: вона обирала конкретного інструктора.
-			return fr_booking_err( 'taken', 'Цей інструктор на цю годину недоступний. Виберіть інший час або іншого інструктора.', 409 );
+			return fr_booking_err( 'taken', __( 'Цей інструктор на цю годину недоступний. Виберіть інший час або іншого інструктора.', 'freeride-core' ), 409 );
 		}
 
 		$customer = fr_ap_customer( $phone, $name, $email );
 		if ( is_wp_error( $customer ) ) {
-			return fr_booking_err( 'crm', 'Не вдалося зберегти запис. Зателефонуйте нам, будь ласка.', 502 );
+			return fr_booking_err( 'crm', __( 'Не вдалося зберегти запис. Зателефонуйте нам, будь ласка.', 'freeride-core' ), 502 );
 		}
 
 		$event = fr_ap_event( $customer, $uid, $date, $time, $service, $note );
 		if ( is_wp_error( $event ) ) {
 			fr_booking_store( $name, $phone, $email, $date, $time, $uid, $service, $note, 0, $customer, 'помилка CRM' );
-			return fr_booking_err( 'crm', 'Не вдалося зберегти запис. Зателефонуйте нам, будь ласка.', 502 );
+			return fr_booking_err( 'crm', __( 'Не вдалося зберегти запис. Зателефонуйте нам, будь ласка.', 'freeride-core' ), 502 );
 		}
 	} finally {
 		$wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', 'fr_booking' ) );

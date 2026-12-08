@@ -121,7 +121,7 @@ while ( have_posts() ) :
 				<?php $banks = (array) ( get_field( 'pay_banks', 'option' ) ?: [] ); ?>
 				<?php if ( $banks ) : ?>
 					<div class="pay">
-						<p class="pay-t"><?php echo esc_html( (string) ( get_field( 'pay_title', 'option' ) ?: __( 'Оплата частинами', 'freeride' ) ) ); ?></p>
+						<p class="pay-t"><?php echo esc_html( (string) ( fr_t( (string) get_field( 'pay_title', 'option' ) ) ?: __( 'Оплата частинами', 'freeride' ) ) ); ?></p>
 						<div class="pay-row">
 							<?php foreach ( $banks as $b ) : ?><span><?php echo esc_html( (string) $b['name'] ); ?></span><?php endforeach; ?>
 						</div>
@@ -183,8 +183,8 @@ while ( have_posts() ) :
 					<div class="mix-part">
 						<span class="pill pill-go"><?php echo esc_html( (string) $h ); ?> <?php esc_html_e( 'год', 'freeride' ); ?></span>
 						<?php echo fr_icon( (string) ( $t['icon'] ?? 'i-moto' ), 28 ); ?>
-						<b><?php echo esc_html( (string) ( $t['label'] ?? $type ) ); ?></b>
-						<span><?php echo esc_html( (string) ( $t['desc'] ?? '' ) ); ?></span>
+						<b><?php echo esc_html( fr_t( (string) ( $t['label'] ?? $type ) ) ); ?></b>
+						<span><?php echo esc_html( fr_t( (string) ( $t['desc'] ?? '' ) ) ); ?></span>
 					</div>
 				<?php endforeach; ?>
 				<?php if ( $mr = get_field( 'mix_result', $cid ) ) : ?>
@@ -237,7 +237,7 @@ while ( have_posts() ) :
 							if ( ! $used ) { continue; }
 							?>
 							<tr>
-								<th scope="row"><?php echo esc_html( (string) ( $t['label'] ?? $tid ) ); ?></th>
+								<th scope="row"><?php echo esc_html( fr_t( (string) ( $t['label'] ?? $tid ) ) ); ?></th>
 								<?php foreach ( $all as $c ) : $h = $mixes[ $c->ID ][ $tid ] ?? 0; ?>
 									<td class="<?php echo $c->ID === $cid ? 'yes' : ( $h ? '' : 'no' ); ?>"><?php echo $h ? esc_html( $h . ' ' . __( 'год', 'freeride' ) ) : '—'; ?></td>
 								<?php endforeach; ?>

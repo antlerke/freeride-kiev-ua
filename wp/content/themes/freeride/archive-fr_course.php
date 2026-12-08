@@ -7,7 +7,7 @@
 declare( strict_types = 1 );
 get_header();
 
-$intro = get_field( 'archive_intro', 'option' );
+$intro = fr_t( (string) get_field( 'archive_intro', 'option' ) );
 ?>
 <section class="hero hero-page">
 	<?php $ah = (int) get_field( 'courses_hero', 'option' ); ?>
@@ -19,7 +19,7 @@ $intro = get_field( 'archive_intro', 'option' );
 		<nav class="crumbs" aria-label="<?php esc_attr_e( 'Навігація сторінками', 'freeride' ); ?>">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Головна', 'freeride' ); ?></a><span>›</span><?php esc_html_e( 'Курси', 'freeride' ); ?>
 		</nav>
-		<h1><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( get_field( 'archive_title', 'option' ) ?: __( 'Програми навчання', 'freeride' ) ) ); ?></h1>
+		<h1><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( fr_t( (string) get_field( 'archive_title', 'option' ) ) ?: __( 'Програми навчання', 'freeride' ) ) ); ?></h1>
 		<?php if ( $intro ) : ?>
 			<p class="lede"><?php echo esc_html( $intro ); ?></p>
 		<?php endif; ?>
