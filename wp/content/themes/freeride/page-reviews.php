@@ -165,13 +165,6 @@ while ( have_posts() ) :
 	 */
 	$elf = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) get_field( 'elfsight_app', $pid ) ) );
 	if ( $elf ) :
-		wp_enqueue_script(
-			'elfsight',
-			'https://elfsightcdn.com/platform.js',
-			[],
-			null,
-			[ 'strategy' => 'async', 'in_footer' => true ]
-		);
 		?>
 		<?php
 		// Поки своїх відгуків у базі немає, цей блок і є «що говорять
@@ -181,7 +174,7 @@ while ( have_posts() ) :
 			<div class="head-row" data-rev="up">
 				<h2><span class="slash"><i></i><i></i></span><?php echo esc_html( $texts ? __( 'Нас оцінюють і поза сайтом', 'freeride' ) : __( 'Що говорять наші учні', 'freeride' ) ); ?></h2>
 			</div>
-			<div class="elfsight-app-<?php echo esc_attr( $elf ); ?>" data-elfsight-app-lazy></div>
+			<?php fr_elfsight( $elf ); ?>
 		</section>
 	<?php endif; ?>
 

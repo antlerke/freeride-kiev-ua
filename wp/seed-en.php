@@ -747,7 +747,7 @@ $pl = $en_pages['polityka-konfidencijnosti'];
 $uk_pl = (int) get_page_by_path( 'polityka-konfidencijnosti' )->ID;
 WP_CLI::log( '  політика (en): ' . fr_seed_legal(
 	$pl,
-	'/tmp/legal/privacy-en.html',
+	'/tmp/fr-privacy-en.html',
 	(string) get_field( 'updated', $uk_pl, false )
 ) );
 

@@ -336,3 +336,27 @@ function fr_booking_i18n(): array {
 		'offline'        => __( 'Немає звʼязку. Спробуйте ще раз.', 'freeride' ),
 	];
 }
+
+/**
+ * Місце під віджет відгуків Elfsight.
+ *
+ * Сам скрипт тут не підключається. Elfsight вантажиться з чужого
+ * сервера й бачить адресу відвідувача, тож до згоди на його місці
+ * стоїть заглушка з кнопкою, а розмітку віджета підставляє
+ * `consent.js`. Так HTML однаковий для всіх і кешується цілком.
+ */
+function fr_elfsight( string $app ): void {
+	$app = (string) preg_replace( '/[^a-z0-9-]/', '', strtolower( $app ) );
+	if ( '' === $app ) {
+		return;
+	}
+	?>
+	<div class="emb" data-emb-app="<?php echo esc_attr( $app ); ?>">
+		<div class="emb-ask">
+			<?php echo fr_icon( 'i-star', 30 ); ?>
+			<p><?php esc_html_e( 'Відгуки живуть у Google, а показує їх сторонній сервіс Elfsight. Щоб завантажити їх, потрібна ваша згода.', 'freeride' ); ?></p>
+			<button type="button" class="btn btn-ghost" data-emb-go><?php esc_html_e( 'Показати відгуки', 'freeride' ); ?></button>
+		</div>
+	</div>
+	<?php
+}

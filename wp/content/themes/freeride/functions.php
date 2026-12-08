@@ -84,6 +84,10 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 	);
 	fr_style( 'fr-base', 'base.css', [ 'fr-fonts' ] );
 	fr_style( 'fr-home', 'home.css', [ 'fr-base' ] );   // шапка, бургер, підвал — скрізь
+	// Смужка згоди й заглушки чужих віджетів — теж скрізь: смужка
+	// має зустріти людину на тій сторінці, з якої вона зайшла.
+	fr_style( 'fr-consent', 'consent.css', [ 'fr-base' ] );
+	fr_script( 'fr-consent', 'consent.js' );
 
 	fr_script( 'fr-nav', 'nav.js' );
 	fr_script( 'fr-contact', 'contact.js' );

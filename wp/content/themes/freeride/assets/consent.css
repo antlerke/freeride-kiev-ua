@@ -1,0 +1,56 @@
+/* Смужка згоди та заглушки сторонніх віджетів. */
+
+.cc {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  background: var(--ground);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 30px rgba(30, 31, 28, .12);
+  animation: cc-up .22s ease-out both;
+}
+@keyframes cc-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cc { animation: none; } }
+
+.cc-in {
+  max-width: var(--wrap); margin: 0 auto; padding: 18px 24px;
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 32px;
+  align-items: center;
+}
+.cc-t {
+  grid-column: 1; margin: 0;
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 800; font-size: 15px; color: var(--ink);
+}
+.cc-t svg { color: var(--accent-mid); flex: none; }
+.cc-s {
+  grid-column: 1; margin: 0;
+  font-size: 14px; line-height: 1.5; color: var(--ink-2); max-width: 70ch;
+}
+.cc-row {
+  grid-column: 2; grid-row: 1 / span 2;
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+/* Однаковий розмір навмисно: відмова має коштувати стільки ж
+   натискань і бути так само помітною, як згода. */
+.cc-row .btn { font-size: 15px; padding: 12px 22px; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .cc-in { grid-template-columns: 1fr; gap: 8px; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); }
+  .cc-row { grid-column: 1; grid-row: auto; margin-top: 6px; }
+  .cc-row .btn { flex: 1 1 auto; justify-content: center; }
+}
+
+/* Кнопка в підвалі, якою рішення міняють пізніше. */
+.cc-reopen { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
+
+/* ── Заглушка на місці чужого віджета ───────────────────────────── */
+
+.emb-ask {
+  display: grid; justify-items: center; gap: 12px; text-align: center;
+  padding: 36px 24px;
+  background: var(--accent-soft);
+  border: 1px dashed var(--go-edge);
+  border-radius: var(--r-card);
+}
+.emb-ask svg { color: var(--accent-mid); }
+.emb-ask p { margin: 0; max-width: 46ch; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.emb.is-on { display: block; }

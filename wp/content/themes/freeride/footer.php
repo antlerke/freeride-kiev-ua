@@ -70,14 +70,21 @@
   <div class="wrap sfoot-bottom">
     <span>© <?php echo esc_html( (string) wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></span>
     <?php
-    $privacy = get_option( 'wp_page_for_privacy_policy' );
+    // Сторінка політики в кожної мови своя: з англійської не можна
+    // відправляти читача на українську.
+    $privacy = (int) get_option( 'wp_page_for_privacy_policy' );
+    if ( $privacy ) {
+      $privacy = fr_translated_id( $privacy );
+    }
     if ( $privacy ) :
-      ?><a href="<?php echo esc_url( (string) get_permalink( (int) $privacy ) ); ?>"><?php esc_html_e( 'Політика конфіденційності', 'freeride' ); ?></a><?php
+      ?><a href="<?php echo esc_url( (string) get_permalink( $privacy ) ); ?>"><?php esc_html_e( 'Політика конфіденційності', 'freeride' ); ?></a><?php
     endif;
     ?>
+    <button type="button" class="cc-reopen" data-cc-open><?php esc_html_e( 'Налаштування кукі', 'freeride' ); ?></button>
   </div>
 </footer>
 
+<?php get_template_part( 'parts/consent' ); ?>
 <?php wp_footer(); ?>
 </body>
 </html>

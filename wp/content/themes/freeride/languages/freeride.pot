@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T19:10:43+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:36:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: freeride\n"
@@ -77,8 +77,12 @@ msgstr ""
 msgid "Ми в мережах"
 msgstr ""
 
-#: footer.php:75
+#: footer.php:80
 msgid "Політика конфіденційності"
+msgstr ""
+
+#: footer.php:83
+msgid "Налаштування кукі"
 msgstr ""
 
 #: front-page.php:18
@@ -114,16 +118,16 @@ msgstr ""
 msgid "Детальніше про Rider Card"
 msgstr ""
 
-#: front-page.php:145
+#: front-page.php:138
 msgid "Що про нас кажуть"
 msgstr ""
 
-#: front-page.php:147
+#: front-page.php:140
 #: page-reviews.php:83
 msgid "Усі відгуки"
 msgstr ""
 
-#: front-page.php:160
+#: front-page.php:153
 msgid "Готовий(а) розпочати?"
 msgstr ""
 
@@ -264,6 +268,14 @@ msgstr ""
 
 #: inc/template-tags.php:336
 msgid "Немає звʼязку. Спробуйте ще раз."
+msgstr ""
+
+#: inc/template-tags.php:357
+msgid "Відгуки живуть у Google, а показує їх сторонній сервіс Elfsight. Щоб завантажити їх, потрібна ваша згода."
+msgstr ""
+
+#: inc/template-tags.php:358
+msgid "Показати відгуки"
 msgstr ""
 
 #: index.php:15
@@ -645,20 +657,20 @@ msgid "Юридична сторінка"
 msgstr ""
 
 #. translators: %s — дата оновлення документа.
-#: page-legal.php:43
+#: page-legal.php:50
 #, php-format
 msgid "Оновлено %s"
 msgstr ""
 
-#: page-legal.php:47
+#: page-legal.php:54
 msgid "Завантажити файлом"
 msgstr ""
 
-#: page-legal.php:54
+#: page-legal.php:61
 msgid "Зміст документа"
 msgstr ""
 
-#: page-legal.php:55
+#: page-legal.php:62
 msgid "Зміст"
 msgstr ""
 
@@ -713,7 +725,7 @@ msgid "Відеовідгуки"
 msgstr ""
 
 #: page-reviews.php:146
-#: page-reviews.php:182
+#: page-reviews.php:175
 msgid "Що говорять наші учні"
 msgstr ""
 
@@ -721,27 +733,27 @@ msgstr ""
 msgid "Про цей курс відгуків поки немає."
 msgstr ""
 
-#: page-reviews.php:182
+#: page-reviews.php:175
 msgid "Нас оцінюють і поза сайтом"
 msgstr ""
 
-#: page-reviews.php:197
+#: page-reviews.php:190
 msgid "Про нас пишуть"
 msgstr ""
 
-#: page-reviews.php:216
+#: page-reviews.php:209
 msgid "Рейтинг на Google"
 msgstr ""
 
-#: page-reviews.php:222
+#: page-reviews.php:215
 msgid "Переглянути на карті"
 msgstr ""
 
-#: page-reviews.php:234
+#: page-reviews.php:227
 msgid "Хочете так само?"
 msgstr ""
 
-#: page-reviews.php:235
+#: page-reviews.php:228
 msgid "Почніть із пробного уроку — і напишіть свій відгук за кілька тижнів."
 msgstr ""
 
@@ -885,6 +897,30 @@ msgstr ""
 
 #: parts/booking.php:166
 msgid "Зателефонуйте, будь ласка:"
+msgstr ""
+
+#: parts/consent.php:26
+msgid "Згода на сторонні сервіси"
+msgstr ""
+
+#: parts/consent.php:28
+msgid "Кукі й аналітика"
+msgstr ""
+
+#: parts/consent.php:30
+msgid "Сайт працює й без них. Якщо дозволите — підключимо лічильники, які показують, якими сторінками користуються і де люди спотикаються. Це єдине, на що вони потрібні."
+msgstr ""
+
+#: parts/consent.php:32
+msgid "Докладніше в політиці конфіденційності"
+msgstr ""
+
+#: parts/consent.php:36
+msgid "Лише необхідні"
+msgstr ""
+
+#: parts/consent.php:37
+msgid "Дозволити"
 msgstr ""
 
 #: parts/course-card.php:53

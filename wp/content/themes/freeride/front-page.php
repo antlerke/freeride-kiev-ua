@@ -131,13 +131,6 @@ $fid = (int) get_option( 'page_on_front' );
  */
 $elf = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) get_field( 'elfsight_app', $fid ) ) );
 if ( $elf ) :
-	wp_enqueue_script(
-		'elfsight',
-		'https://elfsightcdn.com/platform.js',
-		[],
-		null,
-		[ 'strategy' => 'async', 'in_footer' => true ]
-	);
 	$rv_link = (string) get_field( 'reviews_link', $fid );
 	?>
 	<section class="wrap" id="review" style="padding: 0 24px 40px">
@@ -148,7 +141,7 @@ if ( $elf ) :
 			<?php endif; ?>
 		</div>
 		<div data-rev="up">
-			<div class="elfsight-app-<?php echo esc_attr( $elf ); ?>" data-elfsight-app-lazy></div>
+			<?php fr_elfsight( $elf ); ?>
 		</div>
 	</section>
 <?php endif; ?>

@@ -24,56 +24,56 @@ msgstr "FreeRide Core"
 msgid "Курси, ціни й контакти сайту мотошколи. Усе, що є вмістом, а не оформленням, живе тут, а не в темі — щоб пережити будь-яку зміну теми."
 msgstr "Courses, prices and contact details for the motorcycle school site. Everything that is content rather than presentation lives here instead of in the theme, so that it survives any change of theme."
 
-#: inc/booking.php:304
+#: inc/booking.php:306
 msgid "Запис тимчасово недоступний. Зателефонуйте нам, будь ласка."
 msgstr "Booking is temporarily unavailable. Please give us a call."
 
-#: inc/booking.php:319
+#: inc/booking.php:321
 msgid "Сторінка відкрита надто давно. Онови її й спробуй ще раз."
 msgstr "This page has been open too long. Reload it and try again."
 
-#: inc/booking.php:332
+#: inc/booking.php:334
 msgid "Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567."
 msgstr "Check the number. Ukrainian — 067 123 45 67; international — with the country code: +48 601 234 567."
 
-#: inc/booking.php:335
+#: inc/booking.php:337
 msgid "Задовге поле."
 msgstr "That field is too long."
 
-#: inc/booking.php:338
+#: inc/booking.php:340
 msgid "Виберіть дату й час."
 msgstr "Choose a date and a time."
 
-#: inc/booking.php:343
+#: inc/booking.php:345
 msgid "Такої послуги немає."
 msgstr "No such service exists."
 
-#: inc/booking.php:356
+#: inc/booking.php:358
 msgid "На цю програму не записують онлайн."
 msgstr "This programme cannot be booked online."
 
-#: inc/booking.php:363
+#: inc/booking.php:365
 msgid "На цей номер уже є записи. Щоб додати ще один, зателефонуйте нам."
 msgstr "This number already has bookings. To add another one, please call us."
 
-#: inc/booking.php:366
+#: inc/booking.php:368
 msgid "Забагато спроб поспіль. Зачекайте трохи або зателефонуйте нам."
 msgstr "Too many attempts in a row. Wait a little or give us a call."
 
-#: inc/booking.php:380
+#: inc/booking.php:382
 msgid "Саме зараз записується хтось інший. Спробуйте ще раз за секунду."
 msgstr "Someone else is booking right now. Try again in a second."
 
-#: inc/booking.php:400
+#: inc/booking.php:402
 msgid "Ця година вже недоступна. Виберіть іншу, будь ласка."
 msgstr "That hour is no longer available. Please pick another one."
 
-#: inc/booking.php:411
+#: inc/booking.php:413
 msgid "Цей інструктор на цю годину недоступний. Виберіть інший час або іншого інструктора."
 msgstr "That instructor is not available at that hour. Pick another time or another instructor."
 
-#: inc/booking.php:416
-#: inc/booking.php:422
+#: inc/booking.php:418
+#: inc/booking.php:424
 msgid "Не вдалося зберегти запис. Зателефонуйте нам, будь ласка."
 msgstr "The booking could not be saved. Please give us a call."
 
@@ -155,6 +155,7 @@ msgstr "%1$s of practice%2$s."
 msgid "Мотошкола FreeRide у Києві."
 msgstr "The FreeRide motorcycle school in Kyiv."
 
+#: inc/booking.php:441
 #: inc/seo.php:218
 msgid "інструктор"
 msgstr "instructor"

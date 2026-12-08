@@ -113,21 +113,24 @@ add_action( 'wp_head', static function (): void {
 	$ga4   = fr_an( 'ga4_id' );
 	$pixel = fr_an( 'meta_pixel_id' );
 
-	// dataLayer оголошуємо завжди, навіть без GTM: analytics.js штовхає
-	// в нього події, і масив має існувати до першого push.
+	// dataLayer оголошуємо завжди, навіть без GTM і без згоди:
+	// analytics.js штовхає в нього події, масив має існувати до
+	// першого push, і сам по собі він нікуди нічого не надсилає.
 	echo "<script>window.dataLayer=window.dataLayer||[];</script>\n";
 
+	$load = '';
+
 	if ( '' !== $gtm ) {
-		printf(
-			"<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','%s');</script>\n",
+		$load .= sprintf(
+			"(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','%s');",
 			esc_js( $gtm )
 		);
 	} elseif ( '' !== $ga4 ) {
 		// Без GTM вантажимо gtag напряму — інакше подій не буде зовсім.
-		printf(
-			"<script async src=\"https://www.googletagmanager.com/gtag/js?id=%s\"></script>\n"
-			. "<script>window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','%s');</script>\n",
-			esc_attr( rawurlencode( $ga4 ) ),
+		$load .= sprintf(
+			"(function(d){var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtag/js?id=%s';d.head.appendChild(j);})(document);"
+			. "window.gtag=window.gtag||function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','%s');",
+			esc_js( rawurlencode( $ga4 ) ),
 			esc_js( $ga4 )
 		);
 	}
@@ -136,31 +139,49 @@ add_action( 'wp_head', static function (): void {
 	// а ставлять прямо в код — так радить і сама Microsoft.
 	$clarity = fr_an( 'clarity_id' );
 	if ( '' !== $clarity ) {
-		printf(
-			"<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script','%s');</script>\n",
+		$load .= sprintf(
+			"(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script','%s');",
 			esc_js( $clarity )
 		);
 	}
 
 	if ( '' !== $pixel && '' === $gtm ) {
-		printf(
-			"<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','%s');fbq('track','PageView');</script>\n",
+		$load .= sprintf(
+			"!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','%s');fbq('track','PageView');",
 			esc_js( $pixel )
 		);
 	}
-}, 1 );
 
-/** GTM вимагає запасний <iframe> одразу після <body>. */
-add_action( 'wp_body_open', static function (): void {
-	$gtm = fr_an( 'gtm_id' );
-	if ( '' === $gtm || fr_an_skip() ) {
+	if ( '' === $load ) {
 		return;
 	}
+
+	// Самі фрагменти стоять у функції, а не виконуються одразу. HTML
+	// від цього однаковий для всіх — сторінку можна кешувати цілком, —
+	// а до жодного чужого сервера браузер не звертається, доки людина
+	// не натисне «Дозволити». Ідентифікатор лічильника в коді нікому
+	// не шкодить: без запиту він нікуди не йде.
+	//
+	// Кукі читаємо тут-таки, а не чекаємо на consent.js: він
+	// вантажиться пізніше, і постійний відвідувач інакше втрачав би
+	// лічильники на початку кожної сторінки.
 	printf(
-		'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=%s" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>' . "\n",
-		esc_attr( rawurlencode( $gtm ) )
+		"<script>window.FR_AN_LOAD=function(){if(window.FR_AN_ON)return;window.FR_AN_ON=1;%s};"
+		. "(function(){var m=document.cookie.match(/(?:^|;\s*)fr_consent=(yes|no)(?:;|$)/);"
+		. "if(m&&'yes'===m[1]){window.FR_AN_LOAD();return;}"
+		. "document.addEventListener('fr:consent',function(e){if(e.detail&&e.detail.analytics){window.FR_AN_LOAD();}});}());</script>\n",
+		$load
 	);
-} );
+}, 1 );
+
+/*
+ * Запасного <noscript><iframe> від GTM тут немає навмисно. Він
+ * спрацьовує без участі скриптів — тобто й без згоди, — а сховати
+ * його від тих, хто ще не відповів, не можна: HTML однаковий для
+ * всіх, інакше ламається кеш. Вибір між міркою по людях без
+ * JavaScript і згодою, якої ніхто не питав, вирішується на користь
+ * згоди.
+ */
 
 /* ------------------------------------------------------------------ *
  *  Події

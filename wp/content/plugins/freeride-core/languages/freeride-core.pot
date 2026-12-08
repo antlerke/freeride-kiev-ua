@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T19:10:43+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:36:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: freeride-core\n"
@@ -24,57 +24,62 @@ msgstr ""
 msgid "Курси, ціни й контакти сайту мотошколи. Усе, що є вмістом, а не оформленням, живе тут, а не в темі — щоб пережити будь-яку зміну теми."
 msgstr ""
 
-#: inc/booking.php:304
+#: inc/booking.php:306
 msgid "Запис тимчасово недоступний. Зателефонуйте нам, будь ласка."
 msgstr ""
 
-#: inc/booking.php:319
+#: inc/booking.php:321
 msgid "Сторінка відкрита надто давно. Онови її й спробуй ще раз."
 msgstr ""
 
-#: inc/booking.php:332
+#: inc/booking.php:334
 msgid "Перевірте номер. Український — 067 123 45 67, закордонний — з кодом країни: +48 601 234 567."
 msgstr ""
 
-#: inc/booking.php:335
+#: inc/booking.php:337
 msgid "Задовге поле."
 msgstr ""
 
-#: inc/booking.php:338
+#: inc/booking.php:340
 msgid "Виберіть дату й час."
 msgstr ""
 
-#: inc/booking.php:343
+#: inc/booking.php:345
 msgid "Такої послуги немає."
 msgstr ""
 
-#: inc/booking.php:356
+#: inc/booking.php:358
 msgid "На цю програму не записують онлайн."
 msgstr ""
 
-#: inc/booking.php:363
+#: inc/booking.php:365
 msgid "На цей номер уже є записи. Щоб додати ще один, зателефонуйте нам."
 msgstr ""
 
-#: inc/booking.php:366
+#: inc/booking.php:368
 msgid "Забагато спроб поспіль. Зачекайте трохи або зателефонуйте нам."
 msgstr ""
 
-#: inc/booking.php:380
+#: inc/booking.php:382
 msgid "Саме зараз записується хтось інший. Спробуйте ще раз за секунду."
 msgstr ""
 
-#: inc/booking.php:400
+#: inc/booking.php:402
 msgid "Ця година вже недоступна. Виберіть іншу, будь ласка."
 msgstr ""
 
-#: inc/booking.php:411
+#: inc/booking.php:413
 msgid "Цей інструктор на цю годину недоступний. Виберіть інший час або іншого інструктора."
 msgstr ""
 
-#: inc/booking.php:416
-#: inc/booking.php:422
+#: inc/booking.php:418
+#: inc/booking.php:424
 msgid "Не вдалося зберегти запис. Зателефонуйте нам, будь ласка."
+msgstr ""
+
+#: inc/booking.php:441
+#: inc/seo.php:218
+msgid "інструктор"
 msgstr ""
 
 #: inc/cpt.php:30
@@ -162,10 +167,6 @@ msgstr ""
 
 #: inc/seo.php:206
 msgid "Мотошкола FreeRide у Києві."
-msgstr ""
-
-#: inc/seo.php:218
-msgid "інструктор"
 msgstr ""
 
 #. translators: 1: імʼя інструктора, 2: посада з малої літери.

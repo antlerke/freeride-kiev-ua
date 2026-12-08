@@ -73,7 +73,7 @@ msgstr "Contact"
 msgid "Ми в мережах"
 msgstr "Find us online"
 
-#: footer.php:75
+#: footer.php:80
 msgid "Політика конфіденційності"
 msgstr "Privacy policy"
 
@@ -101,16 +101,16 @@ msgstr "All courses and prices →"
 msgid "Детальніше про Rider Card"
 msgstr "More about Rider Card"
 
-#: front-page.php:145
+#: front-page.php:138
 msgid "Що про нас кажуть"
 msgstr "What people say about us"
 
-#: front-page.php:147
+#: front-page.php:140
 #: page-reviews.php:83
 msgid "Усі відгуки"
 msgstr "All reviews"
 
-#: front-page.php:160
+#: front-page.php:153
 msgid "Готовий(а) розпочати?"
 msgstr "Ready to start?"
 
@@ -496,20 +496,20 @@ msgid "Юридична сторінка"
 msgstr "Legal page"
 
 #. translators: %s — дата оновлення документа.
-#: page-legal.php:43
+#: page-legal.php:50
 #, php-format
 msgid "Оновлено %s"
 msgstr "Updated %s"
 
-#: page-legal.php:47
+#: page-legal.php:54
 msgid "Завантажити файлом"
 msgstr "Download as a file"
 
-#: page-legal.php:54
+#: page-legal.php:61
 msgid "Зміст документа"
 msgstr "Table of contents"
 
-#: page-legal.php:55
+#: page-legal.php:62
 msgid "Зміст"
 msgstr "Contents"
 
@@ -560,7 +560,7 @@ msgid "Відеовідгуки"
 msgstr "Video reviews"
 
 #: page-reviews.php:146
-#: page-reviews.php:182
+#: page-reviews.php:175
 msgid "Що говорять наші учні"
 msgstr "What our students say"
 
@@ -568,27 +568,27 @@ msgstr "What our students say"
 msgid "Про цей курс відгуків поки немає."
 msgstr "There are no reviews of this course yet."
 
-#: page-reviews.php:182
+#: page-reviews.php:175
 msgid "Нас оцінюють і поза сайтом"
 msgstr "People rate us elsewhere too"
 
-#: page-reviews.php:197
+#: page-reviews.php:190
 msgid "Про нас пишуть"
 msgstr "In the press"
 
-#: page-reviews.php:216
+#: page-reviews.php:209
 msgid "Рейтинг на Google"
 msgstr "Google rating"
 
-#: page-reviews.php:222
+#: page-reviews.php:215
 msgid "Переглянути на карті"
 msgstr "View on the map"
 
-#: page-reviews.php:234
+#: page-reviews.php:227
 msgid "Хочете так само?"
 msgstr "Want the same?"
 
-#: page-reviews.php:235
+#: page-reviews.php:228
 msgid "Почніть із пробного уроку — і напишіть свій відгук за кілька тижнів."
 msgstr "Start with a trial lesson — and write your own review a few weeks later."
 
@@ -1121,3 +1121,39 @@ msgstr "The booking did not go through. Please try again."
 #: inc/template-tags.php:336
 msgid "Немає звʼязку. Спробуйте ще раз."
 msgstr "No connection. Please try again."
+
+#: footer.php:83
+msgid "Налаштування кукі"
+msgstr "Cookie settings"
+
+#: inc/template-tags.php:357
+msgid "Відгуки живуть у Google, а показує їх сторонній сервіс Elfsight. Щоб завантажити їх, потрібна ваша згода."
+msgstr "The reviews live on Google and are displayed by Elfsight, a third-party service. Loading them needs your consent."
+
+#: inc/template-tags.php:358
+msgid "Показати відгуки"
+msgstr "Show the reviews"
+
+#: parts/consent.php:26
+msgid "Згода на сторонні сервіси"
+msgstr "Consent for third-party services"
+
+#: parts/consent.php:28
+msgid "Кукі й аналітика"
+msgstr "Cookies and analytics"
+
+#: parts/consent.php:30
+msgid "Сайт працює й без них. Якщо дозволите — підключимо лічильники, які показують, якими сторінками користуються і де люди спотикаються. Це єдине, на що вони потрібні."
+msgstr "The site works without them. If you allow it, we will switch on analytics that shows which pages people use and where they get stuck. That is the only thing we need them for."
+
+#: parts/consent.php:32
+msgid "Докладніше в політиці конфіденційності"
+msgstr "More in the privacy policy"
+
+#: parts/consent.php:36
+msgid "Лише необхідні"
+msgstr "Essential only"
+
+#: parts/consent.php:37
+msgid "Дозволити"
+msgstr "Allow"

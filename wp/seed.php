@@ -648,7 +648,7 @@ update_field( 'field_fr_pk_ftxt',  'Розкажіть, який мотоцик�
 // Дата оновлення стоїть у коді, а не береться з годинника: інакше
 // кожен деплой обіцяв би читачеві свіжу редакцію документа, у якому
 // нічого не змінилося.
-const FR_LEGAL_UPDATED = '2026-12-08';
+const FR_LEGAL_UPDATED = '2026-12-09';
 
 /**
  * Кладе юридичний текст на сторінку — і більше його не чіпає.
@@ -691,7 +691,7 @@ endif;
 
 $pl = $page_ids['polityka-konfidencijnosti'];
 wp_update_post( [ 'ID' => $pl, 'post_excerpt' => '' ] );
-WP_CLI::log( '  політика (uk): ' . fr_seed_legal( $pl, '/tmp/legal/privacy-uk.html', FR_LEGAL_UPDATED ) );
+WP_CLI::log( '  політика (uk): ' . fr_seed_legal( $pl, '/tmp/fr-privacy-uk.html', FR_LEGAL_UPDATED ) );
 
 // ── Відгуки ─────────────────────────────────────────────────────────
 // Відгуків у базі навмисно немає. Ті, що стояли тут, були написані
