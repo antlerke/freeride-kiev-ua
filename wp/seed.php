@@ -15,6 +15,14 @@
 // Без declare(strict_types): wp eval-file виконує файл через eval(),
 // а там ця директива заборонена.
 
+// Поля з однаковою назвою в різних групах пишемо ЗА КЛЮЧЕМ, не за назвою.
+// `steps`, `stats`, `final_text`, `form_intro`, `elfsight_app`, `price`,
+// `hours` оголошені кожне в кількох групах, і update_field() за назвою
+// шукає потрібну за правилами показу груп. На свіжій базі щастить, а на
+// стенді, що пережив попередні прогони, у мета лишається прив'язка до
+// чужого ключа — і запис мовчки йде не туди. Саме так на тестовій копії
+// «Етапи» на сторінці «Про нас» загубили свої іконки.
+
 function fr_seed_post( string $type, string $slug, array $data ): int {
 	$found = get_posts( [
 		'post_type'   => $type,
@@ -177,7 +185,7 @@ foreach ( $courses as $c ) {
 	update_field( 'code',    $c['code'],    $id );
 	update_field( 'legacy',  $c['legacy'],  $id );
 	update_field( 'icon',    $c['icon'],    $id );
-	update_field( 'price',   $c['price'],   $id );
+	update_field( 'field_fr_price',   $c['price'],   $id );
 	update_field( 'summary', $c['summary'], $id );
 	update_field( 'docs',    $c['docs'],    $id );
 	update_field( 'in_calculator', $c['calc'], $id );
@@ -300,7 +308,7 @@ foreach ( $pages_for_course as $slug => $d ) {
 	update_field( 'why', $d['why'], $cid );
 	update_field( 'mix_result', $d['mix_result'], $cid );
 	update_field( 'results', $d['results'], $cid );
-	update_field( 'final_text', $d['final'], $cid );
+	update_field( 'field_fr_ftxt', $d['final'], $cid );
 }
 
 // ── Сторінки ────────────────────────────────────────────────────────
@@ -330,6 +338,14 @@ foreach ( $pages as [ $slug, $title, $tpl ] ) {
 	}
 	WP_CLI::log( sprintf( '  сторінка %-28s → /%s/', $title, $slug ) );
 }
+
+// Підзаголовок сторінки запису жив тільки в локальній базі: його колись
+// поставили руками в адмінці, і на тестову копію він так і не доїхав.
+// Хай буде тут, щоб будь-який стенд піднімався однаково.
+wp_update_post( [
+	'ID'           => $page_ids['zapys'],
+	'post_excerpt' => 'Виберіть вільну годину — інструктор чекатиме вас на майданчику.',
+] );
 
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $page_ids['home'] );
@@ -375,7 +391,7 @@ update_field( 'benefits', [
 ], $kc );
 
 // Запасний графік — той самий літній; чинний береться з сезонних полів.
-update_field( 'hours', 'Вівторок – неділя, 10:00 – 19:00', 'option' );
+update_field( 'field_fr_hours', 'Вівторок – неділя, 10:00 – 19:00', 'option' );
 update_field( 'map_url', 'https://maps.app.goo.gl/j6JGWzyf7kenwqrx7', 'option' );
 
 // ── Інструктори ─────────────────────────────────────────────────────
@@ -499,8 +515,8 @@ update_field( 'rider_url',  '#rider', $fp );
 // місячний ліміт показів сторінки, і вигляд у кожного свій.
 update_field( 'reviews_title', 'Що про нас кажуть', $fp );
 update_field( 'reviews_link',  home_url( '/otzyvy/' ), $fp );
-update_field( 'elfsight_app',  '9c03a9f3-917b-4eb9-b3de-d1683f0083ac', $fp );
-update_field( 'final_text',   'Запишись на пробний урок і відчуй, як це — впевнено керувати мотоциклом.', $fp );
+update_field( 'field_fr_fp_elf',  '9c03a9f3-917b-4eb9-b3de-d1683f0083ac', $fp );
+update_field( 'field_fr_fp_ftxt',   'Запишись на пробний урок і відчуй, як це — впевнено керувати мотоциклом.', $fp );
 
 // ── Про нас ─────────────────────────────────────────────────────────
 $ab = $page_ids['pro-nas'];
@@ -526,14 +542,14 @@ update_field( 'principles', [
 	[ 'icon' => 'i-people', 'title' => "Повага\nі партнерство" ],
 	[ 'icon' => 'i-target', 'title' => "Реальні\nрезультати" ],
 ], $ab );
-update_field( 'stats', [
+update_field( 'field_fr_ab_stats', [
 	[ 'icon' => 'i-people', 'value' => '1 500+', 'label' => 'випускників' ],
 	[ 'icon' => 'i-star',   'value' => '4.9/5',  'label' => 'середня оцінка' ],
 	[ 'icon' => 'i-cal',    'value' => '98%',    'label' => 'рекомендують нас' ],
 	[ 'icon' => 'i-moto',   'value' => '4',      'label' => 'рівні навчання' ],
 	[ 'icon' => 'i-pin',    'value' => 'Київ',   'label' => 'навчальний майданчик' ],
 ], $ab );
-update_field( 'steps', [
+update_field( 'field_fr_ab_steps', [
 	[ 'icon' => 'i-cone',   'title' => 'Поетапна програма',           'text' => 'від базових навичок до впевненого руху в місті' ],
 	[ 'icon' => 'i-target', 'title' => 'Практика в реальних умовах',  'text' => 'майданчик, місто, різні сценарії' ],
 	[ 'icon' => 'i-chart',  'title' => 'Вимірюваний прогрес',         'text' => 'Rider Card та чіткі критерії оцінювання' ],
@@ -544,7 +560,7 @@ update_field( 'gear_chips', [
 	[ 'icon' => 'i-jacket', 'text' => 'Повний комплект екіпірування' ],
 	[ 'icon' => 'i-wrench', 'text' => 'Регулярне обслуговування' ],
 ], $ab );
-update_field( 'final_text', 'Запишіться на пробний урок — і почніть з першого впевненого метра.', $ab );
+update_field( 'field_fr_ab_ftxt', 'Запишіться на пробний урок — і почніть з першого впевненого метра.', $ab );
 
 // ── Команда ─────────────────────────────────────────────────────────
 wp_update_post( [
@@ -575,7 +591,7 @@ update_field( 'gifts', [
 	  'text' => 'Номінали 2 000, 5 000 і 10 000 грн — отримувач сам обирає програму.',
 	  'price_note' => 'від 2 000 грн' ],
 ], $ct );
-update_field( 'steps', [
+update_field( 'field_fr_ct_steps', [
 	[ 'title' => 'Обираєте подарунок', 'text' => 'Урок, курс або власну суму — підкажемо, що краще для новачка.' ],
 	[ 'title' => 'Ми готуємо сертифікат', 'text' => 'Іменний, у фірмовому конверті. Електронний — одразу.' ],
 	[ 'title' => 'Вручаєте', 'text' => 'Отримувач телефонує нам і обирає зручну дату першого заняття.' ],
@@ -585,7 +601,7 @@ update_field( 'delivery', [
 	[ 'icon' => 'i-pin',   'title' => 'Самовивіз',    'text' => 'Забираєте на майданчику у Києві.' ],
 	[ 'icon' => 'i-ext',   'title' => 'Нова Пошта',   'text' => 'Відправляємо у будь-яке відділення по Україні.' ],
 ], $ct );
-update_field( 'form_intro', 'Залиште номер — передзвонимо, підкажемо номінал і оформимо сертифікат.', $ct );
+update_field( 'field_fr_ct_ftxt', 'Залиште номер — передзвонимо, підкажемо номінал і оформимо сертифікат.', $ct );
 
 // ── Підбір мотоцикла ────────────────────────────────────────────────
 // Кроки й модель оплати — зі старої сторінки, слово в слово за змістом.
@@ -595,7 +611,7 @@ wp_update_post( [
 	'post_excerpt' => 'Підберемо мотоцикл під ваш бюджет і зріст, перевіримо документи, проведемо діагностику й поторгуємося з продавцем.',
 ] );
 update_field( 'intro', 'Команда FreeRide підбере мотоцикл за вашими параметрами — за бюджетом, класом і моделлю. Працюємо в індивідуальному порядку й доводимо справу до кінця.', $pk );
-update_field( 'steps', [
+update_field( 'field_fr_pk_steps', [
 	[ 'title' => 'Визначаємося з моделлю',  'text' => 'Клас, кубатура й посадка під ваш зріст і досвід.' ],
 	[ 'title' => 'Шукаємо за бюджетом',     'text' => 'Добираємо варіанти, які справді відповідають вашим вимогам.' ],
 	[ 'title' => 'Перевіряємо документи',   'text' => 'Легальність і номери транспортного засобу — ще до виїзду до продавця.' ],
@@ -616,7 +632,7 @@ update_field( 'price_second_note', 'Половина суми, яку наш ф�
 update_field( 'price_logic',       'Не виторгували — не платите другу частину.', $pk );
 update_field( 'proof_value', '50%+', $pk );
 update_field( 'proof_text',  'клієнтів приходять за рекомендацією', $pk );
-update_field( 'form_intro',  'Розкажіть, який мотоцикл шукаєте й на яку суму — передзвонимо й обговоримо.', $pk );
+update_field( 'field_fr_pk_ftxt',  'Розкажіть, який мотоцикл шукаєте й на яку суму — передзвонимо й обговоримо.', $pk );
 
 // ── Політика конфіденційності ───────────────────────────────────────
 // Текст-риба. Справжній напишемо окремо: стара сторінка — чужий шаблон
@@ -688,7 +704,7 @@ wp_update_post( [
 	'post_title'   => 'Відгуки про FreeRide',
 	'post_excerpt' => 'Що кажуть ті, хто вже проїхав свої перші кілометри з нами.',
 ] );
-update_field( 'stats', [
+update_field( 'field_fr_rp_stats', [
 	[ 'icon' => 'i-check',  'value' => '98%',    'label' => 'рекомендують нас' ],
 	[ 'icon' => 'i-people', 'value' => '1 500+', 'label' => 'випускників' ],
 ], $rv );
@@ -702,7 +718,7 @@ update_field( 'google_count',  '161 відгук на Картах', $rv );
 // Basic: 5000 показів на місяць на всі віджети акаунта. Старий віджет
 // All-in-One Reviews (e84b5858…) лишився на безкоштовному тарифі з
 // лімітом 200 показів — для бойового сайту цього мало.
-update_field( 'elfsight_app', 'd3391210-19d7-4fe3-bc7d-dff380405686', $rv );
+update_field( 'field_fr_rp_elf', 'd3391210-19d7-4fe3-bc7d-dff380405686', $rv );
 update_field( 'press', [
 	[ 'name' => 'Motorcycle.ua' ],
 	[ 'name' => 'AUTO.RIA' ],
