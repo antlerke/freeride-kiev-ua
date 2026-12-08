@@ -2,7 +2,7 @@
   "_": "Шотліст фотоконтенту FreeRide. Один запис = один унікальний кадр, який може стояти у кількох слотах. Стиль — у style.md, він додається до кожного промпту як преамбула.",
   "version": "2026-11-24",
   "preamble": "Photorealistic editorial photograph for a Kyiv motorcycle school. Cinematic late-afternoon golden-hour light, warm backlight, long soft shadows. 35mm lens look, wide aperture, shallow depth of field, fine natural film grain. Muted warm grey-beige palette, desaturated green foliage, late-summer Ukrainian landscape. Exactly one bright accent in frame: the riding gear is matte black with bright grass-green (#69BE28) panels, piping and a green stripe on the helmet; the motorcycles are black and graphite with small green details. Absolutely no readable text, no logos, no brand badges on tanks or fairings, no licence plates, no watermarks, no billboards. No recognisable faces of identifiable people.",
-  "negative": "acid yellow, neon cyan, HDR look, oversharpened, plastic skin, fisheye distortion, text, lettering, watermark, logo, licence plate, deformed hands, extra limbs, duplicated wheels",
+  "negative": "acid yellow, neon cyan, HDR look, oversharpened, plastic skin, fisheye distortion, text, lettering, watermark, logo, licence plate, deformed hands, extra limbs, duplicated wheels, identical twin figures, cloned repeated people, same pose repeated, row of helmets",
   "shots": [
     {
       "id": "hero-home",
@@ -190,7 +190,7 @@
       "id": "band-viewpoint",
       "ar": "21:9",
       "size": "4K",
-      "prompt": "Three motorcyclists in black-and-green gear sitting on a low wall at a hilltop viewpoint, bikes parked behind them, all seen from behind looking out over a wide valley at sunset. The group sits RIGHT of centre; the LEFT third is dark foreground and sky.",
+      "prompt": "Three riders resting at a hilltop viewpoint at sunset, their bikes parked behind them, the group RIGHT of centre; the LEFT third is dark foreground and empty sky, deliberately simple so a white headline can sit over it. They must read as three different people in three different postures, never copies of one another: a tall rider stands at the edge of the drop with hands in jacket pockets, bare-headed, helmet hanging off the mirror of the bike behind him; a woman with a long dark braid sits sideways on the low wall with one boot drawn up, turned three-quarters away, her helmet set down on the stone beside her; the third, shorter and heavier, sits astride a parked bike leaning forward on the tank with his back to camera. Three different jacket cuts, three different builds, three different silhouettes. Only one loose helmet anywhere in the frame. No faces visible — everyone is seen from behind or in three-quarter back view.",
       "slots": [
         "docs/about.html .final-media"
       ]

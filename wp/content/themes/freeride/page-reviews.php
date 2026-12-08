@@ -151,10 +151,10 @@ while ( have_posts() ) :
 
 	<?php
 	/*
-	 * Відгуки з Google і Facebook. Малює їх Elfsight: він тримає власну
-	 * копію відгуків у себе, тому віддає всі, а не п'ять, як офіційний
-	 * Places API. Самі тексти до нас не потрапляють і в базі не
-	 * зберігаються — умови Google це прямо забороняють.
+	 * Відгуки з Google Карт. Малює їх Elfsight: він тримає власну копію
+	 * відгуків у себе, тому віддає всі, а не п'ять, як офіційний Places
+	 * API. Самі тексти до нас не потрапляють і в базі не зберігаються —
+	 * умови Google це прямо забороняють.
 	 *
 	 * data-elfsight-app-lazy навмисно: скрипт важкий, і вантажити його
 	 * тому, хто до цього блоку не догортав, немає сенсу — ні для
@@ -178,7 +178,6 @@ while ( have_posts() ) :
 			<div class="head-row" data-rev="up">
 				<h2><span class="slash"><i></i><i></i></span><?php echo $texts ? 'Нас оцінюють і поза сайтом' : 'Що говорять наші учні'; ?></h2>
 			</div>
-			<p class="muted" style="margin: -8px 0 18px">Відгуки з Google Карт — так, як їх залишили, без нашої правки.</p>
 			<div class="elfsight-app-<?php echo esc_attr( $elf ); ?>" data-elfsight-app-lazy></div>
 		</section>
 	<?php endif; ?>
@@ -222,12 +221,6 @@ while ( have_posts() ) :
 					</div>
 				<?php endif; ?>
 			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php if ( ! $vids && ! $texts ) : ?>
-		<section class="wrap" style="padding: 0 24px 48px">
-			<p>Відгуків ще немає. Додайте їх у розділі «Відгуки» в адмінці.</p>
 		</section>
 	<?php endif; ?>
 
