@@ -36,7 +36,9 @@
 .bk-day.is-on {
   background: var(--accent); border-color: var(--go-edge); color: var(--accent-on);
 }
-.bk-day.is-on s, .bk-day.is-on i { color: rgba(30,31,28,.72); }
+/* .72 давало на зеленому 4,09:1 — нижче за норму для дрібного
+   тексту. .85 тримає 5,4:1 і лишає підпис тихішим за цифру. */
+.bk-day.is-on s, .bk-day.is-on i { color: rgba(30,31,28,.85); }
 
 /* Години. Сітка, що сама добирає кількість колонок: о десятій ранку
    їх дев'ять, а ввечері може лишитися одна. */
@@ -94,7 +96,9 @@
 .bk-course.is-on {
   background: var(--accent-soft); border-color: var(--accent-mid); color: var(--accent-ink);
 }
-.bk-course.is-on s { color: inherit; opacity: .75; }
+/* Без приглушення: на світло-зеленому тлі навіть .75 опускало
+   підпис до 3,2:1. Він і так тихіший — дрібніший і не жирний. */
+.bk-course.is-on s { color: inherit; }
 
 /* Окремі години. Назва в них довша за код курсу, тож кнопка нижча
    й ширша; рядок пояснення стоїть над списком, бо без нього «Великий
