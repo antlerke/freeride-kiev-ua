@@ -113,6 +113,27 @@ while ( have_posts() ) :
 		<?php endif; ?>
 	</section>
 
+	<?php
+	// Фото окремим блоком, а не в шапці: у шапці кадр ріжеться під
+	// широку смугу, і вертикальному портретові там зрізало б голову.
+	// Перший кадр — той самий, що вгорі: він обкладинка, і починати
+	// галерею не з нього означало б загубити його в кінці.
+	$shots = function_exists( 'fr_mate_photos' ) ? fr_mate_photos( $mid ) : [];
+	if ( count( $shots ) > 1 ) :
+		?>
+		<section class="wrap mate-page" style="padding: 0 24px 48px">
+			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span><?php esc_html_e( 'Фото', 'freeride' ); ?></h2>
+			<?php
+			get_template_part( 'parts/photo-slider', null, [
+				'ids'   => $shots,
+				'size'  => 'large',
+				'fit'   => 'contain',
+				'label' => get_the_title(),
+			] );
+			?>
+		</section>
+	<?php endif; ?>
+
 	<?php if ( $fb || $own ) : ?>
 		<section class="wrap mate-page" style="padding: 0 24px 56px">
 			<h2 class="eyebrow-h"><span class="slash sm"><i></i><i></i></span><?php esc_html_e( 'Що кажуть учні', 'freeride' ); ?></h2>

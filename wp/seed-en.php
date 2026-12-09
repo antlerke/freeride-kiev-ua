@@ -335,11 +335,15 @@ $mates_en = [
 	'kostiantyn' => [
 		'slug'  => 'kostiantyn-kolot',
 		'name'  => 'Kostiantyn Kolot',
-		'role'  => 'Founder and head instructor',
-		'exp'   => '7+ years of teaching',
+		'role'  => 'Founder and chief instructor',
+		'exp'   => 'Instructor since 2011',
 		'gen'   => 'Kostiantyn',
-		'bio'   => '',
-		'tags'  => [],
+		// «Контраварійна підготовка» англійською тут і в курсах —
+		// defensive riding: термін уже стоїть в описі повного курсу,
+		// і два різні переклади одного й того ж читалися б як два
+		// різні предмети.
+		'bio'   => "Founder and director of the FreeRide motorcycle school, chief instructor, author of the defensive riding method for riders of motorcycles, ATVs and buggies. A veteran of the Russo-Ukrainian war.\n\nScooter rider since 2003, motorcyclist since 2008, riding instructor since 2011. Holds a university degree in education.\n\nA former athlete and coach in ITF taekwon-do, holder of a 2nd dan, taught by his older brother Ruslan.\n\nFounded the FreeRide motorcycle school in 2015.\n\nA prize-winner in supermoto racing and holder of two Iron Butt Association awards (1,000 miles in 24 hours and 1,500 miles in 36 hours). He has trained and taken professional development courses in Poland, Spain and Italy.\n\nYears of work with the MotoHelp team, analysing the causes of road accidents, together with his sporting, teaching and international experience, became the foundation of the FreeRide training method.",
+		'tags'  => [ 'Defensive riding', 'ATVs and buggies' ],
 	],
 	'ruslan' => [
 		'slug'  => 'ruslan-instructor',
@@ -369,6 +373,9 @@ foreach ( $mates_en as $uk_slug => $d ) {
 	update_field( 'appointer_id', get_field( 'appointer_id', $uk_id, false ), $en_id );
 	update_field( 'name_gen',     $d['gen'], $en_id );
 	update_field( 'specialties',  array_map( static fn( $t ) => [ 'tag' => $t ], $d['tags'] ), $en_id );
+	// Галерея — ті самі кадри: фотографія не має мови. Копіюємо сирі
+	// номери вкладень, інакше ACF віддасть масиви з усіма розмірами.
+	update_field( 'photos', (array) ( get_field( 'photos', $uk_id, false ) ?: [] ), $en_id );
 
 	WP_CLI::log( sprintf( '  інструктор %-18s → /en/instruktor/%s/', $d['name'], $d['slug'] ) );
 }

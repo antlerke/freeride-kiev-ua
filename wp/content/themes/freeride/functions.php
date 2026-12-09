@@ -145,6 +145,13 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 	if ( is_singular( FR_MATE ) ) {
 		fr_style( 'fr-pages', 'pages.css', [ 'fr-base' ] );
 	}
+	// Слайдер фото — скрізь, де показують інструкторів. Він зʼявляється
+	// лише в того, у кого кадрів більше одного, тож на решті сторінок
+	// це були б зайві два файли.
+	if ( is_singular( FR_MATE ) || is_page_template( [ 'page-about.php', 'page-team.php' ] ) ) {
+		fr_style( 'fr-slider', 'slider.css', [ 'fr-base' ] );
+		fr_script( 'fr-slider', 'slider.js' );
+	}
 	if ( is_page_template( [ 'page-certificate.php', 'page-bikepick.php', 'page-legal.php' ] ) ) {
 		fr_style( 'fr-services', 'services.css', [ 'fr-base' ] );
 	}

@@ -1,0 +1,155 @@
+/* Слайдер фотографій — сторінка інструктора і його картка.
+
+   Доріжка це звичайний горизонтальний скрол зі snap: гортання пальцем
+   працює саме́, без JS, а стрілки й крапки лише дублюють його для миші
+   та клавіатури. */
+
+.pslide { position: relative; }
+
+.pslide-track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: inherit;
+}
+.pslide-track::-webkit-scrollbar { display: none; }
+.pslide-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.pslide-item {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  min-width: 0;
+}
+.pslide-item img { display: block; width: 100%; height: 100%; }
+
+/* Кадри одного інструктора бувають різних пропорцій: вертикальний
+   портрет і широкий знімок із траси. `cover` у картці ріже обидва під
+   одну рамку — там важлива рівна сітка. На сторінці інструктора ріже
+   вже не можна: вертикальному кадру зрізало б голову, тож там рамка
+   фіксована, а кадр вписується в неї цілком. */
+.pslide.is-cover .pslide-item img { object-fit: cover; }
+/* На сторінці інструктора слайдер стоїть окремим блоком, тож рамку
+   й заокруглення бере на себе він сам — у картці їх дає сама картка. */
+.pslide.is-contain { border-radius: 18px; overflow: hidden; }
+.pslide.is-contain .pslide-item {
+  position: relative;
+  aspect-ratio: 3/2;
+  background: var(--ground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pslide.is-contain .pslide-item img { object-fit: contain; position: relative; z-index: 1; }
+
+/* Той самий кадр, розмитий, на всю рамку — замість порожніх смуг
+   обабіч вертикального знімка.
+   `img` у селекторі обовʼязковий: правило вище теж цілиться в img, і
+   без нього воно сильніше за це. Тоді розмитий дублікат лишається
+   в потоці, стає другим елементом рядка — і обидва кадри стискаються
+   рівно вдвічі. */
+.pslide.is-contain .pslide-item img.pslide-blur {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(26px) saturate(.72);
+  scale: 1.18;
+  opacity: .55;
+}
+
+/* ── Стрілки ───────────────────────────────────────────────────── */
+.pslide-nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgba(30, 31, 28, .18);
+  cursor: pointer;
+  padding: 0;
+}
+.pslide-nav[hidden] { display: none; }
+.pslide-prev { left: 10px; }
+.pslide-next { right: 10px; }
+.pslide-prev svg { rotate: 90deg; }
+.pslide-next svg { rotate: -90deg; }
+.pslide-nav:hover { background: #fff; }
+.pslide-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pslide-nav:disabled { opacity: .35; cursor: default; }
+
+/* ── Крапки ────────────────────────────────────────────────────── */
+.pslide-dots {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(30, 31, 28, .42);
+  backdrop-filter: blur(3px);
+}
+.pslide-dots button {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pslide-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .5);
+  transition: background 160ms ease, scale 160ms ease;
+}
+.pslide-dots button[aria-current] i { background: #fff; scale: 1.25; }
+.pslide-dots button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 50%; }
+
+/* ── Картка інструктора ────────────────────────────────────────── */
+/* Усю картку накриває невидиме посилання на сторінку інструктора. Якби
+   доріжка ловила вказівник, клік по фото перестав би відкривати
+   сторінку — а це головна дія картки. Тому доріжку вказівник проходить
+   наскрізь, гортають її стрілками й крапками, і скрол їй не потрібен. */
+.pslide.is-card .pslide-track { pointer-events: none; overflow: hidden; }
+.pslide.is-card .pslide-item { aspect-ratio: 4/3; }
+.pslide.is-card .pslide-nav { width: 30px; height: 30px; }
+.pslide.is-card .pslide-prev { left: 7px; }
+.pslide.is-card .pslide-next { right: 7px; }
+.pslide.is-card .pslide-dots { bottom: 7px; padding: 4px 7px; }
+
+/* На миші стрілки спливають при наведенні — у спокої картка лишається
+   фотографією, а не пультом. На дотику наведення немає, тож там вони
+   видні завжди (правило нижче вмикається лише там, де є hover). */
+@media (hover: hover) {
+  .pslide.is-card .pslide-nav { opacity: 0; transition: opacity 160ms ease; }
+  .mate:hover .pslide-nav,
+  .pslide.is-card .pslide-nav:focus-visible { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pslide-track { scroll-behavior: auto; }
+  .pslide-dots i { transition: none; }
+}
+
+@media (max-width: 720px) {
+  .pslide-nav { width: 34px; height: 34px; }
+  .pslide.is-contain .pslide-item { aspect-ratio: 4/3; }
+}

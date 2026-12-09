@@ -8,6 +8,9 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
 SRC="$ROOT/docs/assets/photos"
+# Справжні знімки людей лежать окремо від згенерованих кадрів і ніколи
+# не перезбираються — див. photos/real/README.md.
+REAL="$ROOT/photos/real"
 [ -d "$SRC" ] || { echo "Немає $SRC — спершу generate.py, потім apply.py" >&2; exit 1; }
 
 if [ -n "${REMOTE:-}" ]; then
@@ -17,6 +20,7 @@ if [ -n "${REMOTE:-}" ]; then
   echo "→ Копіюю кадри на $REMOTE"
   ssh "$REMOTE" 'mkdir -p /var/tmp/freeride-photos && rm -f /var/tmp/freeride-photos/*.jpg'
   scp -q "$SRC"/*.jpg "$REMOTE:/var/tmp/freeride-photos/"
+  [ -d "$REAL" ] && scp -q "$REAL"/*.jpg "$REMOTE:/var/tmp/freeride-photos/"
   # на сервері стек піднятий прод-оверлеєм: локальний override публікує
   # порт на 0.0.0.0, а Docker пише власні правила в iptables повз фаєрвол
   ssh "$REMOTE" 'cd /opt/freeride && SRC_OVERRIDE=/var/tmp/freeride-photos \
@@ -25,7 +29,9 @@ if [ -n "${REMOTE:-}" ]; then
   exit 0
 fi
 
-[ -n "${SRC_OVERRIDE:-}" ] && SRC="$SRC_OVERRIDE"
+# На сервері всі кадри вже зведені в одну теку попереднім кроком, тож
+# другого джерела там немає — інакше той самий файл поїхав би двічі.
+if [ -n "${SRC_OVERRIDE:-}" ]; then SRC="$SRC_OVERRIDE"; REAL=""; fi
 cd "$ROOT/wp"
 if docker compose version >/dev/null 2>&1; then DC="docker compose"
 elif command -v docker-compose >/dev/null 2>&1; then DC="docker-compose"
@@ -35,6 +41,7 @@ else echo "Не знайдено ні docker compose, ні docker-compose" >&2; 
 STAGE="$ROOT/wp/content/uploads/_in"
 mkdir -p "$STAGE"
 cp -f "$SRC"/*.jpg "$STAGE/"
+[ -n "$REAL" ] && [ -d "$REAL" ] && cp -f "$REAL"/*.jpg "$STAGE/"
 cp -f "$HERE/wp-map.json" "$STAGE/"
 cp -f "$HERE/import.php" "$STAGE/"
 echo "→ $(ls -1 "$STAGE"/*.jpg | wc -l | tr -d ' ') кадрів підготовлено"

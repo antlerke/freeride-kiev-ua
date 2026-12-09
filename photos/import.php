@@ -152,6 +152,62 @@ foreach ( (array) ( $cfg['courses'] ?? [] ) as $slug => $fields ) {
 	}
 }
 
+WP_CLI::log( 'Інструктори:' );
+foreach ( (array) ( $cfg['mates'] ?? [] ) as $slug => $d ) {
+	if ( '_' === $slug || ! is_array( $d ) ) {
+		continue;
+	}
+	$mid = fr_by_slug( 'fr_mate', $slug );
+	if ( ! $mid ) {
+		WP_CLI::log( "  пропуск $slug: інструктора немає" );
+		continue;
+	}
+
+	// Опис кадру ставимо до того, як його кудись підставити: alt живе
+	// на самому вкладенні, тож один раз на файл, а не на кожне місце,
+	// де він показується.
+	foreach ( (array) ( $d['alt'] ?? [] ) as $shot => $alt ) {
+		$aid = fr_photo_id( $shot );
+		if ( $aid ) {
+			update_post_meta( $aid, '_wp_attachment_image_alt', $alt );
+		}
+	}
+
+	if ( ! empty( $d['thumbnail'] ) ) {
+		fr_photo_set( $mid, 'thumbnail', $d['thumbnail'] );
+	}
+
+	$gal = [];
+	foreach ( (array) ( $d['photos'] ?? [] ) as $shot ) {
+		$aid = fr_photo_id( $shot );
+		if ( $aid ) {
+			$gal[] = $aid;
+		} else {
+			WP_CLI::log( "  пропуск photos ($shot): файлу немає" );
+		}
+	}
+	if ( $gal ) {
+		update_field( 'photos', $gal, $mid );
+		WP_CLI::log( "  #$mid · photos ← " . count( $gal ) . ' кадр(и)' );
+	}
+
+	// Англійський двійник показує ті самі фото: знімок мови не має,
+	// а копіює їх зазвичай seed-en.php — але він ганяється до імпорту,
+	// і без цього рядка галерея англійською лишалася б порожньою
+	// до наступного деплою.
+	$en = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $mid, 'en' ) : 0;
+	if ( $en && get_post( $en ) ) {
+		$thumb = (int) get_post_thumbnail_id( $mid );
+		if ( $thumb ) {
+			set_post_thumbnail( $en, $thumb );
+		}
+		if ( $gal ) {
+			update_field( 'photos', $gal, $en );
+		}
+		WP_CLI::log( "  #$en · те саме англійською" );
+	}
+}
+
 // Галерею наповнює photos/old-site.php — альбомами зі старого сайту.
 // Власної «добірки» на сторінці більше немає, тож і ставити сюди нічого.
 

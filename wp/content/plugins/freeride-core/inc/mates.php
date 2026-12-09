@@ -85,6 +85,16 @@ add_action( 'acf/init', static function (): void {
 				'instructions' => 'companyUserId з Appointer. Потрібен, щоб на картці показувалася оцінка учнів. Порожньо — оцінки не буде.',
 			],
 			[
+				'key' => 'field_fr_m_photos', 'name' => 'photos', 'label' => 'Фотографії',
+				'type' => 'gallery', 'mime_types' => 'jpg,jpeg,png,webp',
+				'insert' => 'append', 'preview_size' => 'medium',
+				// Головне зображення запису лишається обкладинкою — воно
+				// стоїть у шапці сторінки й у картці на «Про нас». Сюди
+				// кладуть решту кадрів; слайдер показує обкладинку першою,
+				// а далі ці. Один кадр — слайдера немає взагалі.
+				'instructions' => 'Додаткові кадри для слайдера: на сторінці інструктора і в його картці. Обкладинка (головне зображення запису) показується першою й сюди не потрібна. Поки кадр один — слайдера немає.',
+			],
+			[
 				'key' => 'field_fr_m_tags', 'name' => 'specialties', 'label' => 'Спеціалізація',
 				'type' => 'repeater', 'layout' => 'table', 'button_label' => 'Додати',
 				'sub_fields' => [ [ 'key' => 'field_fr_m_tag', 'name' => 'tag', 'label' => 'Напрям', 'type' => 'text', 'required' => 1 ] ],
@@ -111,3 +121,30 @@ add_action( 'manage_' . FR_MATE . '_posts_custom_column', static function ( stri
 	if ( 'fr_exp'  === $col ) { echo esc_html( (string) get_field( 'experience', $id ) ); }
 	if ( 'fr_ord'  === $col ) { echo (int) get_post_field( 'menu_order', $id ); }
 }, 10, 2 );
+
+/**
+ * Усі кадри інструктора, в порядку показу.
+ *
+ * Обкладинка завжди перша: саме її людина бачила в картці, перш ніж
+ * натиснути, — і перескакувати на чуже фото після переходу було б
+ * підміною. Далі йде галерея; якщо обкладинку поклали і в неї, другий
+ * раз вона не зʼявиться.
+ *
+ * @return int[] ID вкладень.
+ */
+function fr_mate_photos( int $mate_id ): array {
+	$ids = [];
+	$thumb = (int) get_post_thumbnail_id( $mate_id );
+	if ( $thumb ) {
+		$ids[] = $thumb;
+	}
+	// `false` третім аргументом — сирі значення: галерея інакше віддає
+	// масиви з усіма розмірами, а потрібні лише номери.
+	foreach ( (array) ( get_field( 'photos', $mate_id, false ) ?: [] ) as $id ) {
+		$id = (int) $id;
+		if ( $id && ! in_array( $id, $ids, true ) ) {
+			$ids[] = $id;
+		}
+	}
+	return $ids;
+}

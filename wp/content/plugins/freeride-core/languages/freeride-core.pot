@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T19:36:34+00:00\n"
+"POT-Creation-Date: 2026-12-09T19:04:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: freeride-core\n"
@@ -83,7 +83,7 @@ msgid "інструктор"
 msgstr ""
 
 #: inc/cpt.php:30
-#: inc/seo.php:414
+#: inc/seo.php:418
 msgid "Курси"
 msgstr ""
 
@@ -93,7 +93,7 @@ msgstr ""
 
 #: inc/pricing.php:115
 #: inc/seo.php:203
-#: inc/seo.php:296
+#: inc/seo.php:300
 msgid "грн"
 msgstr ""
 
@@ -179,64 +179,64 @@ msgstr ""
 msgid "Досвід, спеціалізація та запис на заняття онлайн."
 msgstr ""
 
-#: inc/seo.php:245
-msgid "Мотошкола FreeRide у Києві: навчання керуванню мотоциклом від майданчика до реального міського руху. Чотири програми, мотоцикл і екіпірування наші."
+#: inc/seo.php:249
+msgid "Мотошкола в Києві FreeRide - якісне навчання на права кат. А ☎+38 (099) 757-99-57"
 msgstr ""
 
-#: inc/seo.php:248
+#: inc/seo.php:252
 msgid "Курси мотошколи FreeRide у Києві: чотири програми від майданчика до міського руху, від 5 до 20 годин практики. Мотоцикл і екіпірування входять у ціну."
 msgstr ""
 
 #. translators: %s — назва пробного уроку.
-#: inc/seo.php:300
+#: inc/seo.php:304
 #, php-format
 msgid "%s на мотоциклі в Києві"
 msgstr ""
 
-#: inc/seo.php:307
+#: inc/seo.php:311
 msgid "курс"
 msgstr ""
 
 #. translators: %s — назва курсу.
-#: inc/seo.php:309
+#: inc/seo.php:313
 #, php-format
 msgid "Курс «%s»"
 msgstr ""
 
-#: inc/seo.php:337
+#: inc/seo.php:341
 msgid "Мотошкола FreeRide у Києві — навчання на категорію А"
 msgstr ""
 
 #. translators: %s — назва сторінки, у якій уже є слово FreeRide.
-#: inc/seo.php:352
+#: inc/seo.php:356
 #, php-format
 msgid "%s — мотошкола у Києві"
 msgstr ""
 
-#: inc/seo.php:412
+#: inc/seo.php:416
 msgid "Курси та ціни мотошколи FreeRide у Києві"
 msgstr ""
 
-#: inc/seo.php:413
+#: inc/seo.php:417
 msgid "Курси мотошколи FreeRide"
 msgstr ""
 
-#: inc/seo.php:415
+#: inc/seo.php:419
 msgid "Головна"
 msgstr ""
 
-#: inc/seo.php:416
+#: inc/seo.php:420
 msgid "Помилка 404: сторінку не знайдено"
 msgstr ""
 
-#: inc/seo.php:417
+#: inc/seo.php:421
 msgid "Архів"
 msgstr ""
 
-#: inc/seo.php:418
+#: inc/seo.php:422
 msgid "Результати пошуку для"
 msgstr ""
 
-#: inc/seo.php:419
+#: inc/seo.php:423
 msgid "Мотошкола FreeRide"
 msgstr ""

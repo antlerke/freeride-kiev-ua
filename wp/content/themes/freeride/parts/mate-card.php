@@ -24,12 +24,30 @@ $rating = ( $apid && function_exists( 'fr_ap_rating' ) ) ? fr_ap_rating( $apid )
 			printf( esc_html__( 'Сторінка інструктора %s', 'freeride' ), esc_html( get_the_title( $m ) ) );
 			?></span>
 	</a>
-	<div class="mate-photo<?php echo has_post_thumbnail( $m->ID ) ? '' : ' ph'; ?>">
-		<?php echo has_post_thumbnail( $m->ID )
-			? get_the_post_thumbnail( $m->ID, 'fr-card', [ 'alt' => '', 'loading' => 'lazy' ] )
-			/* translators: %s — імʼя інструктора. */
-			: sprintf( esc_html__( '[ФОТО: інструктор %s]', 'freeride' ), esc_html( get_the_title( $m ) ) ); ?>
-	</div>
+	<?php
+	// Кадрів у інструктора буває кілька — тоді замість однієї картинки
+	// слайдер. Клік по фото лишається кліком по картці: доріжка
+	// вказівник не ловить (див. slider.css), гортають стрілками.
+	$shots = function_exists( 'fr_mate_photos' ) ? fr_mate_photos( $m->ID ) : [];
+	if ( count( $shots ) > 1 ) :
+		get_template_part( 'parts/photo-slider', null, [
+			'ids'   => $shots,
+			'size'  => 'fr-card',
+			'fit'   => 'cover',
+			'card'  => true,
+			'label' => get_the_title( $m ),
+		] );
+	else :
+		?>
+		<div class="mate-photo<?php echo has_post_thumbnail( $m->ID ) ? '' : ' ph'; ?>">
+			<?php echo has_post_thumbnail( $m->ID )
+				? get_the_post_thumbnail( $m->ID, 'fr-card', [ 'alt' => '', 'loading' => 'lazy' ] )
+				/* translators: %s — імʼя інструктора. */
+				: sprintf( esc_html__( '[ФОТО: інструктор %s]', 'freeride' ), esc_html( get_the_title( $m ) ) ); ?>
+		</div>
+		<?php
+	endif;
+	?>
 	<div class="mate-body">
 		<div>
 			<b><?php echo esc_html( get_the_title( $m ) ); ?></b>

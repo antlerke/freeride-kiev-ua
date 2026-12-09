@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T19:36:34+00:00\n"
+"POT-Creation-Date: 2026-12-09T19:04:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: freeride\n"
@@ -139,15 +139,15 @@ msgstr ""
 msgid "Меню в підвалі"
 msgstr ""
 
-#: header.php:14
+#: header.php:12
 msgid "До основного вмісту"
 msgstr ""
 
-#: header.php:37
+#: header.php:35
 msgid "Запис на урок"
 msgstr ""
 
-#: header.php:41
+#: header.php:39
 msgid "Меню"
 msgstr ""
 
@@ -270,11 +270,11 @@ msgstr ""
 msgid "Немає звʼязку. Спробуйте ще раз."
 msgstr ""
 
-#: inc/template-tags.php:357
+#: inc/template-tags.php:377
 msgid "Відгуки живуть у Google, а показує їх сторонній сервіс Elfsight. Щоб завантажити їх, потрібна ваша згода."
 msgstr ""
 
-#: inc/template-tags.php:358
+#: inc/template-tags.php:378
 msgid "Показати відгуки"
 msgstr ""
 
@@ -958,16 +958,54 @@ msgid "Сторінка інструктора %s"
 msgstr ""
 
 #. translators: %s — імʼя інструктора.
-#: parts/mate-card.php:31
+#: parts/mate-card.php:46
 #: single-fr_mate.php:45
 #, php-format
 msgid "[ФОТО: інструктор %s]"
 msgstr ""
 
 #. translators: 1 — оцінка на кшталт «4,9», 2 — кількість відгуків, 3 — слово «відгук» у потрібній формі.
-#: parts/mate-card.php:47
+#: parts/mate-card.php:65
 #, php-format
 msgid "Оцінка учнів: %1$s з 5, %2$d %3$s"
+msgstr ""
+
+#. translators: %s — імʼя інструктора.
+#: parts/photo-slider.php:37
+#, php-format
+msgid "Фотографії: %s"
+msgstr ""
+
+#: parts/photo-slider.php:38
+msgid "Фотографії"
+msgstr ""
+
+#: parts/photo-slider.php:41
+msgid "слайдер"
+msgstr ""
+
+#: parts/photo-slider.php:46
+msgid "слайд"
+msgstr ""
+
+#. translators: 1 — номер кадру, 2 — скільки їх усього.
+#: parts/photo-slider.php:49
+#, php-format
+msgid "%1$d з %2$d"
+msgstr ""
+
+#: parts/photo-slider.php:82
+msgid "Попереднє фото"
+msgstr ""
+
+#: parts/photo-slider.php:87
+msgid "Наступне фото"
+msgstr ""
+
+#. translators: %d — номер кадру.
+#: parts/photo-slider.php:98
+#, php-format
+msgid "Фото %d"
 msgstr ""
 
 #. translators: %s — код курсу, наприклад STREET.
@@ -1132,28 +1170,32 @@ msgstr ""
 msgid "Записатися до %s"
 msgstr ""
 
-#: single-fr_mate.php:118
+#: single-fr_mate.php:125
+msgid "Фото"
+msgstr ""
+
+#: single-fr_mate.php:139
 msgid "Що кажуть учні"
 msgstr ""
 
-#: single-fr_mate.php:122
+#: single-fr_mate.php:143
 msgid "Після занять"
 msgstr ""
 
 #. translators: %d — оцінка від 1 до 5.
-#: single-fr_mate.php:130
+#: single-fr_mate.php:151
 #, php-format
 msgid "%d з 5"
 msgstr ""
 
-#: single-fr_mate.php:137
+#: single-fr_mate.php:158
 msgid "Перевірений"
 msgstr ""
 
-#: single-fr_mate.php:148
+#: single-fr_mate.php:169
 msgid "Запрошення лишити відгук приходить лише тому, хто був на занятті. Тому ці оцінки без імен — і тому їх неможливо написати збоку."
 msgstr ""
 
-#: single-fr_mate.php:153
+#: single-fr_mate.php:174
 msgid "Історії випускників"
 msgstr ""
