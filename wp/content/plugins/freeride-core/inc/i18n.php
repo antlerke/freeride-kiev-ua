@@ -212,3 +212,37 @@ add_filter( 'acf/location/rule_match/page_type', static function ( $match, $rule
 
 	return in_array( $post, array_map( 'intval', pll_get_post_translations( $front ) ), true );
 }, 10, 3 );
+
+/**
+ * Опис кадру англійською.
+ *
+ * Polylang не перекладає медіа на цьому сайті: вкладення одне на обидві
+ * мови, і alt у нього теж один. Доки всі кадри були згенеровані й
+ * декоративні (alt=""), це нічого не означало. Зі справжніми знімками
+ * майданчика alt став змістовним — і без цього фільтра на англійських
+ * сторінках читач екрана чув би українську.
+ *
+ * Переклад кладе photos/import.php у мету `_fr_alt_en` поруч зі звичним
+ * `_wp_attachment_image_alt`. Немає перекладу — лишається оригінал:
+ * українська краща за порожнечу.
+ */
+add_filter( 'wp_get_attachment_image_attributes', static function ( $attr, $attachment ) {
+	if ( empty( $attr['alt'] ) || ! $attachment instanceof WP_Post ) {
+		return $attr;
+	}
+	if ( ! function_exists( 'pll_default_language' ) ) {
+		return $attr;
+	}
+	$lang = fr_lang();
+	$def  = (string) pll_default_language( 'slug' );
+	if ( '' === $lang || $lang === $def ) {
+		return $attr;
+	}
+
+	$en = get_post_meta( $attachment->ID, '_fr_alt_' . $lang, true );
+	if ( is_string( $en ) && '' !== $en ) {
+		$attr['alt'] = $en;
+	}
+
+	return $attr;
+}, 10, 2 );

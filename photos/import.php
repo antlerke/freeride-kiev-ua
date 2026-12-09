@@ -86,6 +86,10 @@ function fr_photo_id( $shot ) {
 
 /** Ставить одне поле. $field === 'thumbnail' → головне зображення запису. */
 function fr_photo_set( $post_id, $field, $shot ) {
+	// Ключ «_» у будь-якому розділі — це пояснення для людини, не поле.
+	if ( '_' === $field || ! is_string( $shot ) ) {
+		return;
+	}
 	if ( ! $post_id ) {
 		WP_CLI::log( "  пропуск $field ($shot): запису немає" );
 		return;
@@ -116,6 +120,40 @@ function fr_by_slug( $type, $slug ) {
 	return $p ? (int) $p[0] : 0;
 }
 
+// Опис кадру живе на самому вкладенні, тож ставимо його один раз на файл,
+// до того як кудись підставити, — а не на кожне місце, де кадр показується.
+// Раніше це вміли тільки інструктори; справжні фото з майданчика так само
+// потребують опису, тож розділ став загальним.
+$alts = 0;
+foreach ( (array) ( $cfg['alt'] ?? [] ) as $shot => $alt ) {
+	if ( '_' === $shot || ! is_string( $alt ) ) {
+		continue;
+	}
+	$aid = fr_photo_id( $shot );
+	if ( $aid ) {
+		update_post_meta( $aid, '_wp_attachment_image_alt', $alt );
+		$alts++;
+	}
+}
+// Переклади опису — окремою метою на тому ж вкладенні: Polylang не
+// перекладає медіа, а підставляє переклад фільтр у freeride-core.
+foreach ( (array) $cfg as $section => $items ) {
+	if ( ! preg_match( '/^alt_([a-z]{2})$/', (string) $section, $m ) || ! is_array( $items ) ) {
+		continue;
+	}
+	foreach ( $items as $shot => $alt ) {
+		if ( '_' === $shot || ! is_string( $alt ) ) {
+			continue;
+		}
+		$aid = fr_photo_id( $shot );
+		if ( $aid ) {
+			update_post_meta( $aid, '_fr_alt_' . $m[1], $alt );
+			$alts++;
+		}
+	}
+}
+WP_CLI::log( "Описи кадрів: $alts" );
+
 WP_CLI::log( 'Загальні зображення:' );
 foreach ( (array) ( $cfg['options'] ?? [] ) as $field => $shot ) {
 	if ( '_' === $field ) {
@@ -138,6 +176,9 @@ foreach ( (array) ( $cfg['front_page'] ?? [] ) as $field => $shot ) {
 
 WP_CLI::log( 'Сторінки:' );
 foreach ( (array) ( $cfg['pages'] ?? [] ) as $slug => $fields ) {
+	if ( '_' === $slug || ! is_array( $fields ) ) {
+		continue;
+	}
 	$pid = fr_by_slug( 'page', $slug );
 	foreach ( (array) $fields as $field => $shot ) {
 		fr_photo_set( $pid, $field, $shot );
@@ -146,6 +187,9 @@ foreach ( (array) ( $cfg['pages'] ?? [] ) as $slug => $fields ) {
 
 WP_CLI::log( 'Курси:' );
 foreach ( (array) ( $cfg['courses'] ?? [] ) as $slug => $fields ) {
+	if ( '_' === $slug || ! is_array( $fields ) ) {
+		continue;
+	}
 	$cid = fr_by_slug( 'fr_course', $slug );
 	foreach ( (array) $fields as $field => $shot ) {
 		fr_photo_set( $cid, $field, $shot );
@@ -161,16 +205,6 @@ foreach ( (array) ( $cfg['mates'] ?? [] ) as $slug => $d ) {
 	if ( ! $mid ) {
 		WP_CLI::log( "  пропуск $slug: інструктора немає" );
 		continue;
-	}
-
-	// Опис кадру ставимо до того, як його кудись підставити: alt живе
-	// на самому вкладенні, тож один раз на файл, а не на кожне місце,
-	// де він показується.
-	foreach ( (array) ( $d['alt'] ?? [] ) as $shot => $alt ) {
-		$aid = fr_photo_id( $shot );
-		if ( $aid ) {
-			update_post_meta( $aid, '_wp_attachment_image_alt', $alt );
-		}
 	}
 
 	if ( ! empty( $d['thumbnail'] ) ) {

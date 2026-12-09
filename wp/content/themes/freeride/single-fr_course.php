@@ -45,7 +45,13 @@ while ( have_posts() ) :
 	?>
 	<section class="chero">
 		<div class="chero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
-			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] ) : esc_html__( '[ФОТО курсу: горизонтальний кадр під усю ширину]', 'freeride' ); ?>
+			<?php
+			// alt беремо з самого вкладення, а не глушимо порожнім рядком:
+			// тут тепер справжні знімки з майданчика, і вони несуть зміст.
+			// У кадрів без опису (згенерованих) WordPress однаково віддасть
+			// alt="", тож для них нічого не змінюється.
+			?>
+			<?php echo has_post_thumbnail() ? get_the_post_thumbnail( null, 'fr-hero' ) : esc_html__( '[ФОТО курсу: горизонтальний кадр під усю ширину]', 'freeride' ); ?>
 		</div>
 		<div class="chero-veil"></div>
 		<div class="wrap chero-in">

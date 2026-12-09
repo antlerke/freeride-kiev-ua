@@ -49,7 +49,7 @@ while ( have_posts() ) :
 	<section class="hero hero-page">
 		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?><?php echo $tall ? ' is-tall' : ''; ?>">
 			<?php echo has_post_thumbnail()
-				? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] )
+				? get_the_post_thumbnail( null, 'fr-hero' )
 				/* translators: %s — імʼя інструктора. */
 				: sprintf( esc_html__( '[ФОТО: інструктор %s]', 'freeride' ), esc_html( get_the_title() ) ); ?>
 		</div>

@@ -1,9 +1,41 @@
 {
   "_": "Куди який кадр їде у WordPress. thumbnail = головне зображення запису, інше — поле Secure Custom Fields. Шаблони теми вже вміють і те, і те: доки зображення немає, вони показують текстову заглушку.",
+  "alt": {
+    "_": "Опис кадру для alt. Живе на вкладенні, тож один раз на файл — хоч би в скількох місцях він показувався. Порожній alt у згенерованих кадрів навмисний: вони декоративні. У справжніх фото з людьми опис обовʼязковий.",
+    "mvc-pad-wide": "Учні на мотоциклах на навчальному майданчику біля МВЦ у Києві",
+    "mvc-first-lesson": "Інструктор FreeRide пояснює учениці керування мотоциклом на майданчику",
+    "mvc-brief": "Інструктор розбирає вправу з учнем перед заїздом",
+    "mvc-solo-pad": "Учень відпрацьовує вправу на мотоциклі на закритому майданчику",
+    "mvc-cones-lesson": "Інструктор показує вправу на мотоциклі, позаду — траса з конусів",
+    "mvc-slalom": "Мотоцикл проходить слалом між конусами на майданчику",
+    "mvc-ride": "Мотоцикліст у русі на навчальному майданчику",
+    "mvc-tourer-lean": "Важкий мотоцикл у крутому повороті навколо конуса",
+    "mate-kostiantyn-supermoto": "Костянтин Колот у повороті на супермото-мотоциклі",
+    "mate-kostiantyn-army": "Костянтин Колот у військовій формі та шоломі",
+    "mate-kostiantyn-track": "Костянтин Колот у нахилі на спортивному мотоциклі на треку",
+    "mate-ruslan-moto": "Руслан у військовій формі біля мотоцикла",
+    "mate-ruslan-buggy": "Руслан за кермом багі у військовому спорядженні"
+  },
+  "alt_en": {
+    "_": "Те саме англійською. Polylang не перекладає медіа: вкладення одне на дві мови, тож переклад лежить окремою метою, а фільтр у freeride-core підставляє його на англійських сторінках.",
+    "mvc-pad-wide": "Students riding motorcycles at the FreeRide training ground near the IEC in Kyiv",
+    "mvc-first-lesson": "A FreeRide instructor explaining motorcycle controls to a student at the training ground",
+    "mvc-brief": "An instructor going through an exercise with a student before the run",
+    "mvc-solo-pad": "A student practising an exercise on a motorcycle at a closed training ground",
+    "mvc-cones-lesson": "An instructor demonstrating an exercise, with a cone course behind him",
+    "mvc-slalom": "A motorcycle weaving through a cone slalom at the training ground",
+    "mvc-ride": "A motorcyclist riding at the training ground",
+    "mvc-tourer-lean": "A heavy motorcycle leaning hard around a cone",
+    "mate-kostiantyn-supermoto": "Kostiantyn Kolot cornering on a supermoto",
+    "mate-kostiantyn-army": "Kostiantyn Kolot in military uniform and helmet",
+    "mate-kostiantyn-track": "Kostiantyn Kolot leaning into a corner on a sports bike on track",
+    "mate-ruslan-moto": "Ruslan in military uniform beside a motorcycle",
+    "mate-ruslan-buggy": "Ruslan driving a buggy in military gear"
+  },
   "options": {
     "_": "Поля на сторінці «Контакти сайту → Зображення за замовчуванням». Їх беруть сторінки, у яких свого кадру не передбачено: «Команда», «Калькулятор», «Відгуки» і каталог курсів.",
     "final_image_default": "band-viewpoint",
-    "courses_hero": "hero-courses"
+    "courses_hero": "mvc-pad-wide"
   },
   "front_page": {
     "thumbnail": "hero-home",
@@ -49,47 +81,39 @@
     }
   },
   "courses": {
+    "_": "Кадр добирається під характер курсу: «Початківець» — майданчик і конуси, «Інтенсив» — слалом, «Базовий» — рух, «Повний курс» — складний маневр на важкій техніці. Усі зняті на майданчику біля МВЦ.",
     "gorod": {
-      "thumbnail": "stage-pad",
+      "thumbnail": "mvc-cones-lesson",
       "final_image": "band-serpentine"
     },
     "intensiv": {
-      "thumbnail": "stage-drills",
+      "thumbnail": "mvc-slalom",
       "final_image": "band-serpentine"
     },
     "bazovyj": {
-      "thumbnail": "stage-city",
+      "thumbnail": "mvc-ride",
       "final_image": "band-serpentine"
     },
     "polnyj-kurs": {
-      "thumbnail": "stage-road",
+      "thumbnail": "mvc-tourer-lean",
       "final_image": "band-serpentine"
     },
     "probnyj": {
-      "thumbnail": "hero-probnyj",
+      "thumbnail": "mvc-first-lesson",
       "final_image": "band-serpentine",
-      "why_0_image": "trial-keys",
-      "why_1_image": "trial-assess"
+      "why_0_image": "mvc-solo-pad",
+      "why_1_image": "mvc-brief"
     }
   },
   "mates": {
-    "_": "Інструктори за слагом. thumbnail — обкладинка (шапка сторінки і картка на «Про нас»), photos — решта кадрів для слайдера; обкладинку в photos дублювати не треба, шаблон ставить її першою сам. alt — опис кадру для читача екрана й пошуку.",
+    "_": "Інструктори за слагом. thumbnail — обкладинка (шапка сторінки і картка на «Про нас»), photos — решта кадрів для слайдера; обкладинку в photos дублювати не треба, шаблон ставить її першою сам. Описи кадрів — у загальному розділі «alt».",
     "kostiantyn": {
       "thumbnail": "mate-kostiantyn-supermoto",
-      "photos": [ "mate-kostiantyn-army", "mate-kostiantyn-track" ],
-      "alt": {
-        "mate-kostiantyn-supermoto": "Костянтин Колот у повороті на супермото-мотоциклі",
-        "mate-kostiantyn-army": "Костянтин Колот у військовій формі та шоломі",
-        "mate-kostiantyn-track": "Костянтин Колот у нахилі на спортивному мотоциклі на треку"
-      }
+      "photos": [ "mate-kostiantyn-army", "mate-kostiantyn-track" ]
     },
     "ruslan": {
       "thumbnail": "mate-ruslan-moto",
-      "photos": [ "mate-ruslan-buggy" ],
-      "alt": {
-        "mate-ruslan-moto": "Руслан у військовій формі біля мотоцикла",
-        "mate-ruslan-buggy": "Руслан за кермом багі у військовому спорядженні"
-      }
+      "photos": [ "mate-ruslan-buggy" ]
     }
   },
   "skip": {
