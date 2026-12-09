@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
-# Розгортання на сервері. Запускається НА СЕРВЕРІ, з теки репозиторію.
+# Розгортання на сервері. Запускається НА САМОМУ СЕРВЕРІ, з теки репозиторію.
 #
-#   ssh root@сервер 'cd /opt/freeride/wp && ./deploy.sh'
+#   VPS:            ssh root@сервер 'cd /opt/freeride/wp && ./deploy.sh'
+#   шаред-хостинг:  ssh user@хостинг 'cd ~/src/freeride-kiev-ua/wp && ./deploy.sh'
 #
 # Ідемпотентний: можна ганяти після кожного git pull.
+#
+# На шаред-хостингу Docker'а немає (він у списку непідтримуваних
+# технологій), тож там WordPress лежить просто в теці сайту, а тема й
+# плагін приїжджають у неї з клону репозиторію. Який це випадок —
+# вирішує lib.sh за FR_MODE.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -24,33 +30,44 @@ if [ -n "$missing" ]; then
   echo "  Допишіть їх — порожнє значення теж годиться." >&2
 fi
 
-# Серверна збірка: базовий файл плюс prod. Локальний override навмисно
-# не підхоплюється — він відкриває порт назовні.
-# Compose буває плагіном (`docker compose`) і окремим бінарником
-# (`docker-compose`). Скрипти мають працювати з обома.
-if docker compose version >/dev/null 2>&1; then
-  DC="docker compose"
-elif command -v docker-compose >/dev/null 2>&1; then
-  DC="docker-compose"
+# shellcheck disable=SC1091
+. ./lib.sh
+fr_setup
+
+if [ "$FR_MODE" = docker ]; then
+  # Серверна збірка: базовий файл плюс prod. Локальний override навмисно
+  # не підхоплюється — він відкриває порт назовні.
+  export COMPOSE_FILES="-f docker-compose.yml -f docker-compose.prod.yml"
+
+  # Теку завантажень git не несе, а www-data у контейнері має в неї писати
+  mkdir -p content/uploads
+  chown -R 33:33 content/uploads
+
+  echo "→ образи"
+  $DC $COMPOSE_FILES pull --quiet
+  echo "→ контейнери"
+  $DC $COMPOSE_FILES up -d
 else
-  echo "Не знайдено ні docker compose, ні docker-compose" >&2; exit 1
+  # Тема й плагін — єдине, що репозиторій несе в корінь сайту.
+  # --delete, щоб прибрані з репозиторію файли зникали й на хостингу:
+  # інакше стара версія шаблону лишалася б лежати й могла підхопитися.
+  # Завантаження (wp-content/uploads) не чіпаємо: їх git не несе.
+  echo "→ тема й плагін у $WP_PATH"
+  for d in themes/freeride plugins/freeride-core; do
+    mkdir -p "$WP_PATH/wp-content/$(dirname "$d")"
+    rsync -a --delete "content/$d/" "$WP_PATH/wp-content/$d/"
+  done
+  cp content/.htaccess "$WP_PATH/wp-content/.htaccess"
 fi
-
-export COMPOSE_FILES="-f docker-compose.yml -f docker-compose.prod.yml"
-
-# Теку завантажень git не несе, а www-data у контейнері має в неї писати
-mkdir -p content/uploads
-chown -R 33:33 content/uploads
-
-echo "→ образи"
-$DC $COMPOSE_FILES pull --quiet
-echo "→ контейнери"
-$DC $COMPOSE_FILES up -d
 
 ./init.sh
 ./seed.sh
 
 echo
-echo "Готово. Перевірити зсередини сервера:"
-. ./.env
-echo "  curl -sI -H 'Host: ${SITE_URL#http://}' http://127.0.0.1:${WP_PORT:-8081}/ | head -1"
+if [ "$FR_MODE" = docker ]; then
+  echo "Готово. Перевірити зсередини сервера:"
+  echo "  curl -sI -H 'Host: ${SITE_URL#http://}' http://127.0.0.1:${WP_PORT:-8081}/ | head -1"
+else
+  echo "Готово. Перевірити:"
+  echo "  curl -sI ${SITE_URL:-https://freeride.kiev.ua}/ | head -1"
+fi

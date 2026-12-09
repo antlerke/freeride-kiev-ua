@@ -1,16 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-# Compose буває плагіном (`docker compose`) і окремим бінарником
-# (`docker-compose`). Скрипти мають працювати з обома.
-if docker compose version >/dev/null 2>&1; then
-  DC="docker compose"
-elif command -v docker-compose >/dev/null 2>&1; then
-  DC="docker-compose"
-else
-  echo "Не знайдено ні docker compose, ні docker-compose" >&2; exit 1
-fi
-COMPOSE_FILES=${COMPOSE_FILES:-}
+# shellcheck disable=SC1091
+. ./lib.sh
+fr_setup
+
 # Порядок важливий: мови мають існувати до того, як з'являться
 # записи, бо Polylang вимагає мову в кожного з них.
 # Юридичні тексти лежать окремими файлами — їх читають обидва сіди.
@@ -20,11 +14,11 @@ COMPOSE_FILES=${COMPOSE_FILES:-}
 # текст. Файл же просто перезаписується.
 for f in legal/*.html; do
   [ -f "$f" ] || continue
-  $DC $COMPOSE_FILES cp "$f" "cli:/tmp/fr-$(basename "$f")"
+  fr_put "$f" "/tmp/fr-$(basename "$f")"
 done
 
 for f in seed-i18n.php seed.php seed-en.php; do
   [ -f "$f" ] || continue
-  $DC $COMPOSE_FILES cp "$f" "cli:/tmp/$f"
-  $DC $COMPOSE_FILES exec -T cli wp --allow-root eval-file "/tmp/$f"
+  fr_put "$f" "/tmp/$f"
+  wp eval-file "/tmp/$f"
 done

@@ -149,6 +149,26 @@ with io.open(os.path.join(HERE, 'redirects.nginx.conf'), 'w', encoding='utf-8') 
     for u in GONE_EXACT:
         f.write('location = %s { return 410; }\n' % u)
 
+# 2b. Те саме для Apache — шаред-хостинг нам nginx не дасть.
+#
+# RedirectMatch з ^...$, а не Redirect: mod_alias зіставляє Redirect по
+# ПРЕФІКСУ, тож `Redirect 301 /uk/ /` зловило б і /uk/galereya/, і будь-що
+# під /uk/, обійшовши власне правило для цієї адреси.
+with io.open(os.path.join(HERE, 'redirects.htaccess'), 'w', encoding='utf-8') as f:
+    f.write('# Карта 301/410 зі старого freeride.kiev.ua на новий.\n'
+            '# Згенеровано build.py, руками не правити.\n'
+            '#\n'
+            '# Вставляється в .htaccess кореня сайту ПЕРЕД блоком\n'
+            '# "# BEGIN WordPress": цей блок WordPress перезаписує сам\n'
+            '# (`wp rewrite flush --hard`), а все поза ним не чіпає.\n\n')
+    for src, dst, _, _ in moves:
+        f.write('RedirectMatch 301 "^%s$" "%s"\n' % (re.escape(src), dst))
+    f.write('\n# Видалений вміст\n')
+    for p_ in GONE_PREFIX:
+        f.write('RedirectMatch 410 "^%s"\n' % re.escape(p_))
+    for u in GONE_EXACT:
+        f.write('RedirectMatch 410 "^%s$"\n' % re.escape(u))
+
 # 3. Таблиця для людини
 with io.open(os.path.join(HERE, 'redirects.md'), 'w', encoding='utf-8') as f:
     f.write('# Карта переадресації\n\n')
