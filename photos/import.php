@@ -174,6 +174,38 @@ foreach ( (array) $cfg as $section => $items ) {
 }
 WP_CLI::log( "Описи кадрів: $alts" );
 
+// Картка для соцмереж. Вкладення створює seed.php і знаходить його за
+// власною метою `_fr_og_default`, тож нове заливати не можна — сідер на
+// наступному деплої однаково повернувся б до старого. Натомість міняємо
+// файл під тим самим вкладенням: ID лишається, а картка стає новою.
+$card = (string) ( $cfg['social_card'] ?? '' );
+if ( $card ) {
+	$src = $in . '/' . $card . '.jpg';
+	$og  = get_posts( [
+		'post_type' => 'attachment', 'post_status' => 'inherit',
+		'numberposts' => 1, 'fields' => 'ids',
+		'meta_key' => '_fr_og_default', 'meta_value' => '1',
+	] );
+	$path = $og ? get_attached_file( (int) $og[0] ) : '';
+	if ( ! $og ) {
+		WP_CLI::log( "Картка для соцмереж: вкладення немає, пропуск ($card)" );
+	} elseif ( ! file_exists( $src ) || ! $path ) {
+		WP_CLI::log( "Картка для соцмереж: файлу немає ($card)" );
+	} elseif ( file_exists( $path ) && md5_file( $src ) === md5_file( $path ) ) {
+		WP_CLI::log( "Картка для соцмереж: уже $card" );
+	} elseif ( copy( $src, $path ) ) {
+		$id = (int) $og[0];
+		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $path ) );
+		$alt = (string) ( $cfg['alt'][ $card ] ?? '' );
+		if ( $alt ) {
+			update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+		}
+		WP_CLI::log( "Картка для соцмереж: ← $card (#$id)" );
+	} else {
+		WP_CLI::warning( "Картку для соцмереж не вдалося підмінити ($card)" );
+	}
+}
+
 WP_CLI::log( 'Загальні зображення:' );
 foreach ( (array) ( $cfg['options'] ?? [] ) as $field => $shot ) {
 	if ( '_' === $field ) {

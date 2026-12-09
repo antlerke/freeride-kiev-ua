@@ -1,5 +1,6 @@
 {
   "_": "Куди який кадр їде у WordPress. thumbnail = головне зображення запису, інше — поле Secure Custom Fields. Шаблони теми вже вміють і те, і те: доки зображення немає, вони показують текстову заглушку.",
+  "social_card": "mvc-greet",
   "alt": {
     "_": "Опис кадру для alt. Живе на вкладенні, тож один раз на файл — хоч би в скількох місцях він показувався. Порожній alt у згенерованих кадрів навмисний: вони декоративні. У справжніх фото з людьми опис обовʼязковий.",
     "mvc-pad-wide": "Учні на мотоциклах на навчальному майданчику біля МВЦ у Києві",
@@ -16,7 +17,24 @@
     "mate-kostiantyn-army": "Костянтин Колот у військовій формі та шоломі",
     "mate-kostiantyn-track": "Костянтин Колот у нахилі на спортивному мотоциклі на треку",
     "mate-ruslan-moto": "Руслан у військовій формі біля мотоцикла",
-    "mate-ruslan-buggy": "Руслан за кермом багі у військовому спорядженні"
+    "mate-ruslan-buggy": "Руслан за кермом багі у військовому спорядженні",
+    "mvc-greet": "Інструктор FreeRide вітає учня перед заняттям на майданчику",
+    "mvc-lean": "Учень проходить поворот між конусами на навчальному майданчику",
+    "mvc-mount": "Інструктор притримує мотоцикл, поки учениця сідає за кермо",
+    "mvc-explain": "Інструктор пояснює вправу учневі на мотоциклі",
+    "mvc-drill": "Інструктор і учениця відпрацьовують вправу на трасі з конусів",
+    "mvc-fleet": "Навчальні мотоцикли FreeRide і учні в повному захисному екіпіруванні",
+    "mvc-tourer": "Важкий мотоцикл у крутому повороті навколо конуса",
+    "mvc-course": "Учень на мотоциклі перед трасою з конусів",
+    "mvc-meet": "Інструктор зустрічає учня на майданчику перед заняттям",
+    "mvc-two-up": "Двоє мотоциклістів на мотоциклі на майданчику біля МВЦ",
+    "mvc-paddock": "Мотоцикліст на майданчику, позаду — ряд мотоциклів",
+    "mvc-team": "Команда мотошколи FreeRide на майданчику біля МВЦ у Києві",
+    "mvc-before": "Учениця на мотоциклі та інструктор перед початком заняття",
+    "mvc-cones": "Учень на навчальному мотоциклі серед конусів",
+    "mvc-joy": "Учениця розводить руки в русі на мотоциклі",
+    "mvc-choose": "Консультація біля мотоцикла: підбір моделі під водія",
+    "mvc-inspect": "Огляд мотоцикла перед купівлею"
   },
   "alt_en": {
     "_": "Те саме англійською. Polylang не перекладає медіа: вкладення одне на дві мови, тож переклад лежить окремою метою, а фільтр у freeride-core підставляє його на англійських сторінках.",
@@ -34,54 +52,72 @@
     "mate-kostiantyn-army": "Kostiantyn Kolot in military uniform and helmet",
     "mate-kostiantyn-track": "Kostiantyn Kolot leaning into a corner on a sports bike on track",
     "mate-ruslan-moto": "Ruslan in military uniform beside a motorcycle",
-    "mate-ruslan-buggy": "Ruslan driving a buggy in military gear"
+    "mate-ruslan-buggy": "Ruslan driving a buggy in military gear",
+    "mvc-greet": "A FreeRide instructor greeting a student before a lesson at the training ground",
+    "mvc-lean": "A student taking a corner between cones at the training ground",
+    "mvc-mount": "An instructor holding the motorcycle while a student gets into the saddle",
+    "mvc-explain": "An instructor explaining an exercise to a student on a motorcycle",
+    "mvc-drill": "An instructor and a student working through a cone course on foot",
+    "mvc-fleet": "FreeRide training motorcycles and students in full protective gear",
+    "mvc-tourer": "A heavy motorcycle leaning hard around a cone",
+    "mvc-course": "A student on a motorcycle in front of a cone course",
+    "mvc-meet": "An instructor meeting a student at the training ground before a lesson",
+    "mvc-two-up": "Two riders on a motorcycle at the training ground near the IEC",
+    "mvc-paddock": "A rider at the training ground with a row of motorcycles behind",
+    "mvc-team": "The FreeRide motorcycle school team at the training ground near the IEC in Kyiv",
+    "mvc-before": "A student on a motorcycle and an instructor before the lesson starts",
+    "mvc-cones": "A student on a training motorcycle among the cones",
+    "mvc-joy": "A student riding with her arms spread wide",
+    "mvc-choose": "A consultation beside a motorcycle: choosing a model to suit the rider",
+    "mvc-inspect": "Inspecting a motorcycle before buying it"
   },
   "options": {
     "_": "Поля на сторінці «Контакти сайту → Зображення за замовчуванням». Їх беруть сторінки, у яких свого кадру не передбачено: «Команда», «Калькулятор», «Відгуки» і каталог курсів.",
-    "final_image_default": "band-viewpoint",
+    "final_image_default": "mvc-tourer",
     "courses_hero": "mvc-pad-wide"
   },
   "front_page": {
-    "thumbnail": "hero-home",
-    "final_image": "band-home"
+    "thumbnail": "mvc-greet",
+    "final_image": "mvc-lean"
   },
   "pages": {
     "pro-nas": {
-      "thumbnail": "hero-kyiv",
-      "mission_image": "about-mission",
-      "steps_image": "about-motion",
-      "gear_image": "about-fleet",
-      "final_image": "band-viewpoint"
+      "thumbnail": "mvc-mount",
+      "founder_photo": "mate-kostiantyn-army",
+      "mission_image": "mvc-explain",
+      "steps_image": "mvc-drill",
+      "gear_image": "mvc-fleet",
+      "final_image": "mvc-tourer"
     },
     "komanda": {
-      "thumbnail": "hero-team"
+      "thumbnail": "mvc-team"
     },
     "otzyvy": {
-      "thumbnail": "hero-kyiv"
+      "thumbnail": "mvc-course"
     },
     "kontakty": {
-      "thumbnail": "hero-kyiv",
+      "thumbnail": "mvc-meet",
       "loc_photo": "mvc-ground"
     },
     "zapys": {
-      "thumbnail": "hero-courses"
+      "thumbnail": "mvc-before"
     },
     "galereya": {
-      "thumbnail": "hero-kyiv",
-      "cta_image": "band-serpentine"
+      "thumbnail": "mvc-two-up",
+      "cta_image": "mvc-paddock"
     },
     "kalkulyator": {
-      "thumbnail": "hero-calc"
+      "thumbnail": "mvc-cones"
     },
     "sertifikat": {
-      "thumbnail": "hero-certificate"
+      "thumbnail": "mvc-joy"
     },
     "podbor-motoczikla": {
-      "thumbnail": "hero-bikepick",
-      "proof_image": "hero-bikepick"
+      "thumbnail": "mvc-choose",
+      "proof_image": "mvc-inspect"
     },
     "polityka-konfidencijnosti": {
-      "thumbnail": "hero-generic"
+      "thumbnail": "mvc-pad-wide"
     }
   },
   "courses": {
@@ -113,11 +149,16 @@
     "_": "Інструктори за слагом. thumbnail — обкладинка (шапка сторінки і картка на «Про нас»), photos — решта кадрів для слайдера; обкладинку в photos дублювати не треба, шаблон ставить її першою сам. Описи кадрів — у загальному розділі «alt».",
     "kostiantyn": {
       "thumbnail": "mate-kostiantyn-supermoto",
-      "photos": [ "mate-kostiantyn-army", "mate-kostiantyn-track" ]
+      "photos": [
+        "mate-kostiantyn-army",
+        "mate-kostiantyn-track"
+      ]
     },
     "ruslan": {
       "thumbnail": "mate-ruslan-moto",
-      "photos": [ "mate-ruslan-buggy" ]
+      "photos": [
+        "mate-ruslan-buggy"
+      ]
     }
   },
   "skip": {

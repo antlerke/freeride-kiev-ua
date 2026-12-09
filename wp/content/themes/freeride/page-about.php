@@ -32,7 +32,12 @@ while ( have_posts() ) :
 			<div class="founder" data-rev="up">
 				<?php $fp = (int) get_field( 'founder_photo', $pid ); ?>
 				<div class="founder-photo<?php echo $fp ? '' : ' ph'; ?>">
-					<?php echo $fp ? wp_get_attachment_image( $fp, 'fr-card', false, [ 'alt' => esc_attr( (string) $fname ), 'loading' => 'lazy' ] ) : esc_html__( '[ФОТО: вертикальний портрет засновника]', 'freeride' ); ?>
+					<?php
+					// medium_large, а не fr-card: рамка тут вузька й висока, а
+					// fr-card — обрізаний горизонтальний кадр 760x520. Його
+					// довелося б різати вдруге, уже в браузері, і від портрета
+					// лишалася б смужка. Некадрований розмір лягає як треба.
+					echo $fp ? wp_get_attachment_image( $fp, 'medium_large', false, [ 'alt' => esc_attr( (string) $fname ), 'loading' => 'lazy' ] ) : esc_html__( '[ФОТО: вертикальний портрет засновника]', 'freeride' ); ?>
 				</div>
 				<div class="founder-body">
 					<p class="kicker-sm"><?php esc_html_e( 'Засновник FreeRide', 'freeride' ); ?></p>
