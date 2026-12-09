@@ -354,6 +354,15 @@ $mates_en = [
 		'bio'   => "A riding and defensive riding instructor. A sports coach since 2000. A veteran of the Russo-Ukrainian war.\n\nA Candidate Master of Sport in taekwon-do and karate, holder of a 2nd dan in ITF taekwon-do, winner of the Ukrainian Cup and a repeat medallist at the Ukrainian championships. He has coached world championship medallists and four Candidate Masters of Sport.\n\nHe has held a category A licence since 2015 and has taught at the FreeRide motorcycle school since 2017.\n\nWhen the full-scale invasion began he joined the defence of Ukraine and continues to serve. He combines his service with teaching at the school, running lessons at weekends.\n\nHis teaching brings together years of coaching experience, sporting discipline and a personal approach. He pays particular attention to coordination, mental preparation, self-control and building the right riding habits.",
 		'tags'  => [ 'Defensive riding', 'Coordination', 'Mental preparation' ],
 	],
+	'andrii' => [
+		'slug'  => 'andrii-instructor',
+		'name'  => 'Andrii',
+		'role'  => 'Instructor, founder of 105 Garage',
+		'exp'   => 'Instructor since 2011',
+		'gen'   => 'Andrii',
+		'bio'   => "A riding and defensive riding instructor. Founder of the 105 Garage motorcycle school.\n\nAn experienced motorcyclist and teacher who has been training riders professionally since 2011.\n\nWhen the full-scale invasion began, Andrii wound up his own school, 105 Garage, and handed its motorcycles over to Ukraine's defence forces. Today he goes on teaching as part of the FreeRide team.\n\nStudents value Andrii for his professionalism, his patience, his individual approach and his knack for explaining difficult things in plain words.\n\nBringing our professional experience together, we work towards one shared goal: turning out competent, confident and responsible motorcyclists.",
+		'tags'  => [ 'Motorcycle control', 'Defensive riding', 'Individual approach' ],
+	],
 ];
 
 foreach ( $mates_en as $uk_slug => $d ) {

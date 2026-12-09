@@ -34,7 +34,10 @@
     "mvc-cones": "Учень на навчальному мотоциклі серед конусів",
     "mvc-joy": "Учениця розводить руки в русі на мотоциклі",
     "mvc-choose": "Консультація біля мотоцикла: підбір моделі під водія",
-    "mvc-inspect": "Огляд мотоцикла перед купівлею"
+    "mvc-inspect": "Огляд мотоцикла перед купівлею",
+    "mate-andrii-gs": "Андрій біля туристичного мотоцикла BMW GS Adventure на трасі",
+    "mate-andrii-portrait": "Андрій поруч зі своїм мотоциклом BMW GS Adventure",
+    "mate-andrii-event": "Андрій у джерсі 105 Garage на мотофестивалі"
   },
   "alt_en": {
     "_": "Те саме англійською. Polylang не перекладає медіа: вкладення одне на дві мови, тож переклад лежить окремою метою, а фільтр у freeride-core підставляє його на англійських сторінках.",
@@ -69,7 +72,10 @@
     "mvc-cones": "A student on a training motorcycle among the cones",
     "mvc-joy": "A student riding with her arms spread wide",
     "mvc-choose": "A consultation beside a motorcycle: choosing a model to suit the rider",
-    "mvc-inspect": "Inspecting a motorcycle before buying it"
+    "mvc-inspect": "Inspecting a motorcycle before buying it",
+    "mate-andrii-gs": "Andrii beside a BMW GS Adventure touring motorcycle on the highway",
+    "mate-andrii-portrait": "Andrii next to his BMW GS Adventure motorcycle",
+    "mate-andrii-event": "Andrii in a 105 Garage jersey at a motorcycle festival"
   },
   "options": {
     "_": "Поля на сторінці «Контакти сайту → Зображення за замовчуванням». Їх беруть сторінки, у яких свого кадру не передбачено: «Команда», «Калькулятор», «Відгуки» і каталог курсів.",
@@ -158,6 +164,13 @@
       "thumbnail": "mate-ruslan-moto",
       "photos": [
         "mate-ruslan-buggy"
+      ]
+    },
+    "andrii": {
+      "thumbnail": "mate-andrii-gs",
+      "photos": [
+        "mate-andrii-portrait",
+        "mate-andrii-event"
       ]
     }
   },
