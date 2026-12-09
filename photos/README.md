@@ -103,6 +103,16 @@ Gemini віддає 1493×640 для 21:9 і 1344×756 для 16:9 — цьог�
 
 Повний перелік — у `shotlist.json`, ключ `real_photos_needed`.
 
+Прибрати кадр, який уже залитий: видалити з `wp-map.json`, прибрати
+файл із `photos/real/` і прогнати `drop-shot.php` — він вичищає кадр
+із галерей інструкторів і видаляє вкладення разом з усіма розмірами.
+Спершу з `dry`:
+
+```bash
+cd wp && docker-compose cp ../photos/drop-shot.php cli:/tmp/ \
+  && docker-compose exec -T cli wp --allow-root eval-file /tmp/drop-shot.php <ключ> dry
+```
+
 Коли справжнє фото приходить, воно лягає в `photos/real/` (там свій
 README) і прописується в `wp-map.json`. Генератор у ту теку не
 заглядає — заливає їх той самий `import-wp.sh`. Станом на 09.12.2026
