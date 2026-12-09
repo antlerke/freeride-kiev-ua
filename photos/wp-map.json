@@ -10,6 +10,8 @@
     "mvc-slalom": "Мотоцикл проходить слалом між конусами на майданчику",
     "mvc-ride": "Мотоцикліст у русі на навчальному майданчику",
     "mvc-tourer-lean": "Важкий мотоцикл у крутому повороті навколо конуса",
+    "mvc-corner": "Мотоцикліст проходить поворот на навчальному майданчику",
+    "mvc-ground": "Навчальний майданчик FreeRide біля МВЦ: інструктор, учень на мотоциклі й конуси на асфальті",
     "mate-kostiantyn-supermoto": "Костянтин Колот у повороті на супермото-мотоциклі",
     "mate-kostiantyn-army": "Костянтин Колот у військовій формі та шоломі",
     "mate-kostiantyn-track": "Костянтин Колот у нахилі на спортивному мотоциклі на треку",
@@ -26,6 +28,8 @@
     "mvc-slalom": "A motorcycle weaving through a cone slalom at the training ground",
     "mvc-ride": "A motorcyclist riding at the training ground",
     "mvc-tourer-lean": "A heavy motorcycle leaning hard around a cone",
+    "mvc-corner": "A motorcyclist taking a corner at the training ground",
+    "mvc-ground": "The FreeRide training ground near the IEC in Kyiv: an instructor, a student on a motorcycle and cones on the asphalt",
     "mate-kostiantyn-supermoto": "Kostiantyn Kolot cornering on a supermoto",
     "mate-kostiantyn-army": "Kostiantyn Kolot in military uniform and helmet",
     "mate-kostiantyn-track": "Kostiantyn Kolot leaning into a corner on a sports bike on track",
@@ -57,7 +61,7 @@
     },
     "kontakty": {
       "thumbnail": "hero-kyiv",
-      "loc_photo": "stage-pad"
+      "loc_photo": "mvc-ground"
     },
     "zapys": {
       "thumbnail": "hero-courses"
@@ -84,23 +88,23 @@
     "_": "Кадр добирається під характер курсу: «Початківець» — майданчик і конуси, «Інтенсив» — слалом, «Базовий» — рух, «Повний курс» — складний маневр на важкій техніці. Усі зняті на майданчику біля МВЦ.",
     "gorod": {
       "thumbnail": "mvc-cones-lesson",
-      "final_image": "band-serpentine"
+      "final_image": "mvc-corner"
     },
     "intensiv": {
       "thumbnail": "mvc-slalom",
-      "final_image": "band-serpentine"
+      "final_image": "mvc-corner"
     },
     "bazovyj": {
       "thumbnail": "mvc-ride",
-      "final_image": "band-serpentine"
+      "final_image": "mvc-corner"
     },
     "polnyj-kurs": {
       "thumbnail": "mvc-tourer-lean",
-      "final_image": "band-serpentine"
+      "final_image": "mvc-corner"
     },
     "probnyj": {
       "thumbnail": "mvc-first-lesson",
-      "final_image": "band-serpentine",
+      "final_image": "mvc-corner",
       "why_0_image": "mvc-solo-pad",
       "why_1_image": "mvc-brief"
     }
