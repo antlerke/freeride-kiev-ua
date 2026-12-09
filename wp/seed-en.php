@@ -45,12 +45,21 @@ function fr_en_twin( string $type, string $uk_slug, string $en_slug, array $data
 	}
 	$uk_id = (int) $uk[0]->ID;
 
-	$found = get_posts( [
-		'post_type'   => $type,
-		'name'        => $en_slug,
-		'post_status' => FR_SEED_LOOKUP_STATUS,
-		'numberposts' => 1,
-	] );
+	// Двійника шукаємо за звʼязком Polylang, а не за слагом: слаг може
+	// змінитися — у курсів він мусить дорівнювати адресі зі старого
+	// сайту, — і пошук за слагом тоді нічого не знаходить, а сід
+	// створює другу англійську сторінку замість перейменування першої.
+	$linked = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $uk_id, 'en' ) : 0;
+	if ( $linked && get_post( $linked ) ) {
+		$found = [ get_post( $linked ) ];
+	} else {
+		$found = get_posts( [
+			'post_type'   => $type,
+			'name'        => $en_slug,
+			'post_status' => FR_SEED_LOOKUP_STATUS,
+			'numberposts' => 1,
+		] );
+	}
 
 	$base = [
 		'post_type'   => $type,
@@ -102,17 +111,17 @@ function fr_en_copy_media( int $uk_id, int $en_id, array $fields ): void {
 // Слаг головної ніде не видно — вона живе за адресою /en/, — тому
 // йому досить бути унікальним.
 $pages = [
-	'home'                      => [ 'home-en',           'Home' ],
-	'pro-nas'                   => [ 'about',             'About us' ],
-	'komanda'                   => [ 'team',              'Team' ],
-	'otzyvy'                    => [ 'reviews',           'FreeRide reviews' ],
-	'galereya'                  => [ 'gallery',           'FreeRide media' ],
-	'kalkulyator'               => [ 'calculator',        'Course calculator' ],
-	'podbor-motoczikla'         => [ 'choosing-a-bike',   'Choosing a motorcycle' ],
-	'sertifikat'                => [ 'gift-certificate',  'Gift certificate' ],
-	'kontakty'                  => [ 'contacts',          'FreeRide contacts' ],
-	'zapys'                     => [ 'booking',           'Book a lesson' ],
-	'polityka-konfidencijnosti' => [ 'privacy-policy',    'Privacy policy' ],
+	'home'                     => [ 'home-en',             'Home' ],
+	'pro-nas'                  => [ 'about',               'About us' ],
+	'komanda'                  => [ 'team',                'Team' ],
+	'otzyvy'                   => [ 'reviews',             'FreeRide reviews' ],
+	'galereya'                 => [ 'gallery',             'FreeRide media' ],
+	'kalkulyator'              => [ 'calculator',          'Course calculator' ],
+	'podbor-motoczikla'        => [ 'motorcycle-selection','Choosing a motorcycle' ],
+	'sertifikat'               => [ 'gift-certificate',    'Gift certificate' ],
+	'kontakty'                 => [ 'contacts',            'FreeRide contacts' ],
+	'zapys'                    => [ 'booking',             'Book a lesson' ],
+	'polityka-konfidencijnosti'=> [ 'privacy-policy',      'Privacy policy' ],
 ];
 $excerpts = [
 	'pro-nas'           => 'A school that teaches riding with awareness: from the first metres on the training ground to confident city traffic.',
@@ -144,7 +153,7 @@ $copy_raw = [
 
 $courses_en = [
 	'gorod' => [
-		'slug'  => 'starter',
+		'slug'  => 'city',
 		'title' => 'Beginner',
 		'summary' => 'First skills, basic control, confidence on the training ground.',
 		'includes' => [
@@ -172,7 +181,7 @@ $courses_en = [
 		'final' => 'Start with a trial lesson — and find out whether this is for you at all.',
 	],
 	'intensiv' => [
-		'slug'  => 'control',
+		'slug'  => 'intensive',
 		'title' => 'Intensive',
 		'summary' => 'Confident handling and full control of the motorcycle on the training ground.',
 		'includes' => [
@@ -200,7 +209,7 @@ $courses_en = [
 		'final' => 'Not sure ten hours will be enough? Start with a trial lesson.',
 	],
 	'bazovyj' => [
-		'slug'  => 'street',
+		'slug'  => 'basic-course',
 		'title' => 'Basic',
 		'summary' => 'The training ground plus a first ride in real city traffic.',
 		'includes' => [
@@ -228,7 +237,7 @@ $courses_en = [
 		'final' => 'Book a trial lesson and start with your first confident metre.',
 	],
 	'polnyj-kurs' => [
-		'slug'  => 'advanced',
+		'slug'  => 'full-course',
 		'title' => 'Full course',
 		'summary' => 'The whole programme: training ground, scooter, big motorcycle and city.',
 		'includes' => [

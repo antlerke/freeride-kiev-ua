@@ -101,11 +101,11 @@ msgstr "Book a lesson"
 
 #: inc/seo.php:120
 msgid "Мотошкола, яка вчить керувати свідомо: методика, інструктори-практики і власний майданчик у Києві. Про засновника, підхід до навчання та мотопарк FreeRide."
-msgstr "A school that teaches riding with awareness: a clear method, hands-on instructors and our own training ground in Kyiv. About the founder, the approach and the FreeRide fleet."
+msgstr "A school that teaches riding with awareness: a clear method, hands-on instructors and our own training ground in Kyiv. The founder, the approach, the fleet."
 
 #: inc/seo.php:121
 msgid "Інструктори мотошколи FreeRide: хто навчає, скільки років практики та на чому спеціалізується кожен. У кожного — сторінка з відгуками учнів."
-msgstr "The instructors of the FreeRide motorcycle school: who teaches, how many years of practice each has and what each specialises in. Every one of them has a page with reviews from students."
+msgstr "Instructors at the FreeRide motorcycle school in Kyiv: who teaches, years of practice and what each specialises in. Every instructor has a page of reviews."
 
 #: inc/seo.php:122
 msgid "Відгуки учнів мотошколи FreeRide: відео й текстові історії за кожним курсом — від пробного уроку до повної програми."
@@ -129,7 +129,7 @@ msgstr "A gift certificate from the FreeRide motorcycle school: a trial lesson o
 
 #: inc/seo.php:129
 msgid "Контакти мотошколи FreeRide у Києві: +38 (099) 757-99-57, freerideshkola@gmail.com. Літній майданчик і зимовий клас, графік і карти проїзду."
-msgstr "Contacts of the FreeRide motorcycle school in Kyiv: +38 (099) 757-99-57, freerideshkola@gmail.com. The summer ground and the winter classroom, opening hours and maps."
+msgstr "FreeRide motorcycle school in Kyiv: +38 (099) 757-99-57, freerideshkola@gmail.com. Summer training ground and winter classroom, hours and maps."
 
 #: inc/seo.php:130
 msgid "Запис на заняття в мотошколі FreeRide онлайн: оберіть вільну годину й інструктора. Передоплати немає — оплата на місці."
@@ -176,7 +176,7 @@ msgstr "The FreeRide motorcycle school in Kyiv: riding tuition from the training
 
 #: inc/seo.php:248
 msgid "Курси мотошколи FreeRide у Києві: чотири програми від майданчика до міського руху, від 5 до 20 годин практики. Мотоцикл і екіпірування входять у ціну."
-msgstr "Courses at the FreeRide motorcycle school in Kyiv: four programmes from the training ground to city traffic, from 5 to 20 hours of practice. The motorcycle and the gear are included in the price."
+msgstr "FreeRide motorcycle school in Kyiv: four courses from the training ground to city traffic, 5 to 20 hours of practice. Motorcycle and gear included."
 
 #. translators: %s — назва пробного уроку.
 #: inc/seo.php:300
