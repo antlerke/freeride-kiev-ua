@@ -38,6 +38,12 @@ wp site switch-language uk
 wp option update timezone_string 'Europe/Kyiv'
 wp option update date_format 'j F Y'
 wp option update blogdescription 'Якість перемагає кількість'
+# Індексацію тримаємо увімкненою навіть на тестовій копії. Вимкнена,
+# вона не просто ставить noindex — Yoast перестає віддавати canonical
+# і сайтмап, тобто рівно те, що сеошник має перевірити перед переїздом.
+# Тестову копію закриває nginx: пароль, X-Robots-Tag і robots.txt, —
+# і це надійніше за прапорець у базі, бо робот не доходить до PHP.
+wp option update blog_public 1
 wp rewrite structure '/%postname%/' --hard
 wp rewrite flush --hard
 
