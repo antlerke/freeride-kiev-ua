@@ -70,10 +70,54 @@
       if (e.key === 'ArrowRight') { e.preventDefault(); go(at() + 1); }
     });
 
+    /* Рамка на зріст кадру.
+
+       Кадри одного інструктора різних пропорцій, і в рамці сталої
+       форми ширший лягає смугою з полями згори й знизу, а вертикальний
+       — вузькою колонкою з полями обабіч. Різати не можна: саме через
+       це зрізані голови ми й прибирали. Лишається вести висоту рамки
+       за тим кадром, що зараз на екрані.
+
+       Висоту рахуємо не стрибками, а за самим положенням прокрутки:
+       поки палець тягне доріжку, рамка пливе між висотою сусідів. Тож
+       і стрілка зі `smooth`, і повільне гортання пальцем виглядають
+       однаково плавно, без окремої анімації.
+
+       Пропорції беремо з `--ar` у розмітці: решта кадрів вантажиться
+       ліниво, і `naturalWidth` у них ще нуль. Немає `--ar` — немає
+       і `is-fit`: лишається стала рамка з розмитим тлом, як було. */
+    var ratios = Array.prototype.map.call(items, function (it) {
+      var v = (getComputedStyle(it).getPropertyValue('--ar') || '').split('/');
+      var w = parseFloat(v[0]), h = parseFloat(v[1]);
+      return (w > 0 && h > 0) ? w / h : 0;
+    });
+    /* Тільки для `contain`. У картці інструктора рамка навмисно стала:
+       там кадр ріжеться під рівну сітку, і міняти їй висоту не можна —
+       картки в ряду роз'їхалися б. */
+    var fits = box.classList.contains('is-contain') &&
+      ratios.every(function (r) { return r > 0; });
+    if (fits) box.classList.add('is-fit');
+
+    function height() {
+      if (!fits) return;
+      var w = items[0].offsetWidth || track.clientWidth;
+      if (!w) return;
+      var pos = track.scrollLeft / w;
+      var i = Math.floor(pos);
+      if (i < 0) i = 0;
+      if (i > ratios.length - 1) i = ratios.length - 1;
+      var j = Math.min(i + 1, ratios.length - 1);
+      var t = pos - i;
+      if (t < 0) t = 0;
+      if (t > 1) t = 1;
+      var a = w / ratios[i], b = w / ratios[j];
+      box.style.setProperty('--ph', Math.round(a + (b - a) * t) + 'px');
+    }
+
     var tick = 0;
     track.addEventListener('scroll', function () {
       if (tick) return;
-      tick = requestAnimationFrame(function () { tick = 0; paint(); });
+      tick = requestAnimationFrame(function () { tick = 0; height(); paint(); });
     }, { passive: true });
 
     /* Ширина кадру змінюється разом із вікном, а scrollLeft лишається
@@ -86,10 +130,12 @@
         var i = Math.round(track.scrollLeft / (w || 1));
         w = items[0].offsetWidth;
         track.scrollLeft = i * w;
+        height();
         paint();
       }).observe(track);
     }
 
+    height();
     paint();
   });
 })();

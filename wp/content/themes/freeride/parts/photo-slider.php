@@ -39,9 +39,21 @@ $uid = wp_unique_id( 'ps-' );
 // горизонтальний кадр, а вертикальний у ній хоч і вужчий, зате всі
 // кадри одного інструктора однакового розміру.
 $tall = 0;
+$ar   = [];
 foreach ( $ids as $id ) {
-	$meta = (array) wp_get_attachment_metadata( $id );
-	if ( ! empty( $meta['height'] ) && ! empty( $meta['width'] ) && $meta['height'] > $meta['width'] ) {
+	// Розміри беремо того файлу, який справді піде в розмітку, а не
+	// оригіналу: `fr-card` — обрізаний розмір, і в нього пропорції свої.
+	// `wp_get_attachment_image_src()` сам відкотиться до повного, якщо
+	// потрібного розміру не згенеровано.
+	$src = wp_get_attachment_image_src( $id, $size );
+	$w   = (int) ( $src[1] ?? 0 );
+	$h   = (int) ( $src[2] ?? 0 );
+	// Пропорції кадру віддаємо розмітці: за ними скрипт підганяє висоту
+	// рамки під той знімок, що зараз на екрані, і сірих смуг не лишається.
+	// Беремо їх тут, а не з `naturalWidth` у браузері: решта кадрів
+	// вантажиться ліниво, і до їхнього завантаження розміру ще немає.
+	$ar[ $id ] = ( $w && $h ) ? $w . '/' . $h : '';
+	if ( $w && $h && $h > $w ) {
 		$tall++;
 	}
 }
@@ -59,6 +71,7 @@ $aria = $label
 	<div class="pslide-track" id="<?php echo esc_attr( $uid ); ?>" tabindex="0">
 		<?php foreach ( $ids as $i => $id ) : ?>
 			<div class="pslide-item" role="group" aria-roledescription="<?php esc_attr_e( 'слайд', 'freeride' ); ?>"
+				<?php echo $ar[ $id ] ? 'style="--ar:' . esc_attr( $ar[ $id ] ) . '"' : ''; ?>
 				aria-label="<?php
 					/* translators: 1 — номер кадру, 2 — скільки їх усього. */
 					echo esc_attr( sprintf( __( '%1$d з %2$d', 'freeride' ), $i + 1, $n ) );
