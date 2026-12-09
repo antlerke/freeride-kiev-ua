@@ -217,7 +217,7 @@ function fr_channel_labels(): array {
 		'tg'    => [ 'i-tg',    'Telegram' ],
 		'mail'  => [ 'i-mail',  __( 'Написати на пошту', 'freeride' ) ],
 		'ig'    => [ 'i-ig',    'Instagram' ],
-		'fb'    => [ 'i-fb',    'Facebook' ],
+		'x'     => [ 'i-x',     'X' ],
 		'yt'    => [ 'i-yt',    'YouTube' ],
 		'tt'    => [ 'i-play',  'TikTok' ],
 	];

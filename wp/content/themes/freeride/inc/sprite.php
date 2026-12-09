@@ -37,7 +37,6 @@ function fr_icon_boxes(): array {
 		'i-cone' => '0 0 28 28',
 		'i-doc' => '0 0 28 28',
 		'i-ext' => '0 0 20 20',
-		'i-fb' => '0 0 22 22',
 		'i-gauge' => '0 0 28 28',
 		'i-google' => '0 0 22 22',
 		'i-headset' => '0 0 28 28',
@@ -64,6 +63,7 @@ function fr_icon_boxes(): array {
 		'i-viber' => '0 0 22 22',
 		'i-wa' => '0 0 22 22',
 		'i-wrench' => '0 0 28 28',
+		'i-x' => '0 0 22 22',
 		'i-yt' => '0 0 22 22',
 	];
 }
@@ -87,7 +87,6 @@ function fr_sprite(): void {
 		<g id="i-cone"><path d="M14 4 20.8 22H7.2L14 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.6 13h6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.5 24h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
 		<g id="i-doc"><rect x="5.5" y="3" width="17" height="22" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5h9M9.5 14h9M9.5 18.5h5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
 		<g id="i-ext"><path d="M8.5 4.5H4.5V16H16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 4.5H16V9M16 4.5 9.6 10.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-		<g id="i-fb"><path d="M12.7 20v-7.4h2.5l.38-2.9h-2.88V7.84c0-.84.23-1.41 1.43-1.41h1.53V3.84c-.26-.04-1.18-.11-2.25-.11-2.22 0-3.75 1.36-3.75 3.85v2.12H7.14v2.9h2.52V20h3.04Z" fill="currentColor"/></g>
 		<g id="i-gauge"><path d="M4 21a11 11 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m14 15 5.2-5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="16.6" r="2" fill="currentColor"/></g>
 		<g id="i-google"><path d="M11 9.1V13h5.5c-.25 1.45-1.8 4.2-5.5 4.2a6.2 6.2 0 1 1 0-12.4c1.78 0 2.97.76 3.65 1.42l2.48-2.4A9.65 9.65 0 0 0 11 1.2a9.8 9.8 0 1 0 0 19.6c5.66 0 9.4-3.98 9.4-9.58 0-.65-.07-1.14-.16-1.62L11 9.1Z" fill="currentColor"/></g>
 		<g id="i-headset"><path d="M5 17v-3a9 9 0 0 1 18 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="2.6" y="15.4" width="5.4" height="8" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="20" y="15.4" width="5.4" height="8" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 23.4v.6a2.6 2.6 0 0 1-2.6 2.6H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
@@ -114,6 +113,7 @@ function fr_sprite(): void {
 		<g id="i-viber"><path d="M11 2.2C6.8 2.2 3.4 5.6 3.4 10.1c0 2.7 1.25 5 3.2 6.5l-.25 2.4c-.06.62.67.99 1.13.56l2.1-2c.46.06.93.09 1.42.09 4.2 0 7.6-3.4 7.6-7.55C18.6 5.6 15.2 2.2 11 2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.67 6.17c.23-.13.54-.07.68.15l.79 1.38c.13.23.09.52-.1.69l-.52.51c-.19.18-.23.45-.12.68a6.6 6.6 0 0 0 2.97 2.97c.23.11.51.07.68-.12l.51-.52c.18-.19.46-.23.69-.1l1.38.79c.22.14.29.45.15.68-.48.84-1.43 1.29-2.37 1.1a7.92 7.92 0 0 1-5.75-5.75c-.19-.94.26-1.88 1.1-2.37Z" fill="currentColor"/></g>
 		<g id="i-wa"><path d="M11 2.6a8.4 8.4 0 0 0-7.2 12.7l-1.15 4.1 4.2-1.1A8.4 8.4 0 1 0 11 2.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 7.1c.22-.12.52-.07.65.15l.78 1.35c.13.22.09.5-.09.67l-.52.5c-.18.17-.23.44-.12.66a6.6 6.6 0 0 0 2.97 2.97c.22.11.49.06.66-.12l.5-.52c.17-.18.45-.22.67-.09l1.35.78c.22.13.27.43.15.65-.47.84-1.42 1.3-2.35 1.1a7.9 7.9 0 0 1-5.75-5.75c-.2-.93.26-1.88 1.1-2.35Z" fill="currentColor"/></g>
 		<g id="i-wrench"><path d="M19.8 4.2a6.6 6.6 0 0 0-8.6 8.6L4 20l4 4 7.2-7.2a6.6 6.6 0 0 0 8.6-8.6l-3.7 3.7-3.9-3.9 3.6-3.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
+		<g id="i-x"><path transform="translate(3.44 3.27) scale(.0126)" d="M714.163 519.284 1160.89 0h-105.86L667.137 450.887 357.328 0H0l468.492 681.821L0 1227h105.866l409.625-476.782L842.672 1227H1200L714.137 519.284h.026ZM569.165 687.828l-47.468-67.894L144.011 79.694h162.604l292.626 418.667 47.468 67.894L1055.08 1150.3H892.476L569.165 687.854v-.026Z" fill="currentColor"/></g>
 		<g id="i-yt"><rect x="1.8" y="4.7" width="18.4" height="12.6" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.3 8.3v5.4l4.7-2.7-4.7-2.7Z" fill="currentColor"/></g>
 	</defs></svg>
 	<?php

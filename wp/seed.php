@@ -476,9 +476,9 @@ WP_CLI::log( '  інструкторів: ' . count( $mates ) );
 // Посилання взяті з живого старого сайту, не вигадані.
 update_field( 'socials', [
 	[ 'kind' => 'ig', 'url' => 'https://www.instagram.com/freeridekievua/' ],
-	// Саме kyiv, не kiev: посилання зі старого сайту веде сюди через
-	// 301, а freeride.kiev.ua сторінки не віддає взагалі.
-	[ 'kind' => 'fb', 'url' => 'https://www.facebook.com/freeride.kyiv.ua/' ],
+	// Замість Facebook — X: сторінку у Facebook школа більше не веде,
+	// адресу X дав замовник.
+	[ 'kind' => 'x',  'url' => 'https://x.com/FRmotoshkola' ],
 	[ 'kind' => 'yt', 'url' => 'https://www.youtube.com/channel/UCT4MeFFmHkUqWR6xDjjfBhg' ],
 ], 'option' );
 
@@ -846,7 +846,13 @@ update_option( 'wpseo_titles', $titles );
 
 $social = (array) get_option( 'wpseo_social', [] );
 $social = array_merge( $social, [
-	'facebook_site'    => 'https://www.facebook.com/freeride.kyiv.ua/',
+	// Порожній рядок, а не відсутній ключ: array_merge чужого значення
+	// не стирає, і стара адреса Facebook інакше лишилася б у базі —
+	// разом із тегом article:publisher і рядком у schema sameAs.
+	'facebook_site'    => '',
+	// Yoast тримає тут не адресу, а саме імʼя: у twitter:site він
+	// додає «@», а в sameAs — «https://x.com/».
+	'twitter_site'     => 'FRmotoshkola',
 	'instagram_url'    => 'https://www.instagram.com/freeridekievua/',
 	'youtube_url'      => 'https://www.youtube.com/channel/UCT4MeFFmHkUqWR6xDjjfBhg',
 	'twitter_card_type' => 'summary_large_image',

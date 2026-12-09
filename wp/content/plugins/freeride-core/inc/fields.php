@@ -370,7 +370,7 @@ add_action( 'acf/init', static function (): void {
 				'sub_fields' => [
 					[
 						'key' => 'field_fr_soc_kind', 'name' => 'kind', 'label' => 'Мережа', 'type' => 'select',
-						'choices' => [ 'ig' => 'Instagram', 'fb' => 'Facebook', 'yt' => 'YouTube', 'tt' => 'TikTok' ],
+						'choices' => [ 'ig' => 'Instagram', 'x' => 'X', 'yt' => 'YouTube', 'tt' => 'TikTok' ],
 						'required' => 1, 'wrapper' => [ 'width' => 30 ],
 					],
 					[ 'key' => 'field_fr_soc_url', 'name' => 'url', 'label' => 'Посилання', 'type' => 'url', 'required' => 1, 'wrapper' => [ 'width' => 70 ] ],
