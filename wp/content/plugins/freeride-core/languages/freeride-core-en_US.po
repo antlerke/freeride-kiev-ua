@@ -171,8 +171,8 @@ msgid "Досвід, спеціалізація та запис на занят�
 msgstr "Experience, specialisation and online lesson booking."
 
 #: inc/seo.php:245
-msgid "Мотошкола FreeRide у Києві: навчання керуванню мотоциклом від майданчика до реального міського руху. Чотири програми, мотоцикл і екіпірування наші."
-msgstr "The FreeRide motorcycle school in Kyiv: riding tuition from the training ground to real city traffic. Four courses; the motorcycle and the gear are ours."
+msgid "Мотошкола в Києві FreeRide - якісне навчання на права кат. А ☎+38 (099) 757-99-57"
+msgstr "Freeride motoschool in Kyiv - quality course for category A driver's license ☎+38 (099) 757-99-57"
 
 #: inc/seo.php:248
 msgid "Курси мотошколи FreeRide у Києві: чотири програми від майданчика до міського руху, від 5 до 20 годин практики. Мотоцикл і екіпірування входять у ціну."
