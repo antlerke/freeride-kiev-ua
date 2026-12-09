@@ -42,26 +42,19 @@
   align-items: center;
   justify-content: center;
 }
-.pslide.is-contain .pslide-item img { object-fit: contain; position: relative; z-index: 1; }
+/* Рамка стала, а кадр у ній поводиться за своїми пропорціями.
+
+   Горизонтальний заповнює її цілком: від рамки він розходиться не
+   настільки, щоб `cover` зрізав щось важливе, — підбирає хіба трохи
+   неба чи асфальту з країв. Зате смуг ні обабіч, ні згори немає.
+
+   Вертикальний і квадратний різати не можна — саме так і зникали
+   голови. Вони вписуються цілком (клас `is-whole` від PHP), а порожні
+   боки затуляє той самий кадр, розмитий. */
+.pslide.is-contain .pslide-item img { object-fit: cover; position: relative; z-index: 1; }
+.pslide.is-contain .pslide-item.is-whole img { object-fit: contain; }
 /* Набір суцільно з вертикальних кадрів — вертикальна рамка. */
 .pslide.is-contain.is-tallset .pslide-item { aspect-ratio: 4/5; }
-
-/* Рамка на зріст кадру. Клас `is-fit` ставить скрипт, тож без нього
-   лишається поведінка вище: фіксована рамка й розмите тло в полях.
-   Із ним кожен слайд стає точно такої форми, як сам знімок, а висоту
-   доріжки скрипт веде за тим кадром, що зараз на екрані, — тоді
-   полів немає зовсім і різати кадр не доводиться. */
-.pslide.is-contain.is-fit .pslide-item {
-  aspect-ratio: var(--ar, 3/2);
-  background: none;
-}
-.pslide.is-contain.is-fit .pslide-track {
-  height: var(--ph, auto);
-  align-items: center;
-  overflow-y: hidden;
-}
-/* Полів немає — нема чого й затуляти. */
-.pslide.is-contain.is-fit .pslide-item img.pslide-blur { display: none; }
 
 /* Той самий кадр, розмитий, на всю рамку — замість порожніх смуг
    обабіч вертикального знімка.
@@ -170,7 +163,7 @@
 
 @media (max-width: 720px) {
   .pslide-nav { width: 34px; height: 34px; }
-  .pslide.is-contain:not(.is-fit) .pslide-item { aspect-ratio: 4/3; }
+  .pslide.is-contain .pslide-item { aspect-ratio: 4/3; }
 }
 
 /* Вертикальне фото в широкій шапці інструктора: видиме вікно вгору,
