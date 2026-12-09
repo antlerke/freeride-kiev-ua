@@ -297,7 +297,7 @@ msgid "[ФОТО: вертикальний портрет засновника]"
 msgstr ""
 
 #: page-about.php:38
-msgid "Засновник FreeRide"
+msgid "Звернення засновника"
 msgstr ""
 
 #: page-about.php:71

@@ -40,13 +40,28 @@ while ( have_posts() ) :
 					echo $fp ? wp_get_attachment_image( $fp, 'medium_large', false, [ 'alt' => esc_attr( (string) $fname ), 'loading' => 'lazy' ] ) : esc_html__( '[ФОТО: вертикальний портрет засновника]', 'freeride' ); ?>
 				</div>
 				<div class="founder-body">
-					<p class="kicker-sm"><?php esc_html_e( 'Засновник FreeRide', 'freeride' ); ?></p>
+					<p class="kicker-sm"><?php esc_html_e( 'Звернення засновника', 'freeride' ); ?></p>
 					<h2><?php echo esc_html( (string) $fname ); ?></h2>
 					<?php if ( $fr = get_field( 'founder_role', $pid ) ) : ?>
 						<p class="founder-role"><?php echo esc_html( $fr ); ?></p>
 					<?php endif; ?>
 					<?php if ( $fq = get_field( 'founder_quote', $pid ) ) : ?>
-						<blockquote><?php echo esc_html( $fq ); ?></blockquote>
+						<blockquote>
+							<?php
+							// Тут не одна репліка, а звернення на кілька абзаців.
+							// Поле — textarea з new_lines => '', тобто віддає переноси
+							// як є, і esc_html злив би все в суцільний блок. Тож ділимо
+							// по порожніх рядках самі: wpautop не підходить, бо ліпить
+							// <br> на кожен одинарний перенос.
+							foreach ( preg_split( '/\R{2,}/u', trim( (string) $fq ) ) as $para ) :
+								$para = trim( (string) $para );
+								if ( '' === $para ) {
+									continue;
+								}
+								?>
+								<p><?php echo esc_html( $para ); ?></p>
+							<?php endforeach; ?>
+						</blockquote>
 					<?php endif; ?>
 					<?php if ( $fs = get_field( 'founder_sign', $pid ) ) : ?>
 						<div class="founder-sign"><span><?php echo esc_html( $fs ); ?></span></div>

@@ -525,7 +525,18 @@ $ab_uk = get_page_by_path( 'pro-nas' )->ID;
 $ab    = $en_pages['pro-nas'];
 update_field( 'founder_name',  'Kostiantyn Kolot', $ab );
 update_field( 'founder_role',  'Founder and head of the FreeRide motorcycle school.', $ab );
-update_field( 'founder_quote', 'Motorcycles are my passion, my path of growth and freedom. I started FreeRide to share that experience, to build a sound riding culture and to turn out confident, attentive and responsible motorcyclists.', $ab );
+$fquote_en = <<<'TXT'
+Our goal is to teach riders to understand the physics of control, to anticipate danger, to make the right decisions and to stay in command of the motorcycle.
+
+I am convinced that real freedom on the road begins with knowledge, skill and responsibility.
+
+That is why at FreeRide we make no compromises on the quality of our teaching.
+
+It does not matter who was right if you ended up in an ambulance. So learn responsibly.
+
+Quality beats quantity.
+TXT;
+update_field( 'founder_quote', $fquote_en, $ab );
 update_field( 'founder_sign',  'K. Kolot', $ab );
 update_field( 'founder_facts', [
 	[ 'icon' => 'i-moto',   'value' => '15+ years', 'label' => 'riding motorcycles' ],

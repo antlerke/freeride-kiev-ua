@@ -180,8 +180,8 @@ msgid "Про нас"
 msgstr "About us"
 
 #: page-about.php:38
-msgid "Засновник FreeRide"
-msgstr "Founder of FreeRide"
+msgid "Звернення засновника"
+msgstr "A word from the founder"
 
 #: page-about.php:76
 msgid "Наша місія"
