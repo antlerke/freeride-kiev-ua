@@ -35,6 +35,7 @@ OLD = HERE / 'old-site.json'
 CSV = HERE.parent / 'redirects' / 'redirects.csv'
 OUT_CSV = HERE / 'compare.csv'
 OUT_MD = HERE / 'compare.md'
+OUT_HTML = HERE / 'compare.html'
 
 OLD_HOST = 'https://freeride.kiev.ua'
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8080').rstrip('/')
@@ -56,6 +57,7 @@ META_REV = re.compile(
 LINK = re.compile(r'<link\s+[^>]*>', re.I)
 ATTR = re.compile(r'([a-zA-Z:-]+)\s*=\s*["\']([^"\']*)["\']')
 H1 = re.compile(r'<h1[^>]*>(.*?)</h1>', re.I | re.S)
+RAWTAG = re.compile(r'<title[^>]*>.*?</title>|<meta\s+[^>]*?>|<link\s+[^>]*?>', re.I | re.S)
 TAGS = re.compile(r'<[^>]+>')
 
 WANT = {'description', 'robots', 'og:title', 'og:description', 'og:image',
@@ -117,6 +119,20 @@ def head(url: str) -> dict:
         a = {k.lower(): v for k, v in ATTR.findall(tag)}
         if a.get('rel', '').lower() == 'canonical' and a.get('href'):
             out['canonical'] = a['href']
+
+    # Самі теги, як вони стоять у коді: сеошник хоче бачити не наш
+    # переказ, а той рядок, який віддає сервер.
+    raw = []
+    for tag in RAWTAG.findall(html):
+        # Лапки нормалізуємо: Yoast пише подвійні, ядро WordPress —
+        # одинарні, і саме через це тег robots раніше не потрапляв сюди.
+        low = tag.lower().replace("'", '"')
+        if (low.startswith('<title')
+                or 'name="description"' in low or 'name="robots"' in low
+                or 'rel="canonical"' in low or 'property="og:' in low):
+            raw.append(re.sub(r'\s+', ' ', tag).strip())
+    if raw:
+        out['raw'] = raw
 
     return out
 
@@ -205,6 +221,144 @@ def flags(row: dict) -> list:
     return out
 
 
+CSS = """
+:root { color-scheme: light dark }
+body { margin: 0 auto; padding: 24px 16px 64px; max-width: 1440px;
+       font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif }
+h1 { font-size: 24px; margin: 0 0 4px }
+h2 { font-size: 18px; margin: 32px 0 8px }
+p.sub { margin: 0 0 20px; opacity: .7 }
+table { border-collapse: collapse; width: 100%; font-size: 13px; table-layout: fixed }
+col.addr { width: 15% } col.fate { width: 9% } col.new { width: 15% }
+col.ttl  { width: 22% } col.desc { width: 25% } col.can { width: 14% }
+th, td { border-bottom: 1px solid rgba(128,128,128,.3); padding: 7px 8px;
+         text-align: left; vertical-align: top; overflow-wrap: anywhere }
+th { position: sticky; top: 0; background: Canvas; font-weight: 600;
+     border-bottom-width: 2px }
+tr:hover td { background: rgba(105,190,40,.07) }
+code, pre { font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace }
+pre { margin: 6px 0 2px; padding: 8px 10px; overflow-x: auto;
+      background: rgba(128,128,128,.1); border-radius: 5px; white-space: pre-wrap;
+      word-break: break-all }
+.was { opacity: .62 }
+.now { font-weight: 600 }
+.same { color: #69BE28; font-weight: 600 }
+.diff { color: #b45309; font-weight: 600 }
+.num { display: inline-block; min-width: 2.2em; text-align: right; opacity: .55 }
+.tally { display: flex; gap: 20px; flex-wrap: wrap; margin: 0 0 24px; padding: 0;
+         list-style: none }
+.tally li { padding: 10px 14px; border: 1px solid rgba(128,128,128,.35);
+            border-radius: 7px; min-width: 104px }
+.tally b { display: block; font-size: 21px }
+.ok { border-color: rgba(105,190,40,.6) }
+.bad { border-color: rgba(180,83,9,.6) }
+details { margin: 0 }
+summary { cursor: pointer; font-size: 12px; opacity: .65 }
+"""
+
+
+def page(rows: list) -> str:
+    """Сторінка звірки: ті самі дані, але її можна відкрити на тестовій копії."""
+    import html as h
+    from datetime import datetime, timezone, timedelta
+
+    kept = [r for r in rows if r['kind'] == 'kept']
+    moved = [r for r in rows if r['kind'] == 'moved']
+    gone = [r for r in rows if r['kind'] == 'gone']
+    warn = [r for r in rows if r['flags']]
+    kyiv = datetime.now(timezone(timedelta(hours=2))).strftime('%d.%m.%Y %H:%M')
+
+    def esc(s) -> str:
+        return h.escape(str(s or ''))
+
+    def pair(was, now) -> str:
+        """Було / стало. Однакове не дублюємо — пишемо «те саме»."""
+        was, now = (was or '').strip(), (now or '').strip()
+        if not now:
+            return '<span class="was">%s</span><br><span class="diff">немає</span>' % esc(was or '—')
+        if was == now:
+            return '<span class="now">%s</span><br><span class="same">те саме</span>' % esc(now)
+        return ('<span class="was">%s</span><br><span class="now">%s</span>'
+                % (esc(was or '—'), esc(now)))
+
+    def row(r: dict) -> str:
+        old, new = r['old'], r.get('new') or {}
+        same = r['kind'] == 'kept'
+        slug = ('<span class="slug same">без змін</span>' if same
+                else '<span class="slug">301 →</span>')
+        link = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (
+            esc(BASE + r['new_path']), esc(r['new_path']))
+        code = ''
+        if new.get('raw'):
+            code = ('<details><summary>теги в коді</summary><pre>%s</pre></details>'
+                    % esc('\n'.join(new['raw'])))
+        flags = ('<br><span class="diff">%s</span>' % esc('; '.join(r['flags']))
+                 if r['flags'] else '')
+        return ('<tr><td><code>%s</code><br><span class="was">%s</span></td>'
+                '<td>%s</td><td><code>%s</code>%s%s</td>'
+                '<td>%s</td><td>%s</td><td class="was">%s</td></tr>' % (
+                    esc(r['old_path']), lang(r['old_path']), slug, link, flags, code,
+                    pair(old.get('title'), new.get('title')),
+                    pair(old.get('description'), new.get('description')),
+                    esc(new.get('canonical'))))
+
+    head_row = ('<colgroup><col class="addr"><col class="fate"><col class="new">'
+                '<col class="ttl"><col class="desc"><col class="can"></colgroup>'
+                '<tr><th>Стара адреса</th><th>Доля</th><th>Нова адреса</th>'
+                '<th>Title: було / стало</th><th>Опис: було / стало</th>'
+                '<th>Canonical</th></tr>')
+
+    # Курси окремо й першими: їхні адреси — головне, що мусить
+    # пережити переїзд, і шукати їх серед 57 рядків незручно.
+    courses = [r for r in rows if r['kind'] != 'gone'
+               and re.match(r'^(?:/en|/uk)?/motocourses/.+', r['old_path'])]
+
+    out = ['<!DOCTYPE html>', '<html lang="uk"><head><meta charset="utf-8">',
+           '<meta name="viewport" content="width=device-width, initial-scale=1">',
+           # Сторінка службова: хай її не буде в пошуку, навіть якщо
+           # хтось колись знесе пароль із тестової копії.
+           '<meta name="robots" content="noindex, nofollow">',
+           '<title>FreeRide — SEO до і після переїзду</title>',
+           '<style>%s</style></head><body>' % CSS,
+           '<h1>SEO до і після переїзду</h1>',
+           '<p class="sub">Старий сайт: <code>%s</code>, знято <code>harvest.py</code>. '
+           'Нова копія: <code>%s</code>, опитана %s. Теги взяті з живих сторінок, '
+           'не з коду шаблонів.</p>' % (esc(OLD_HOST), esc(BASE), kyiv),
+           '<ul class="tally">',
+           '<li class="ok"><b>%d</b>лишаються<br>за своєю адресою</li>' % len(kept),
+           '<li><b>%d</b>переїжджають<br>через 301</li>' % len(moved),
+           '<li><b>%d</b>знято<br>з індексу (410)</li>' % len(gone),
+           '<li class="%s"><b>%d</b>попереджень</li>' % ('bad' if warn else 'ok', len(warn)),
+           '</ul>',
+           '<h2>Посилання на курси — %d</h2>' % len(courses),
+           '<p class="sub">Головне, що мусить пережити переїзд. Англійські адреси '
+           'повернуто до тих, що в індексі: <code>city</code>, <code>intensive</code>, '
+           '<code>basic-course</code>, <code>full-course</code>, <code>trial</code>. '
+           'Ті самі рядки повторюються нижче у своїх розділах.</p>',
+           '<table>%s' % head_row] + [row(r) for r in courses] + ['</table>',
+           '<h2>Лишаються за своєю адресою — %d</h2>' % len(kept),
+           '<p class="sub">Ті самі адреси, що в індексі сьогодні. Слаг не змінився, '
+           'тож посилання, закладки й позиції в пошуку лишаються на місці.</p>',
+           '<table>%s' % head_row]
+    out += [row(r) for r in kept]
+    out += ['</table>',
+            '<h2>Переїжджають через 301 — %d</h2>' % len(moved),
+            '<p class="sub">Стара адреса віддає 301 на нову. Ваги сторінки '
+            'переходять за редіректом.</p>',
+            '<table>%s' % head_row]
+    out += [row(r) for r in moved]
+    out += ['</table>',
+            '<h2>Знято з індексу — %d</h2>' % len(gone),
+            '<p class="sub">Новини, теги, архіви авторів і попапи JetPopup: '
+            'віддають 410, щоб Google викинув їх, а не шукав далі.</p>',
+            '<details><summary>показати список</summary><table>'
+            '<tr><th>Адреса</th><th>Title на старому сайті</th></tr>']
+    out += ['<tr><td><code>%s</code></td><td class="was">%s</td></tr>'
+            % (esc(r['old_path']), esc(r['old'].get('title'))) for r in gone]
+    out += ['</table></details>', '</body></html>']
+    return '\n'.join(out) + '\n'
+
+
 def main() -> int:
     opener()
     rows = plan()
@@ -265,9 +419,11 @@ def main() -> int:
 
     kept = sum(1 for r in rows if r['kind'] == 'kept')
     moved = sum(1 for r in rows if r['kind'] == 'moved')
+    OUT_HTML.write_text(page(rows), encoding='utf-8')
+
     print('\nлишається %d, 301 — %d, 410 — %d; з попередженнями %d'
           % (kept, moved, len(gone), len(warn)))
-    print('→ %s\n→ %s' % (OUT_CSV, OUT_MD))
+    print('→ %s\n→ %s\n→ %s' % (OUT_CSV, OUT_MD, OUT_HTML))
     return 0
 
 

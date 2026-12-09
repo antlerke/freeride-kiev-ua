@@ -1,6 +1,6 @@
 # SEO до і після переїзду
 
-Старий сайт: https://freeride.kiev.ua (знято harvest.py). Новий: http://localhost:8080.
+Старий сайт: https://freeride.kiev.ua (знято harvest.py). Новий: https://freeride.78-46-233-40.nip.io.
 
 | Стара адреса | Мова | → | Нова | Title було / стало | Опис було / стало |
 |---|---|---|---|---|---|
