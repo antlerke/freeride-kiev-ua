@@ -50,7 +50,7 @@ msgstr "No such service exists."
 
 #: inc/booking.php:358
 msgid "На цю програму не записують онлайн."
-msgstr "This programme cannot be booked online."
+msgstr "This course cannot be booked online."
 
 #: inc/booking.php:365
 msgid "На цей номер уже є записи. Щоб додати ще один, зателефонуйте нам."
@@ -109,7 +109,7 @@ msgstr "Instructors at the FreeRide motorcycle school in Kyiv: who teaches, year
 
 #: inc/seo.php:122
 msgid "Відгуки учнів мотошколи FreeRide: відео й текстові історії за кожним курсом — від пробного уроку до повної програми."
-msgstr "Reviews from FreeRide students: video and written stories for every course — from the trial lesson to the full programme."
+msgstr "Reviews from FreeRide students: video and written stories for every course — from the trial lesson to the full course."
 
 #: inc/seo.php:123
 msgid "Фото й відео мотошколи FreeRide у Києві: заняття на майданчику, міські виїзди, події та життя школи."
@@ -172,7 +172,7 @@ msgstr "Experience, specialisation and online lesson booking."
 
 #: inc/seo.php:245
 msgid "Мотошкола FreeRide у Києві: навчання керуванню мотоциклом від майданчика до реального міського руху. Чотири програми, мотоцикл і екіпірування наші."
-msgstr "The FreeRide motorcycle school in Kyiv: riding tuition from the training ground to real city traffic. Four programmes; the motorcycle and the gear are ours."
+msgstr "The FreeRide motorcycle school in Kyiv: riding tuition from the training ground to real city traffic. Four courses; the motorcycle and the gear are ours."
 
 #: inc/seo.php:248
 msgid "Курси мотошколи FreeRide у Києві: чотири програми від майданчика до міського руху, від 5 до 20 годин практики. Мотоцикл і екіпірування входять у ціну."

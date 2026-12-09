@@ -239,7 +239,7 @@ $courses_en = [
 	'polnyj-kurs' => [
 		'slug'  => 'full-course',
 		'title' => 'Full course',
-		'summary' => 'The whole programme: training ground, scooter, big motorcycle and city.',
+		'summary' => 'The whole course: training ground, scooter, big motorcycle and city.',
 		'includes' => [
 			'13 lessons on a small-capacity motorcycle',
 			'2 lessons on a scooter',
@@ -283,12 +283,12 @@ $courses_en = [
 		],
 		'why' => [
 			[ 'icon' => 'i-target', 'title' => 'No commitment',      'text' => 'Try it and decide whether it is for you at all.' ],
-			[ 'icon' => 'i-people', 'title' => 'A skills assessment','text' => 'The instructor will tell you which programme to start with.' ],
+			[ 'icon' => 'i-people', 'title' => 'A skills assessment','text' => 'The instructor will tell you which course to start with.' ],
 		],
 		'mix_result' => '',
 		'results' => [
 			[ 'icon' => 'i-helmet', 'title' => 'A first feel of the motorcycle' ],
-			[ 'icon' => 'i-target', 'title' => 'Advice on the programme' ],
+			[ 'icon' => 'i-target', 'title' => 'Advice on the course' ],
 		],
 		'final' => 'One hour, after which everything becomes clear.',
 	],
@@ -399,9 +399,9 @@ $strings_en = [
 	'БЕЗ ПАКЕТА' => 'NO PACKAGE',
 	'Без пакета: платите тільки за ті заняття, які оберете в кроці 2.' => 'No package: you pay only for the lessons you pick in step 2.',
 	'Записатися на заняття' => 'Book a lesson',
-	'Програми навчання' => 'Training programmes',
+	'Програми навчання' => 'Training courses',
 	'Чотири рівні — від перших метрів на майданчику до повного контролю в реальному міському русі. Мотоцикл, екіпірування, інструктор і паливо входять у вартість кожної програми.'
-		=> 'Four levels — from your first metres on the training ground to full control in real city traffic. The motorcycle, the gear, the instructor and the fuel are included in the price of every programme.',
+		=> 'Four levels — from your first metres on the training ground to full control in real city traffic. The motorcycle, the gear, the instructor and the fuel are included in the price of every course.',
 	'Оплата частинами' => 'Pay in instalments',
 	'ПриватБанк' => 'PrivatBank',
 	'monobank' => 'monobank',
@@ -541,7 +541,7 @@ update_field( 'field_fr_ab_stats', [
 	[ 'icon' => 'i-pin',    'value' => 'Kyiv',   'label' => 'training ground' ],
 ], $ab );
 update_field( 'field_fr_ab_steps', [
-	[ 'icon' => 'i-cone',   'title' => 'A step-by-step programme',    'text' => 'from basic skills to confident riding in the city' ],
+	[ 'icon' => 'i-cone',   'title' => 'A step-by-step course',    'text' => 'from basic skills to confident riding in the city' ],
 	[ 'icon' => 'i-target', 'title' => 'Practice in real conditions', 'text' => 'the training ground, the city, different scenarios' ],
 	[ 'icon' => 'i-chart',  'title' => 'Measurable progress',         'text' => 'a Rider Card and clear assessment criteria' ],
 	[ 'icon' => 'i-cert',   'title' => 'The result',                  'text' => 'a certificate of successful course completion' ],
@@ -645,7 +645,7 @@ update_field( 'gifts', [
 	  'text' => 'From the first metres on the training ground to confident riding in the city.',
 	  'price_note' => 'from 13,500 UAH' ],
 	[ 'title' => 'A certificate for an amount', 'icon' => 'i-cert', 'course' => 0,
-	  'text' => 'Values of 2,000, 5,000 and 10,000 UAH — the recipient picks the programme.',
+	  'text' => 'Values of 2,000, 5,000 and 10,000 UAH — the recipient picks the course.',
 	  'price_note' => 'from 2,000 UAH' ],
 ], $ct );
 update_field( 'field_fr_ct_steps', [

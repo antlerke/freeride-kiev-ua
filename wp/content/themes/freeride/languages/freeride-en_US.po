@@ -53,7 +53,7 @@ msgstr "Courses"
 
 #: archive-fr_course.php:22
 msgid "Програми навчання"
-msgstr "Training programmes"
+msgstr "Training courses"
 
 #: archive-fr_course.php:37
 msgid "Курсів поки немає. Додайте їх у розділі «Курси» в адмінці."
@@ -268,11 +268,11 @@ msgstr "Additional paperwork"
 
 #: page-calculator.php:59
 msgid "Ваша програма"
-msgstr "Your programme"
+msgstr "Your course"
 
 #: page-calculator.php:64
 msgid "Вартість програми"
-msgstr "Programme cost"
+msgstr "Course cost"
 
 #: page-calculator.php:65
 msgid "Базовий пакет"
@@ -296,7 +296,7 @@ msgstr "What it would cost to build the content of the full course out of a smal
 
 #: page-calculator.php:90
 msgid "повна програма"
-msgstr "full programme"
+msgstr "full course"
 
 #: page-calculator.php:96
 msgid "Економія:"
@@ -353,7 +353,7 @@ msgstr "Not sure which option is yours?"
 
 #: page-calculator.php:156
 msgid "Запишіться на пробний урок — інструктор оцінить навички та підкаже програму."
-msgstr "Book a trial lesson — the instructor will assess your skills and suggest a programme."
+msgstr "Book a trial lesson — the instructor will assess your skills and suggest a course."
 
 #: page-calculator.php:164
 msgid "Пробний урок"
@@ -389,7 +389,7 @@ msgstr "about the course →"
 #: page-certificate.php:75
 #, php-format
 msgid "Можна подарувати й власну програму — зберіть її в %1$sкалькуляторі%2$s і назвіть суму при замовленні."
-msgstr "You can also give a programme of your own — build it in the %1$scalculator%2$s and name the amount when you order."
+msgstr "You can also give a course of your own — build it in the %1$scalculator%2$s and name the amount when you order."
 
 #: page-certificate.php:91
 msgid "Як це працює"
@@ -632,11 +632,11 @@ msgstr "Or simply call us:"
 
 #: parts/booking.php:58
 msgid "Яка програма"
-msgstr "Which programme"
+msgstr "Which course"
 
 #: parts/booking.php:59
 msgid "Програми"
-msgstr "Programmes"
+msgstr "Courses"
 
 #: parts/booking.php:69
 msgid "Додаткові заняття"
@@ -808,7 +808,7 @@ msgstr "of practice"
 
 #: single-fr_course.php:97
 msgid "Програма курсу"
-msgstr "Course programme"
+msgstr "Course contents"
 
 #. translators: %s — перелік категорій, наприклад «А та А1».
 #: single-fr_course.php:112
@@ -862,11 +862,11 @@ msgstr ": categories %s"
 #: single-fr_course.php:222
 #, php-format
 msgid "%s у порівнянні з іншими програмами"
-msgstr "%s compared with the other programmes"
+msgstr "%s compared with the other courses"
 
 #: single-fr_course.php:224
 msgid "Таблиця порівняння програм, прокручується вбік"
-msgstr "Programme comparison table, scrolls sideways"
+msgstr "Course comparison table, scrolls sideways"
 
 #: single-fr_course.php:228
 msgid "Що входить"
