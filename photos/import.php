@@ -99,14 +99,34 @@ function fr_photo_set( $post_id, $field, $shot ) {
 		WP_CLI::log( "  пропуск $field ($shot): файлу немає" );
 		return;
 	}
-	if ( 'thumbnail' === $field ) {
-		set_post_thumbnail( $post_id, $aid );
-	} elseif ( function_exists( 'update_field' ) ) {
-		update_field( $field, $aid, $post_id );
-	} else {
-		update_post_meta( $post_id, $field, $aid );
+	$put = static function ( $pid ) use ( $field, $aid ) {
+		if ( 'thumbnail' === $field ) {
+			set_post_thumbnail( $pid, $aid );
+		} elseif ( function_exists( 'update_field' ) ) {
+			update_field( $field, $aid, $pid );
+		} else {
+			update_post_meta( $pid, $field, $aid );
+		}
+	};
+	$put( $post_id );
+
+	// Переклад показує те саме зображення: знімок мови не має. Копіює їх
+	// зазвичай seed-en.php, але він ганяється до імпорту — і без цього
+	// англійська сторінка лишалася б зі старим кадром до наступного
+	// деплою. Саме так «Контакти» англійською показували згенерований
+	// майданчик, коли український уже показував справжній.
+	$twins = 0;
+	if ( function_exists( 'pll_get_post_translations' ) ) {
+		foreach ( (array) pll_get_post_translations( $post_id ) as $tid ) {
+			$tid = (int) $tid;
+			if ( $tid && $tid !== $post_id && get_post( $tid ) ) {
+				$put( $tid );
+				$twins++;
+			}
+		}
 	}
-	WP_CLI::log( "  #$post_id · $field ← $shot (#$aid)" );
+
+	WP_CLI::log( "  #$post_id · $field ← $shot (#$aid)" . ( $twins ? " +$twins перекл." : '' ) );
 }
 
 function fr_by_slug( $type, $slug ) {

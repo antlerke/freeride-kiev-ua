@@ -193,8 +193,12 @@ while ( have_posts() ) :
 				</div>
 
 				<div class="loc-photo<?php echo $photo ? '' : ' ph'; ?>">
-					<?php echo $photo
-						? wp_get_attachment_image( $photo, 'fr-card', false, [ 'alt' => '', 'loading' => 'lazy' ] )
+					<?php
+					// Тут кадр не декоративний: він показує те саме місце,
+					// адресу якого читач щойно прочитав поруч, — тож alt
+					// беремо з вкладення (див. single-fr_course.php).
+					echo $photo
+						? wp_get_attachment_image( $photo, 'fr-card', false, [ 'loading' => 'lazy' ] )
 						: esc_html__( '[ФОТО: майданчик із конусами]', 'freeride' ); ?>
 				</div>
 			</div>

@@ -56,4 +56,14 @@ $DC ${COMPOSE_FILES:-} exec -T cli wp --allow-root eval-file \
   /var/www/html/wp-content/uploads/_in/import.php
 
 rm -f "$STAGE"/import.php "$STAGE"/wp-map.json
+
+# Yoast тримає свою копію даних сторінки в таблиці індексів, і og:image
+# бере звідти, а не з поточного головного зображення. Після підміни
+# кадру картка для соцмереж лишалася зі старим фото: сторінка вже
+# показує нове, а Facebook і Telegram при поширенні — попереднє.
+# Сайт маленький (кілька десятків записів), тож простіше перебудувати
+# індекс цілком, ніж вгадувати, що саме змінилося.
+echo "→ перебудовую індекс Yoast"
+$DC ${COMPOSE_FILES:-} exec -T cli wp --allow-root yoast index --reindex --skip-confirmation 2>&1 | tail -3
+
 echo "Готово. Проміжні файли лишилися в wp/content/uploads/_in — можна видалити."
