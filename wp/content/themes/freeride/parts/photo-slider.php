@@ -32,12 +32,27 @@ $n     = count( $ids );
 // цього крапки однієї керували б доріжкою іншої.
 $uid = wp_unique_id( 'ps-' );
 
+// Якщо ВСІ кадри вертикальні — рамку теж робимо вертикальною. Інакше
+// телефонний портрет 9:20 стоїть вузькою смужкою посеред широкої
+// рамки, і розмитого тла виходить більше, ніж самого знімка.
+// Мішані набори лишаються в широкій рамці: під неї добре лягає
+// горизонтальний кадр, а вертикальний у ній хоч і вужчий, зате всі
+// кадри одного інструктора однакового розміру.
+$tall = 0;
+foreach ( $ids as $id ) {
+	$meta = (array) wp_get_attachment_metadata( $id );
+	if ( ! empty( $meta['height'] ) && ! empty( $meta['width'] ) && $meta['height'] > $meta['width'] ) {
+		$tall++;
+	}
+}
+$tallset = $tall === $n;
+
 $aria = $label
 	/* translators: %s — імʼя інструктора. */
 	? sprintf( __( 'Фотографії: %s', 'freeride' ), $label )
 	: __( 'Фотографії', 'freeride' );
 ?>
-<div class="pslide is-<?php echo esc_attr( $fit ); ?><?php echo $card ? ' is-card' : ''; ?>"
+<div class="pslide is-<?php echo esc_attr( $fit ); ?><?php echo $card ? ' is-card' : ''; ?><?php echo $tallset ? ' is-tallset' : ''; ?>"
 	data-pslide role="group" aria-roledescription="<?php esc_attr_e( 'слайдер', 'freeride' ); ?>"
 	aria-label="<?php echo esc_attr( $aria ); ?>">
 

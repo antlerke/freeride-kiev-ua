@@ -37,8 +37,17 @@ while ( have_posts() ) :
 		? add_query_arg( 'instructor', $apid, (string) get_permalink( $trial[0] ) ) . '#booking'
 		: ( function_exists( 'fr_booking_url' ) ? fr_booking_url() : '' );
 	?>
+	<?php
+	// Шапка — широка смуга 1.92:1, а фото інструкторів майже завжди
+	// з телефона, вертикальні. При звичайному кадруванні по центру
+	// у смугу потрапляє пояс, а не обличчя. Тому у вертикального
+	// кадру зсуваємо видиме вікно вгору — там, де в портреті голова.
+	$cover = (int) get_post_thumbnail_id( $mid );
+	$meta  = $cover ? (array) wp_get_attachment_metadata( $cover ) : [];
+	$tall  = ! empty( $meta['height'] ) && ! empty( $meta['width'] ) && $meta['height'] > $meta['width'];
+	?>
 	<section class="hero hero-page">
-		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?>">
+		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?><?php echo $tall ? ' is-tall' : ''; ?>">
 			<?php echo has_post_thumbnail()
 				? get_the_post_thumbnail( null, 'fr-hero', [ 'alt' => '' ] )
 				/* translators: %s — імʼя інструктора. */

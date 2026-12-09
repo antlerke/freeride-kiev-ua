@@ -82,6 +82,15 @@
         "mate-kostiantyn-army": "Костянтин Колот у військовій формі та шоломі",
         "mate-kostiantyn-track": "Костянтин Колот у нахилі на спортивному мотоциклі на треку"
       }
+    },
+    "ruslan": {
+      "thumbnail": "mate-ruslan-moto",
+      "photos": [ "mate-ruslan-buggy", "mate-ruslan-bike" ],
+      "alt": {
+        "mate-ruslan-moto": "Руслан у військовій формі біля мотоцикла",
+        "mate-ruslan-buggy": "Руслан за кермом багі у військовому спорядженні",
+        "mate-ruslan-bike": "Руслан у футболці FreeRide біля мотоцикла, зі зброєю в руках"
+      }
     }
   },
   "skip": {

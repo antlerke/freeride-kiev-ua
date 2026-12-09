@@ -348,11 +348,11 @@ $mates_en = [
 	'ruslan' => [
 		'slug'  => 'ruslan-instructor',
 		'name'  => 'Ruslan',
-		'role'  => 'Instructor',
-		'exp'   => '',
+		'role'  => 'Defensive riding instructor',
+		'exp'   => 'Instructor since 2017',
 		'gen'   => 'Ruslan',
-		'bio'   => "Ruslan is an instructor who combines a calm manner, an eye for detail and a personal approach to every student. He helps you get past your doubts quickly, explains every control in plain words and supports you at each stage of the training.\n\nIn his lessons he pays particular attention to correct riding technique, working with balance, manoeuvring, and the skills you will need both on the training ground and in real traffic. Thanks to his patience and his coaching background in taekwondo and kickboxing, even people who have never sat on a motorcycle make fast progress.",
-		'tags'  => [ 'Beginners', 'Riding technique', 'Balance and manoeuvring' ],
+		'bio'   => "A riding and defensive riding instructor. A sports coach since 2000. A veteran of the Russo-Ukrainian war.\n\nA Candidate Master of Sport in taekwon-do and karate, holder of a 2nd dan in ITF taekwon-do, winner of the Ukrainian Cup and a repeat medallist at the Ukrainian championships. He has coached world championship medallists and four Candidate Masters of Sport.\n\nHe has held a category A licence since 2015 and has taught at the FreeRide motorcycle school since 2017.\n\nWhen the full-scale invasion began he joined the defence of Ukraine and continues to serve. He combines his service with teaching at the school, running lessons at weekends.\n\nHis teaching brings together years of coaching experience, sporting discipline and a personal approach. He pays particular attention to coordination, mental preparation, self-control and building the right riding habits.",
+		'tags'  => [ 'Defensive riding', 'Coordination', 'Mental preparation' ],
 	],
 ];
 

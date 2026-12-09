@@ -43,6 +43,8 @@
   justify-content: center;
 }
 .pslide.is-contain .pslide-item img { object-fit: contain; position: relative; z-index: 1; }
+/* Набір суцільно з вертикальних кадрів — вертикальна рамка. */
+.pslide.is-contain.is-tallset .pslide-item { aspect-ratio: 4/5; }
 
 /* Той самий кадр, розмитий, на всю рамку — замість порожніх смуг
    обабіч вертикального знімка.
@@ -153,3 +155,8 @@
   .pslide-nav { width: 34px; height: 34px; }
   .pslide.is-contain .pslide-item { aspect-ratio: 4/3; }
 }
+
+/* Вертикальне фото в широкій шапці інструктора: видиме вікно вгору,
+   до обличчя. Правило живе тут, а не в pages.css, бо стосується тієї ж
+   задачі — показати людські кадри в рамках, під які їх не знімали. */
+.hero-media.is-tall img { object-position: center 30%; }
