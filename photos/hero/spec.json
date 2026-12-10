@@ -3,6 +3,6 @@
   "kostiantyn": { "src": "mate-kostiantyn-army.jpg",  "x": 800, "y": 1050, "head": 860 },
   "andrii":     { "src": "mate-andrii-portrait.jpg",  "x": 700, "y": 840,  "head": 560 },
   "ruslan":     { "src": "mate-ruslan-buggy.jpg",     "x": 480, "y": 495,  "head": 130 },
-  "yurii":      { "src": "mate-yurii-full.jpg",       "x": 580, "y": 125,  "head": 210 },
+  "yurii":      { "src": "mate-yurii-mvc-bike.jpg",   "x": 772, "y": 310,  "head": 205 },
   "ivan":       { "src": "mate-ivan-full.jpg",        "x": 445, "y": 230,  "head": 390 }
 }
