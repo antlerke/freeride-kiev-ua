@@ -26,7 +26,13 @@
 // Усередині — putenv() на кожну змінну, бо плагін читає їх getenv():
 //   putenv( 'FR_APPOINTER_KEY=...' );
 // Зразок: wp/shared/fr-secrets.example.php
-$fr_secrets = dirname( __DIR__ ) . '/fr-secrets.php';
+// `__DIR__`, а не `dirname( __DIR__ )`: обидва файли лежать поряд, на
+// рівень вище кореня сайту. У включеному файлі `__DIR__` — це його
+// власна тека, а не тека того, хто його включив, тож `dirname()` тут
+// підіймався ще на рівень вище й шукав секрети в домашній теці. На
+// VPS це мовчало (там значення приходять з оточення Docker), а на
+// шаред-хостингу означало б сайт без ключа Appointer і без бота.
+$fr_secrets = __DIR__ . '/fr-secrets.php';
 if ( is_readable( $fr_secrets ) ) {
 	require_once $fr_secrets;
 }
