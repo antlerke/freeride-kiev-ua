@@ -38,7 +38,8 @@
     "mate-andrii-gs": "Андрій біля туристичного мотоцикла BMW GS Adventure на трасі",
     "mate-andrii-portrait": "Андрій поруч зі своїм мотоциклом BMW GS Adventure",
     "mate-andrii-event": "Андрій у джерсі 105 Garage на мотофестивалі",
-    "mate-yurii-mvc": "Юрій в екіпіруванні на майданчику біля МВЦ, позаду — мотоцикл"
+    "mate-yurii-mvc": "Юрій в екіпіруванні на майданчику біля МВЦ, позаду — мотоцикл",
+    "mate-ivan-race": "Іван у спортивному мотокомбінезоні та кепці Cossacks Pitbike Cup"
   },
   "alt_en": {
     "_": "Те саме англійською. Polylang не перекладає медіа: вкладення одне на дві мови, тож переклад лежить окремою метою, а фільтр у freeride-core підставляє його на англійських сторінках.",
@@ -77,7 +78,8 @@
     "mate-andrii-gs": "Andrii beside a BMW GS Adventure touring motorcycle on the highway",
     "mate-andrii-portrait": "Andrii next to his BMW GS Adventure motorcycle",
     "mate-andrii-event": "Andrii in a 105 Garage jersey at a motorcycle festival",
-    "mate-yurii-mvc": "Yurii in riding gear at the training ground near the IEC, a motorcycle behind him"
+    "mate-yurii-mvc": "Yurii in riding gear at the training ground near the IEC, a motorcycle behind him",
+    "mate-ivan-race": "Ivan in racing leathers and a Cossacks Pitbike Cup cap"
   },
   "options": {
     "_": "Поля на сторінці «Контакти сайту → Зображення за замовчуванням». Їх беруть сторінки, у яких свого кадру не передбачено: «Команда», «Калькулятор», «Відгуки» і каталог курсів.",
@@ -177,6 +179,9 @@
     },
     "yurii": {
       "thumbnail": "mate-yurii-mvc"
+    },
+    "ivan": {
+      "thumbnail": "mate-ivan-race"
     }
   },
   "skip": {

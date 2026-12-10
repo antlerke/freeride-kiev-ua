@@ -372,6 +372,15 @@ $mates_en = [
 		'bio'   => "A riding and defensive riding instructor. A motogymkhana competitor.\n\nAn experienced motorcyclist, he taught at the FreeRide motorcycle school from 2018 to 2022. He has competed in and won prizes at many motogymkhana events.\n\nHe has ridden extensively abroad, among other places through India, Nepal and Vietnam, where he gained first-hand experience of handling a motorcycle in heavy and unpredictable traffic.\n\nHe is known for his calm temper, his unfailing courtesy, his patience and the close attention he gives every student.\n\nWhen the full-scale invasion began in 2022 he joined the defence of Ukraine and is currently serving.\n\nYurii remains part of the FreeRide team. We are proud of him and we are waiting for him to come back.",
 		'tags'  => [ 'Motogymkhana', 'Defensive riding', 'Long-distance travel' ],
 	],
+	'ivan' => [
+		'slug'  => 'ivan-instructor',
+		'name'  => 'Ivan',
+		'role'  => 'Instructor, supermoto competitor',
+		'exp'   => 'Instructor, serving since 2022',
+		'gen'   => 'Ivan',
+		'bio'   => "A riding and defensive riding instructor. A supermoto competitor.\n\nAn experienced motorcyclist and an instructor at the FreeRide motorcycle school. He has competed in and won prizes at supermoto races on pit bikes.\n\nHe is keen on motorcycle travel and on racing. He brings together real road experience and sporting training, paying particular attention to riding technique, manoeuvring and machine control.\n\nSince April 2022 he has been defending Ukraine with the country's defence forces.\n\nIvan remains part of the FreeRide team. We value what he has given us as a professional and as a person, we are proud of him, and we are waiting for him to come back to teaching.",
+		'tags'  => [ 'Supermoto', 'Defensive riding', 'Riding technique' ],
+	],
 ];
 
 foreach ( $mates_en as $uk_slug => $d ) {
