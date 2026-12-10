@@ -39,7 +39,12 @@
     "mate-andrii-portrait": "Андрій поруч зі своїм мотоциклом BMW GS Adventure",
     "mate-andrii-event": "Андрій у джерсі 105 Garage на мотофестивалі",
     "mate-yurii-mvc": "Юрій в екіпіруванні на майданчику біля МВЦ, позаду — мотоцикл",
-    "mate-ivan-race": "Іван у спортивному мотокомбінезоні та кепці Cossacks Pitbike Cup"
+    "mate-ivan-race": "Іван у спортивному мотокомбінезоні та кепці Cossacks Pitbike Cup",
+    "hero-kostiantyn": "Костянтин Колот у шоломі та балістичних окулярах",
+    "hero-andrii": "Андрій у кепці біля свого BMW GS Adventure",
+    "hero-ruslan": "Руслан за кермом багі",
+    "hero-yurii": "Юрій на майданчику біля МВЦ",
+    "hero-ivan": "Іван у спортивному мотокомбінезоні"
   },
   "alt_en": {
     "_": "Те саме англійською. Polylang не перекладає медіа: вкладення одне на дві мови, тож переклад лежить окремою метою, а фільтр у freeride-core підставляє його на англійських сторінках.",
@@ -79,7 +84,12 @@
     "mate-andrii-portrait": "Andrii next to his BMW GS Adventure motorcycle",
     "mate-andrii-event": "Andrii in a 105 Garage jersey at a motorcycle festival",
     "mate-yurii-mvc": "Yurii in riding gear at the training ground near the IEC, a motorcycle behind him",
-    "mate-ivan-race": "Ivan in racing leathers and a Cossacks Pitbike Cup cap"
+    "mate-ivan-race": "Ivan in racing leathers and a Cossacks Pitbike Cup cap",
+    "hero-kostiantyn": "Kostiantyn Kolot in a helmet and ballistic glasses",
+    "hero-andrii": "Andrii in a cap beside his BMW GS Adventure",
+    "hero-ruslan": "Ruslan at the wheel of a buggy",
+    "hero-yurii": "Yurii at the training ground near the IEC",
+    "hero-ivan": "Ivan in racing leathers"
   },
   "options": {
     "_": "Поля на сторінці «Контакти сайту → Зображення за замовчуванням». Їх беруть сторінки, у яких свого кадру не передбачено: «Команда», «Калькулятор», «Відгуки» і каталог курсів.",
@@ -156,32 +166,37 @@
     }
   },
   "mates": {
-    "_": "Інструктори за слагом. thumbnail — обкладинка (шапка сторінки і картка на «Про нас»), photos — решта кадрів для слайдера; обкладинку в photos дублювати не треба, шаблон ставить її першою сам. Описи кадрів — у загальному розділі «alt».",
+    "_": "Інструктори за слагом. thumbnail — обкладинка: картка на «Команді» й «Про нас», і перший кадр слайдера. hero — широкий кадр для смуги-шапки сторінки інструктора, його збирає photos/hero/build.py; без нього в шапку піде обкладинка, і обличчя там зріже. photos — решта кадрів слайдера; обкладинку в них дублювати не треба. Описи кадрів — у загальному розділі «alt».",
     "kostiantyn": {
       "thumbnail": "mate-kostiantyn-supermoto",
       "photos": [
         "mate-kostiantyn-army",
         "mate-kostiantyn-track"
-      ]
+      ],
+      "hero": "hero-kostiantyn"
     },
     "ruslan": {
       "thumbnail": "mate-ruslan-moto",
       "photos": [
         "mate-ruslan-buggy"
-      ]
+      ],
+      "hero": "hero-ruslan"
     },
     "andrii": {
       "thumbnail": "mate-andrii-gs",
       "photos": [
         "mate-andrii-portrait",
         "mate-andrii-event"
-      ]
+      ],
+      "hero": "hero-andrii"
     },
     "yurii": {
-      "thumbnail": "mate-yurii-mvc"
+      "thumbnail": "mate-yurii-mvc",
+      "hero": "hero-yurii"
     },
     "ivan": {
-      "thumbnail": "mate-ivan-race"
+      "thumbnail": "mate-ivan-race",
+      "hero": "hero-ivan"
     }
   },
   "skip": {

@@ -67,7 +67,10 @@
 .head-row a { font-size: 15px; font-weight: 600; color: var(--accent-ink); text-decoration: none; display: inline-flex; align-items: center; gap: 7px; }
 .head-row a:hover { text-decoration: underline; }
 
-.team { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+/* Інструкторів уже пʼятеро, і жорсткі чотири колонки лишали в другому
+   ряду одну самотню картку. auto-fit розкладає будь-яку кількість:
+   на широкому екрані всі пʼятеро стають одним рядом. */
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 18px; }
 .mate { background: var(--ground); border-radius: 18px; overflow: hidden; }
 .mate-photo { aspect-ratio: 4/3; background: #D9D7D0; }
 .mate-body { padding: 16px 18px 18px; display: flex; gap: 12px; align-items: center; }
@@ -244,7 +247,6 @@ a.press-txt:hover .press-name { color: var(--ink); }
   .founder-facts { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line);
     flex-direction: row; flex-wrap: wrap; padding: 24px 30px; }
   .founder-facts .fact { flex: 1 1 220px; }
-  .team { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .stats, .score { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .stat:nth-child(3n+1) { border-left: 0; }
   .stat:nth-child(n+4) { border-top: 1px solid var(--line); }

@@ -85,6 +85,18 @@ add_action( 'acf/init', static function (): void {
 				'instructions' => 'companyUserId з Appointer. Потрібен, щоб на картці показувалася оцінка учнів. Порожньо — оцінки не буде.',
 			],
 			[
+				'key' => 'field_fr_m_hero', 'name' => 'hero_image', 'label' => 'Кадр для шапки',
+				'type' => 'image', 'return_format' => 'id', 'mime_types' => 'jpg,jpeg,png,webp',
+				'preview_size' => 'medium',
+				// Шапка сторінки — смуга приблизно 3.7:1, і ліві дві третини
+				// її глушить завіса, бо на ній стоять імʼя й посада. Звичайна
+				// обкладинка там обрізається по центру, тож обличчя майже
+				// завжди опиняється в заглушеній частині. Для цього поля
+				// кадри збирає photos/hero/build.py: людина праворуч, решта
+				// полотна — розмита заливка під завісу.
+				'instructions' => 'Широкий кадр (приблизно 3.5:1) із людиною в правій третині. Порожньо — у шапці буде обкладинка, і тоді обличчя може зрізати.',
+			],
+			[
 				'key' => 'field_fr_m_photos', 'name' => 'photos', 'label' => 'Фотографії',
 				'type' => 'gallery', 'mime_types' => 'jpg,jpeg,png,webp',
 				'insert' => 'append', 'preview_size' => 'medium',

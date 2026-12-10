@@ -111,7 +111,10 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
-	<?php $mates = fr_mates( 4 ); ?>
+	<?php
+	// Показуємо всіх: замовник просив 10.12.2026. Посилання «Уся
+	// команда →» лишається — воно веде на сторінку з біографіями.
+	$mates = fr_mates(); ?>
 	<?php if ( $mates ) : ?>
 		<section class="wrap" style="padding: 48px 24px">
 			<div class="head-row" data-rev="up">

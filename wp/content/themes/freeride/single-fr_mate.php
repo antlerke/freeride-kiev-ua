@@ -43,13 +43,25 @@ while ( have_posts() ) :
 	// у смугу потрапляє пояс, а не обличчя. Тому у вертикального
 	// кадру зсуваємо видиме вікно вгору — там, де в портреті голова.
 	$cover = (int) get_post_thumbnail_id( $mid );
-	$meta  = $cover ? (array) wp_get_attachment_metadata( $cover ) : [];
-	$tall  = ! empty( $meta['height'] ) && ! empty( $meta['width'] ) && $meta['height'] > $meta['width'];
+	// Якщо є кадр, зібраний саме під смугу, беремо його: обкладинку тут
+	// ріже по центру, і обличчя потрапляє під завісу з імʼям. Широкий
+	// кадр ще й притискаємо вправо (is-wide) — на вузькому екрані смуга
+	// вужча за нього, і без цього в кадр лізла б сама заливка.
+	$band  = (int) ( get_field( 'hero_image' ) ?: 0 );
+	$shot  = $band ?: $cover;
+	$meta  = $shot ? (array) wp_get_attachment_metadata( $shot ) : [];
+	$mw    = (int) ( $meta['width'] ?? 0 );
+	$mh    = (int) ( $meta['height'] ?? 0 );
+	$tall  = $mw && $mh && $mh > $mw;
+	$wide  = $mw && $mh && ( $mw / $mh ) >= 2.4;
+	$cls   = $shot ? '' : ' ph';
+	$cls  .= $tall ? ' is-tall' : '';
+	$cls  .= $wide ? ' is-wide' : '';
 	?>
 	<section class="hero hero-page">
-		<div class="hero-media<?php echo has_post_thumbnail() ? '' : ' ph'; ?><?php echo $tall ? ' is-tall' : ''; ?>">
-			<?php echo has_post_thumbnail()
-				? get_the_post_thumbnail( null, 'fr-hero' )
+		<div class="hero-media<?php echo esc_attr( $cls ); ?>">
+			<?php echo $shot
+				? wp_get_attachment_image( $shot, $band ? 'full' : 'fr-hero' )
 				/* translators: %s — імʼя інструктора. */
 				: sprintf( esc_html__( '[ФОТО: інструктор %s]', 'freeride' ), esc_html( get_the_title() ) ); ?>
 		</div>

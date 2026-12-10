@@ -263,6 +263,10 @@ foreach ( (array) ( $cfg['mates'] ?? [] ) as $slug => $d ) {
 		fr_photo_set( $mid, 'thumbnail', $d['thumbnail'] );
 	}
 
+	if ( ! empty( $d['hero'] ) ) {
+		fr_photo_set( $mid, 'hero_image', $d['hero'] );
+	}
+
 	$gal = [];
 	foreach ( (array) ( $d['photos'] ?? [] ) as $shot ) {
 		$aid = fr_photo_id( $shot );

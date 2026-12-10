@@ -1,0 +1,8 @@
+{
+  "_": "Координати обличчя у вихідних файлах, у пікселях: x, y — центр обличчя, head — висота голови від маківки (чи шолома) до підборіддя. Їх знімали з лінійки по кадру, тож при заміні фото треба переміряти. build.py із них рахує масштаб і положення.",
+  "kostiantyn": { "src": "mate-kostiantyn-army.jpg",  "x": 800, "y": 1050, "head": 860 },
+  "andrii":     { "src": "mate-andrii-portrait.jpg",  "x": 700, "y": 840,  "head": 560 },
+  "ruslan":     { "src": "mate-ruslan-buggy.jpg",     "x": 480, "y": 495,  "head": 130 },
+  "yurii":      { "src": "mate-yurii-full.jpg",       "x": 580, "y": 125,  "head": 210 },
+  "ivan":       { "src": "mate-ivan-full.jpg",        "x": 445, "y": 230,  "head": 390 }
+}
