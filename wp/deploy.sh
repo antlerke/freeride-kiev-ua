@@ -21,9 +21,14 @@ fi
 # .env лежить поза git, тож нові змінні до нього самі не доїжджають:
 # у .env.example рядок з'являється з оновленням, а на сервері його немає,
 # і служба мовчки працює без ключа. Тому звіряємо списки щоразу.
-missing=$(comm -23 \
-  <(grep -oE '^[A-Z_]+=' .env.example | sort -u) \
-  <(grep -oE '^[A-Z_]+=' .env         | sort -u))
+# Без `comm` і підстановки процесів: вона потребує /dev/fd, а в CageFS
+# на «Хостинг Україна» його немає — deploy.sh там падав на цьому рядку
+# ще до того, як щось зробити.
+missing=$(
+  grep -oE '^[A-Z_]+=' .env.example | sort -u | while IFS= read -r key; do
+    grep -qE "^${key}" .env || printf '%s\n' "$key"
+  done
+)
 if [ -n "$missing" ]; then
   echo "⚠ У .env немає змінних, які є в .env.example:" >&2
   echo "$missing" | sed 's/=$//; s/^/    /' >&2
