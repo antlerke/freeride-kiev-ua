@@ -100,6 +100,49 @@ function fr_font_preload(): void {
 }
 add_action( 'wp_head', 'fr_font_preload', 2 );
 
+/**
+ * Іконка сайту.
+ *
+ * Чому руками, а не вбудованим «значком сайту» WordPress: той значок —
+ * запис у медіатеці, тобто живе лише в базі. На чистій базі сайт
+ * піднявся б без іконки, а в нас решта оформлення приходить кодом.
+ *
+ * Самі файли збирає `wp/tools/build-favicon.py` із того самого
+ * `montserrat-italic.woff2`, яким набрано «FreeRide®» у шапці, — щоб на
+ * вкладці й у шапці була та сама літера, а не схожа.
+ *
+ * Порядок рядків має значення: браузер бере перший формат, який
+ * розуміє. Вектор першим — він різкий на будь-якій щільності екрана й
+ * важить 266 байт; `.ico` лишається для старих браузерів.
+ *
+ * `?v=` тут не зайве. Статику на хостингу віддає nginx із річним
+ * строком кешування, тож без мітки часу змінена іконка не дійшла б до
+ * тих, хто вже був на сайті.
+ */
+function fr_favicon(): void {
+	foreach ( [
+		'icons/favicon.svg'          => '<link rel="icon" href="%s" type="image/svg+xml">',
+		'icons/favicon.ico'          => '<link rel="icon" href="%s" sizes="32x32">',
+		'icons/apple-touch-icon.png' => '<link rel="apple-touch-icon" href="%s">',
+	] as $file => $tag ) {
+		[ $uri, $ver ] = fr_asset( $file );
+		printf( $tag . "\n", esc_url( $uri . '?v=' . $ver ) );
+	}
+}
+add_action( 'wp_head', 'fr_favicon', 3 );
+
+/**
+ * Голий запит `/favicon.ico` WordPress відправляє на свій сірий
+ * логотип у `wp-includes/images/`, бо «значок сайту» не заданий. Такі
+ * запити шлють агрегатори, месенджери й старі читалки — перехоплюємо
+ * раніше, ніж це зробить ядро.
+ */
+add_action( 'do_faviconico', static function (): void {
+	[ $uri, $ver ] = fr_asset( 'icons/favicon.ico' );
+	wp_redirect( $uri . '?v=' . $ver, 302 );
+	exit;
+} );
+
 add_action( 'wp_enqueue_scripts', static function (): void {
 	fr_style( 'fr-fonts', 'fonts.css' );
 	fr_style( 'fr-base', 'base.css', [ 'fr-fonts' ] );
