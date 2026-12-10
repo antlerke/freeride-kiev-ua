@@ -1,5 +1,5 @@
 {
- "_": "Альбоми зі старого freeride.kiev.ua. exclude — кадри, які на новий сайт не беремо: сторонні люди, побутові знімки, порожні майданчики, дублі, скани документів.",
+ "_": "Альбоми зі старого freeride.kiev.ua. exclude — кадри, які на новий сайт не беремо: сторонні люди, побутові знімки, порожні майданчики, дублі, скани документів, а також знімки людей, що більше не мають стосунку до школи, — їх називає замовник. Після правки цього списку треба заново пройти photos/old-site.sh: саме він перезбирає поле albums.",
  "exclude": [
   "https://freeride.kiev.ua/wp-content/uploads/2021/04/bmw_0029.jpg",
   "https://freeride.kiev.ua/wp-content/uploads/2021/04/bmw_0031.jpg",
@@ -35,6 +35,12 @@
   "https://freeride.kiev.ua/wp-content/uploads/2021/04/geon_2019_0006.jpg",
   "https://freeride.kiev.ua/wp-content/uploads/2021/04/geon_2019_0010.jpg",
   "https://freeride.kiev.ua/wp-content/uploads/2021/04/geon_2019_0011.jpg",
+  "https://freeride.kiev.ua/wp-content/uploads/2021/04/gonki_0004.jpg",
+  "https://freeride.kiev.ua/wp-content/uploads/2021/04/gonki_0006.jpg",
+  "https://freeride.kiev.ua/wp-content/uploads/2021/04/gonki_0007.jpg",
+  "https://freeride.kiev.ua/wp-content/uploads/2021/04/gonki_0008.jpg",
+  "https://freeride.kiev.ua/wp-content/uploads/2021/04/gonki_0009.jpg",
+  "https://freeride.kiev.ua/wp-content/uploads/2021/04/gonki_0012.jpg",
   "https://freeride.kiev.ua/wp-content/uploads/2021/04/motobike_2015_0002.jpg",
   "https://freeride.kiev.ua/wp-content/uploads/2021/04/motobike_2015_0004.jpg",
   "https://freeride.kiev.ua/wp-content/uploads/2021/04/motobike_2015_0005.jpg",
