@@ -363,6 +363,15 @@ $mates_en = [
 		'bio'   => "A riding and defensive riding instructor. Founder of the 105 Garage motorcycle school.\n\nAn experienced motorcyclist and teacher who has been training riders professionally since 2011.\n\nWhen the full-scale invasion began, Andrii wound up his own school, 105 Garage, and handed its motorcycles over to Ukraine's defence forces. Today he goes on teaching as part of the FreeRide team.\n\nStudents value Andrii for his professionalism, his patience, his individual approach and his knack for explaining difficult things in plain words.\n\nBringing our professional experience together, we work towards one shared goal: turning out competent, confident and responsible motorcyclists.",
 		'tags'  => [ 'Motorcycle control', 'Defensive riding', 'Individual approach' ],
 	],
+	'yurii' => [
+		'slug'  => 'yurii-instructor',
+		'name'  => 'Yurii',
+		'role'  => 'Instructor, motogymkhana competitor',
+		'exp'   => 'Instructor from 2018 to 2022',
+		'gen'   => 'Yurii',
+		'bio'   => "A riding and defensive riding instructor. A motogymkhana competitor.\n\nAn experienced motorcyclist, he taught at the FreeRide motorcycle school from 2018 to 2022. He has competed in and won prizes at many motogymkhana events.\n\nHe has ridden extensively abroad, among other places through India, Nepal and Vietnam, where he gained first-hand experience of handling a motorcycle in heavy and unpredictable traffic.\n\nHe is known for his calm temper, his unfailing courtesy, his patience and the close attention he gives every student.\n\nWhen the full-scale invasion began in 2022 he joined the defence of Ukraine and is currently serving.\n\nYurii remains part of the FreeRide team. We are proud of him and we are waiting for him to come back.",
+		'tags'  => [ 'Motogymkhana', 'Defensive riding', 'Long-distance travel' ],
+	],
 ];
 
 foreach ( $mates_en as $uk_slug => $d ) {

@@ -37,7 +37,8 @@
     "mvc-inspect": "Огляд мотоцикла перед купівлею",
     "mate-andrii-gs": "Андрій біля туристичного мотоцикла BMW GS Adventure на трасі",
     "mate-andrii-portrait": "Андрій поруч зі своїм мотоциклом BMW GS Adventure",
-    "mate-andrii-event": "Андрій у джерсі 105 Garage на мотофестивалі"
+    "mate-andrii-event": "Андрій у джерсі 105 Garage на мотофестивалі",
+    "mate-yurii-mvc": "Юрій в екіпіруванні на майданчику біля МВЦ, позаду — мотоцикл"
   },
   "alt_en": {
     "_": "Те саме англійською. Polylang не перекладає медіа: вкладення одне на дві мови, тож переклад лежить окремою метою, а фільтр у freeride-core підставляє його на англійських сторінках.",
@@ -75,7 +76,8 @@
     "mvc-inspect": "Inspecting a motorcycle before buying it",
     "mate-andrii-gs": "Andrii beside a BMW GS Adventure touring motorcycle on the highway",
     "mate-andrii-portrait": "Andrii next to his BMW GS Adventure motorcycle",
-    "mate-andrii-event": "Andrii in a 105 Garage jersey at a motorcycle festival"
+    "mate-andrii-event": "Andrii in a 105 Garage jersey at a motorcycle festival",
+    "mate-yurii-mvc": "Yurii in riding gear at the training ground near the IEC, a motorcycle behind him"
   },
   "options": {
     "_": "Поля на сторінці «Контакти сайту → Зображення за замовчуванням». Їх беруть сторінки, у яких свого кадру не передбачено: «Команда», «Калькулятор», «Відгуки» і каталог курсів.",
@@ -172,6 +174,9 @@
         "mate-andrii-portrait",
         "mate-andrii-event"
       ]
+    },
+    "yurii": {
+      "thumbnail": "mate-yurii-mvc"
     }
   },
   "skip": {
