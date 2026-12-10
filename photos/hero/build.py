@@ -17,6 +17,7 @@
 """
 from PIL import Image, ImageFilter
 
+PAGE = (242, 241, 237)   # --warm, фон сторінки
 W_OUT, H_OUT = 1984, 640      # 3.1:1 — вужче за смугу, щоб на широких
 FACE_X = 0.86                 # екранах різало по висоті, а не по боках
 HEAD_FRAC = 0.42              # яку частку висоти смуги займає голова
@@ -46,30 +47,45 @@ def build(path, fx, fy, head_h, out=None, face_x=FACE_X, head_frac=HEAD_FRAC):
     ox = W - im.width                     # притиснуто вправо
     oy = round(face_y * H - fy * k)
 
-    # Підкладка: той самий кадр, розмитий до невпізнанності, плюс
-    # розтягнутий крайній стовпчик ліворуч від нього.
-    base = src.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(56))
+    # Підкладка ліворуч. Її видно: шар поверх банера напівпрозорий, тож
+    # розмитий шматок самого кадру читався б як пляма — у Андрія,
+    # наприклад, через усю ліву частину йшла сіро-синя смуга мотоцикла.
+    # Тому беремо від кадру лише середній колір кожного рядка, гладимо
+    # його по вертикалі й розчиняємо вліво у колір сторінки: банер
+    # просто тане в бік тексту, і там, де лежить заголовок, фон чистий.
+    base = Image.new('RGB', (W, H), PAGE)
     soft = im.filter(ImageFilter.GaussianBlur(26))
     if ox > 0:
-        col = soft.crop((0, 0, 2, soft.height)).resize((ox + 12, soft.height), Image.NEAREST)
-        base.paste(col.filter(ImageFilter.GaussianBlur(40)), (0, oy))
-    base.paste(soft, (ox, oy))
+        col = soft.crop((0, 0, 8, soft.height)).resize((1, soft.height), Image.LANCZOS)
+        col = col.filter(ImageFilter.GaussianBlur(90)).resize((ox + 12, soft.height), Image.BILINEAR)
+        fade = Image.linear_gradient('L').rotate(-90, expand=True).resize(col.size)
+        base.paste(Image.composite(col, Image.new('RGB', col.size, PAGE), fade), (0, oy))
+    # Далі кадр уводимо двома розтяжками: спершу з підкладки проступає
+    # розмитий знімок, а вже в ньому — різкий. Якби просто поклали його
+    # від певного пікселя, там би стояла вертикальна межа: підкладка
+    # світла й гладка, а фото темне й дрібне.
+    def ramp(x0, x1):
+        m = Image.new('L', (W, H))
+        px = m.load()
+        for x in range(W):
+            v = 0 if x <= x0 else (255 if x >= x1 else round(255 * (x - x0) / (x1 - x0)))
+            for y in range(H):
+                px[x, y] = v
+        return m
 
-    # Різке фото накладаємо з розтяжкою: ліворуч воно плавно переходить
-    # у власне розмиття, тож стику не видно — просто кадр розмивається
-    # у бік тексту. Рубати по прямій не можна: шов припадає на місце,
-    # де завіса вже прозора.
-    ramp = min(im.width, round(W * 0.22))
-    mask = Image.new('L', (W, H), 255)
-    px = mask.load()
-    for x in range(min(W, ox + ramp)):
-        v = 0 if x <= ox else round(255 * (x - ox) / ramp)
-        for y in range(H):
-            px[x, y] = v
-    canvas = base.copy()
-    sharp = base.copy()
-    sharp.paste(im, (ox, oy))
-    return Image.composite(sharp, canvas, mask)
+    # Обидві розтяжки мусять скінчитися ЛІВОРУЧ від голови, інакше саме
+    # обличчя виходить напівпрозорим і блідим — рівно те, від чого
+    # тікали. Тож кінець — трохи лівіше за край голови.
+    edge = ox + round(fx * k - 0.45 * head_h * k)
+    edge = max(ox + 40, min(edge, ox + round(W * 0.34)))
+
+    lay = base.copy()
+    lay.paste(soft, (ox, oy))
+    base = Image.composite(lay, base, ramp(ox, edge))
+
+    lay = base.copy()
+    lay.paste(im, (ox, oy))
+    return Image.composite(lay, base, ramp(ox + (edge - ox) // 2, edge))
 
 
 def main():
