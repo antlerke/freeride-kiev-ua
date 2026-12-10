@@ -205,7 +205,7 @@ msgid "%s — мотошкола у Києві"
 msgstr "%s — a motorcycle school in Kyiv"
 
 #: inc/seo.php:416
-msgid "Курси та ціни мотошколи FreeRide у Києві"
+msgid "Мотокурси в Києві на категорії А та А1 | FreeRide"
 msgstr "Courses and prices at the FreeRide motorcycle school in Kyiv"
 
 #: inc/seo.php:417
