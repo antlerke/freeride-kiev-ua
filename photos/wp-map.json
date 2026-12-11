@@ -33,8 +33,8 @@
     "mvc-before": "Учениця на мотоциклі та інструктор перед початком заняття",
     "mvc-cones": "Учень на навчальному мотоциклі серед конусів",
     "mvc-joy": "Учениця розводить руки в русі на мотоциклі",
-    "mvc-choose": "Консультація біля мотоцикла: підбір моделі під водія",
-    "mvc-inspect": "Огляд мотоцикла перед купівлею",
+    "mvc-bike-gs": "Туристичний BMW R 1200 GS на майданчику, шолом на багажнику",
+    "mvc-consult": "Інструктор FreeRide поруч з учнем на мотоциклі на майданчику біля МВЦ",
     "mate-andrii-gs": "Андрій біля туристичного мотоцикла BMW GS Adventure на трасі",
     "mate-andrii-portrait": "Андрій поруч зі своїм мотоциклом BMW GS Adventure",
     "mate-andrii-event": "Андрій у джерсі 105 Garage на мотофестивалі",
@@ -78,8 +78,8 @@
     "mvc-before": "A student on a motorcycle and an instructor before the lesson starts",
     "mvc-cones": "A student on a training motorcycle among the cones",
     "mvc-joy": "A student riding with her arms spread wide",
-    "mvc-choose": "A consultation beside a motorcycle: choosing a model to suit the rider",
-    "mvc-inspect": "Inspecting a motorcycle before buying it",
+    "mvc-bike-gs": "A BMW R 1200 GS touring motorcycle at the training ground, a helmet on the luggage rack",
+    "mvc-consult": "A FreeRide instructor beside a student on a motorcycle at the training ground near the IEC",
     "mate-andrii-gs": "Andrii beside a BMW GS Adventure touring motorcycle on the highway",
     "mate-andrii-portrait": "Andrii next to his BMW GS Adventure motorcycle",
     "mate-andrii-event": "Andrii in a 105 Garage jersey at a motorcycle festival",
@@ -133,8 +133,8 @@
       "thumbnail": "mvc-joy"
     },
     "podbor-motoczikla": {
-      "thumbnail": "mvc-choose",
-      "proof_image": "mvc-inspect"
+      "thumbnail": "mvc-bike-gs",
+      "proof_image": "mvc-consult"
     },
     "polityka-konfidencijnosti": {
       "thumbnail": "mvc-pad-wide"
