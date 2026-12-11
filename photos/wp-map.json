@@ -27,7 +27,7 @@
     "mvc-tourer": "Важкий мотоцикл у крутому повороті навколо конуса",
     "mvc-course": "Учень на мотоциклі перед трасою з конусів",
     "mvc-meet": "Інструктор зустрічає учня на майданчику перед заняттям",
-    "mvc-two-up": "Двоє мотоциклістів на мотоциклі на майданчику біля МВЦ",
+    "mvc-riders": "Двоє мотоциклістів в екіпіруванні на майданчику біля МВЦ",
     "mvc-paddock": "Мотоцикліст на майданчику, позаду — ряд мотоциклів",
     "mvc-coaching": "Інструктор FreeRide пояснює вправу учневі на майданчику біля МВЦ у Києві",
     "mvc-before": "Учениця на мотоциклі та інструктор перед початком заняття",
@@ -72,7 +72,7 @@
     "mvc-tourer": "A heavy motorcycle leaning hard around a cone",
     "mvc-course": "A student on a motorcycle in front of a cone course",
     "mvc-meet": "An instructor meeting a student at the training ground before a lesson",
-    "mvc-two-up": "Two riders on a motorcycle at the training ground near the IEC",
+    "mvc-riders": "Two riders in full gear at the training ground near the IEC",
     "mvc-paddock": "A rider at the training ground with a row of motorcycles behind",
     "mvc-coaching": "A FreeRide instructor explaining an exercise to a student at the training ground near the IEC in Kyiv",
     "mvc-before": "A student on a motorcycle and an instructor before the lesson starts",
@@ -123,7 +123,7 @@
       "thumbnail": "mvc-before"
     },
     "galereya": {
-      "thumbnail": "mvc-two-up",
+      "thumbnail": "mvc-riders",
       "cta_image": "mvc-paddock"
     },
     "kalkulyator": {
