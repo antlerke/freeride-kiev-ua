@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 const FR_LEAD = 'fr_lead';
+const FR_LEAD_SPAM = 'fr_spam';
 
 add_action( 'init', static function (): void {
 	register_post_type( FR_LEAD, [
@@ -38,6 +39,27 @@ add_action( 'init', static function (): void {
 		'has_archive'         => false,
 		'rewrite'             => false,
 		'exclude_from_search' => true,
+	] );
+} );
+
+/**
+ * Окремий статус для спаму.
+ *
+ * Чому не видаляти одразу: будь-яка автоматична перевірка колись
+ * помилиться, а втрачена справжня заявка — це втрачений клієнт, тобто
+ * рівно те, заради чого сайт існує. Тож спам не зникає, а лягає у свою
+ * купку: у списку заявок зʼявляється вкладка «Спам», а в «Усі» його
+ * немає. Старше за 30 днів прибирає cron нижче.
+ */
+add_action( 'init', static function (): void {
+	register_post_status( FR_LEAD_SPAM, [
+		'label'                     => 'Спам',
+		'public'                    => false,
+		'internal'                  => false,
+		'exclude_from_search'       => true,
+		'show_in_admin_all_list'    => false,
+		'show_in_admin_status_list' => true,
+		'label_count'               => _n_noop( 'Спам <span class="count">(%s)</span>', 'Спам <span class="count">(%s)</span>' ),
 	] );
 } );
 
@@ -67,6 +89,13 @@ add_action( 'manage_' . FR_LEAD . '_posts_custom_column', static function ( stri
 			echo esc_html( wp_trim_words( (string) get_post_meta( $id, 'message', true ), 14 ) );
 			break;
 		case 'fr_sent':
+			// У спаму тут не «не пішла» червоним, а причина: інакше
+			// кожен рядок у вкладці «Спам» виглядав би як збій пошти.
+			$why = (string) get_post_meta( $id, 'spam', true );
+			if ( $why ) {
+				echo '<span style="color:#787c82" title="Заявку визнано спамом і в чат не надсилали">' . esc_html( $why ) . '</span>';
+				break;
+			}
 			echo get_post_meta( $id, 'sent', true )
 				? '<span title="У чат школи надіслано">✓</span>'
 				: '<span style="color:#b32d2e" title="У Telegram не пішло — заявку видно лише тут">не пішла</span>';
@@ -74,12 +103,103 @@ add_action( 'manage_' . FR_LEAD . '_posts_custom_column', static function ( stri
 	}
 }, 10, 2 );
 
+/* ------------------------------------------------------------------ *
+ *  Захист від спаму
+ * ------------------------------------------------------------------ */
+
+/**
+ * Підпис мітки часу з форми.
+ *
+ * Без підпису мітку можна просто переписати на свіжу, і перевірка
+ * нічого не варта. Ключ — сіль WordPress: вона в `wp-config`, назовні
+ * не виходить і на кожній установці своя.
+ */
+function fr_lead_stamp( int $t ): string {
+	return hash_hmac( 'sha256', (string) $t, wp_salt( 'fr_lead' ) );
+}
+
+/** Скільки секунд людині треба щонайменше, щоб заповнити форму. */
+const FR_LEAD_MIN_SECONDS = 3;
+
+/** Скільки сторінка з формою лишається дійсною. */
+const FR_LEAD_MAX_SECONDS = 12 * HOUR_IN_SECONDS;
+
+/**
+ * Чи схожа заявка на спам, і якщо так — чим саме.
+ *
+ * Повертає порожній рядок для нормальної заявки або коротку причину.
+ * Причина лягає в поле запису, щоб потім було видно, яке правило
+ * спрацювало, і чи не ловить воно живих людей.
+ *
+ * Капчі тут немає навмисно: вона псує конверсію на тому самому кроці,
+ * заради якого існує сторінка, і відсіває частину людей разом з
+ * ботами. Усі перевірки нижче для людини невидимі.
+ */
+function fr_lead_spam_reason( array $post, string $text ): string {
+	// 1. Приманки. Будь-яке значення — робот.
+	foreach ( [ 'fr_subject', 'fr_website' ] as $trap ) {
+		if ( ! empty( $post[ $trap ] ) ) {
+			return 'приманка ' . $trap;
+		}
+	}
+
+	// 2. Мітка часу. Чужа або підроблена мітка — теж привід.
+	$t    = (int) ( $post['fr_t'] ?? 0 );
+	$sign = (string) ( $post['fr_ts'] ?? '' );
+	if ( ! $t || ! hash_equals( fr_lead_stamp( $t ), $sign ) ) {
+		return 'мітка часу підроблена';
+	}
+	$age = time() - $t;
+	if ( $age < FR_LEAD_MIN_SECONDS ) {
+		return 'надто швидко: ' . $age . ' с';
+	}
+	if ( $age > FR_LEAD_MAX_SECONDS ) {
+		return 'сторінку відкрито ' . round( $age / HOUR_IN_SECONDS ) . ' год тому';
+	}
+
+	// 3. Посилання. Це найнадійніше правило саме для такого спаму:
+	// він існує рівно заради того, щоб підсунути адресу. Людина, яка
+	// хоче вчитися їздити, посилань у заявці не пише — вона пише
+	// телефон, а телефон ми й просимо.
+	//
+	// Адресу пошти навмисно не ловимо, хоч вона й схожа на посилання:
+	// окремого поля для пошти у формі немає, тож людина, яка захоче
+	// лишити її замість телефона, напише її саме тут.
+	if ( preg_match( '~https?://|www\.|\[url|\bt\.me/~iu', $text ) ) {
+		return 'посилання в тексті';
+	}
+
+	// 4. Хмара хештегів — підпис тих самих розсилок.
+	if ( preg_match_all( '~#[^\s#]{2,}~u', $text ) >= 3 ) {
+		return 'хештеги';
+	}
+
+	return '';
+}
+
+/**
+ * Обмеження частоти з однієї адреси.
+ *
+ * Межа навмисно висока: за одним IP сидить і ціла родина, і цілий
+ * офіс, і весь мобільний оператор через NAT. Це захист від потоку, а
+ * не від окремої заявки — поодинокий спам ловлять правила вище.
+ */
+function fr_lead_rate_ok(): bool {
+	$key = 'fr_ld_ip_' . md5( (string) ( $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0' ) );
+	$n   = (int) get_transient( $key );
+	set_transient( $key, $n + 1, HOUR_IN_SECONDS );
+	return $n < (int) apply_filters( 'fr_lead_max_per_ip', 10 );
+}
+
 /**
  * Приймання форми.
  *
- * Захист — nonce плюс приманка: поле, якого людина не бачить і не
- * заповнює, а робот заповнює майже завжди. Капчі немає навмисно:
- * вона псує конверсію на тому самому кроці, заради якого існує сторінка.
+ * Порядок перевірок: спершу те, що взагалі не має доходити до бази
+ * (чужий nonce, потік з однієї адреси), потім телефон — єдине, про що
+ * ми говоримо людині вголос, — і вже тоді ознаки спаму.
+ *
+ * Роботові завжди відповідаємо так само, як на успіх. Інакше він за
+ * кілька спроб намацає, яке саме правило його ловить, і обійде його.
  */
 add_action( 'admin_post_nopriv_fr_lead', 'fr_handle_lead' );
 add_action( 'admin_post_fr_lead', 'fr_handle_lead' );
@@ -91,8 +211,9 @@ function fr_handle_lead(): void {
 		wp_safe_redirect( add_query_arg( 'fr', 'error', $back ) . '#form' );
 		exit;
 	}
-	// Приманка заповнена — це робот. Відповідаємо як на успіх, щоб не вчився.
-	if ( ! empty( $_POST['fr_website'] ) ) {
+	// Потік з однієї адреси навіть не записуємо: сенс обмеження в
+	// тому, щоб такий запит коштував нам якомога менше.
+	if ( ! fr_lead_rate_ok() ) {
 		wp_safe_redirect( add_query_arg( 'fr', 'ok', $back ) . '#form' );
 		exit;
 	}
@@ -108,9 +229,12 @@ function fr_handle_lead(): void {
 		exit;
 	}
 
+	// Шукаємо ознаки спаму по всьому, що людина написала руками.
+	$spam = fr_lead_spam_reason( $_POST, $name . "\n" . $topic . "\n" . $message );
+
 	$id = wp_insert_post( [
 		'post_type'   => FR_LEAD,
-		'post_status' => 'publish',
+		'post_status' => $spam ? FR_LEAD_SPAM : 'publish',
 		'post_title'  => $name !== '' ? $name : 'Без імені',
 	], true );
 
@@ -123,6 +247,14 @@ function fr_handle_lead(): void {
 	update_post_meta( $id, 'topic', $topic );
 	update_post_meta( $id, 'message', $message );
 	update_post_meta( $id, 'source', esc_url_raw( $back ) );
+
+	// Спам нікуди не йде: він лежить у своїй вкладці в адмінці, і
+	// якщо туди колись потрапить жива людина — заявку можна дістати.
+	if ( $spam ) {
+		update_post_meta( $id, 'spam', $spam );
+		wp_safe_redirect( add_query_arg( 'fr', 'ok', $back ) . '#form' );
+		exit;
+	}
 
 	$ok = fr_tg_lead( [
 		'name'    => $name,
@@ -157,4 +289,37 @@ add_action( 'add_meta_boxes', static function (): void {
 		}
 		echo '</tbody></table>';
 	}, FR_LEAD, 'normal', 'high' );
+} );
+
+/* ------------------------------------------------------------------ *
+ *  Прибирання
+ * ------------------------------------------------------------------ */
+
+/**
+ * Спам старший за місяць видаляємо.
+ *
+ * Місяць — щоб вистачило часу помітити, що правило ловить когось
+ * живого, і дістати заявку. Далі він уже нікому не потрібен, а база
+ * на шаред-хостингу не безрозмірна.
+ *
+ * Завдання крутить cron хостингу, що смикає wp-cron.php раз на
+ * чверть години: вбудований wp-cron вимкнено у `fr-config.php`.
+ */
+add_action( 'init', static function (): void {
+	if ( ! wp_next_scheduled( 'fr_leads_purge_spam' ) ) {
+		wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'fr_leads_purge_spam' );
+	}
+} );
+
+add_action( 'fr_leads_purge_spam', static function (): void {
+	$old = get_posts( [
+		'post_type'      => FR_LEAD,
+		'post_status'    => FR_LEAD_SPAM,
+		'posts_per_page' => 200,
+		'fields'         => 'ids',
+		'date_query'     => [ [ 'before' => '30 days ago' ] ],
+	] );
+	foreach ( $old as $id ) {
+		wp_delete_post( (int) $id, true );
+	}
 } );
