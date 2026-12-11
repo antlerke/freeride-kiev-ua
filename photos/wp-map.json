@@ -29,7 +29,7 @@
     "mvc-meet": "Інструктор зустрічає учня на майданчику перед заняттям",
     "mvc-two-up": "Двоє мотоциклістів на мотоциклі на майданчику біля МВЦ",
     "mvc-paddock": "Мотоцикліст на майданчику, позаду — ряд мотоциклів",
-    "mvc-team": "Команда мотошколи FreeRide на майданчику біля МВЦ у Києві",
+    "mvc-team": "Інструктор FreeRide пояснює вправу учневі на майданчику біля МВЦ у Києві",
     "mvc-before": "Учениця на мотоциклі та інструктор перед початком заняття",
     "mvc-cones": "Учень на навчальному мотоциклі серед конусів",
     "mvc-joy": "Учениця розводить руки в русі на мотоциклі",
@@ -74,7 +74,7 @@
     "mvc-meet": "An instructor meeting a student at the training ground before a lesson",
     "mvc-two-up": "Two riders on a motorcycle at the training ground near the IEC",
     "mvc-paddock": "A rider at the training ground with a row of motorcycles behind",
-    "mvc-team": "The FreeRide motorcycle school team at the training ground near the IEC in Kyiv",
+    "mvc-team": "A FreeRide instructor explaining an exercise to a student at the training ground near the IEC in Kyiv",
     "mvc-before": "A student on a motorcycle and an instructor before the lesson starts",
     "mvc-cones": "A student on a training motorcycle among the cones",
     "mvc-joy": "A student riding with her arms spread wide",
@@ -168,10 +168,9 @@
   "mates": {
     "_": "Інструктори за слагом. thumbnail — обкладинка: картка на «Команді» й «Про нас», і перший кадр слайдера. hero — широкий кадр для смуги-шапки сторінки інструктора, його збирає photos/hero/build.py; без нього в шапку піде обкладинка, і обличчя там зріже. photos — решта кадрів слайдера; обкладинку в них дублювати не треба. Описи кадрів — у загальному розділі «alt».",
     "kostiantyn": {
-      "thumbnail": "mate-kostiantyn-supermoto",
+      "thumbnail": "mate-kostiantyn-track",
       "photos": [
-        "mate-kostiantyn-army",
-        "mate-kostiantyn-track"
+        "mate-kostiantyn-army"
       ],
       "hero": "hero-kostiantyn"
     },
