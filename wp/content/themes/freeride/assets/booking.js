@@ -101,10 +101,12 @@
      двох днів читається гірше, ніж «Сьогодні». */
   function dayLabel(iso) {
     var now = new Date();
-    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    // Не `t`: цим іменем вище названо переклад, і локальна змінна
+    // перекрила б його саме там, де він потрібен, — у «Сьогодні».
+    var midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var p = iso.split('-');
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    var diff = Math.round((d - t) / 86400000);
+    var diff = Math.round((d - midnight) / 86400000);
     if (diff === 0) return t('today', 'Сьогодні');
     if (diff === 1) return t('tomorrow', 'Завтра');
     return dayFmt.format(d);
@@ -140,7 +142,12 @@
         show(wait, false);
         show(body, true);
       })
-      .catch(fail);
+      // Помилка розмітки до цього місця теж приходила сюди й мовчки
+      // гасила форму. Тепер вона принаймні видно в консолі.
+      .catch(function (e) {
+        if (window.console && console.error) { console.error('[booking]', e); }
+        fail();
+      });
   }
 
   /* Програма, яку записують, серед тих, що віддав сервер. Потрібна і
