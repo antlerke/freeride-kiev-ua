@@ -428,7 +428,14 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 	}
 
 	$eid = (int) $event['eventId'];
-	fr_booking_store( $name, $phone, $email, $date, $time, $uid, $service, $note, $eid, $customer, 'очікує' );
+
+	// Час у CRM не збігся з тим, що побачила людина. Запис лишаємо —
+	// але статус і чат мають про це сказати, бо сам собою такий запис
+	// виглядає цілком звичайним.
+	$shift  = (string) ( $event['fr_time_shift'] ?? '' );
+	$status = '' === $shift ? 'очікує' : 'час у CRM не збігся: ' . $shift;
+
+	fr_booking_store( $name, $phone, $email, $date, $time, $uid, $service, $note, $eid, $customer, $status );
 	fr_booking_rate_done( $phone );
 	fr_ap_slots_forget();
 
@@ -487,10 +494,24 @@ function fr_booking_store( string $name, string $phone, string $email, string $d
 		'price'      => $service['price'],
 		'note'       => $note,
 		'event'      => $eventId,
-		'source'     => $eventId ? 'форма на сайті' : 'форма на сайті, У CRM НЕ СТВОРЕНО',
+		'source'     => fr_booking_source( $eventId, $status ),
 	] );
 
 	return (int) $id;
+}
+
+/**
+ * Звідки запис — і що з ним не так. Менеджер читає цей рядок у чаті
+ * першим, тож біда має бути видна саме тут, а не в журналі сервера.
+ */
+function fr_booking_source( int $eventId, string $status ): string {
+	if ( ! $eventId ) {
+		return 'форма на сайті, У CRM НЕ СТВОРЕНО';
+	}
+	if ( str_starts_with( $status, 'час у CRM' ) ) {
+		return 'форма на сайті, ' . mb_strtoupper( $status ) . ' — ПЕРЕВІРТЕ КАЛЕНДАР';
+	}
+	return 'форма на сайті';
 }
 
 /** Вміст запису на сторінці редагування. */

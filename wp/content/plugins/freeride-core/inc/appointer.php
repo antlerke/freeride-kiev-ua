@@ -102,10 +102,29 @@ function fr_ap( string $method, string $path, ?array $body = null, array $query 
 	return is_array( $data ) ? $data : [];
 }
 
-/** Межі доби в поясі компанії, у форматі, який розуміє API (ISO зі зсувом). */
+/**
+ * Позначка часу для API — завжди в UTC.
+ *
+ * Appointer зсув часової зони не читає: бере самі цифри, і
+ * `2026-12-20T14:00:00+02:00` лягає в базу як 14:00 UTC, тобто 16:00
+ * за Києвом. Так поїхав перший справжній запис із сайту: людині
+ * сказали 14:00, у календарі стало 16:00 (2026-12-18). До того ж
+ * ключ належав іншому обліковому запису CRM, і тоді зсув ураховувався,
+ * — тобто поведінка залежить від налаштувань на їхньому боці й може
+ * змінитися без попередження.
+ *
+ * Тому віддаємо цифри, уже переведені в UTC: вони правильні і якщо
+ * зсув ігнорують, і якщо читають. А створений запис однаково
+ * перечитуємо — див. fr_ap_event().
+ */
+function fr_ap_stamp( DateTimeInterface $t ): string {
+	return ( new DateTimeImmutable( '@' . $t->getTimestamp() ) )->format( 'Y-m-d\TH:i:sP' );
+}
+
+/** Межі доби в поясі компанії, у форматі, який розуміє API. */
 function fr_ap_day_bounds( string $date ): array {
 	$d = new DateTimeImmutable( $date . ' 00:00:00', fr_ap_tz() );
-	return [ $d->format( 'c' ), $d->modify( '+1 day -1 second' )->format( 'c' ) ];
+	return [ fr_ap_stamp( $d ), fr_ap_stamp( $d->modify( '+1 day -1 second' ) ) ];
 }
 
 /** Активні послуги: потрібні як білий список цін і тривалостей. */
@@ -395,11 +414,11 @@ function fr_ap_event( int $customer, int $instructor, string $date, string $time
 	$start = new DateTimeImmutable( $date . ' ' . $time, fr_ap_tz() );
 	$end   = $start->modify( '+' . $service['duration'] . ' minutes' );
 
-	$made = fr_ap( 'POST', '/events', [
+	$body = [
 		'companyUserId'      => $instructor,
 		'customerId'         => $customer,
-		'startTimestamp'     => $start->format( 'c' ),
-		'endTimestamp'       => $end->format( 'c' ),
+		'startTimestamp'     => fr_ap_stamp( $start ),
+		'endTimestamp'       => fr_ap_stamp( $end ),
 		'productInEvent'     => [ [ 'productSelect' => $service['id'], 'quantity' => 1 ] ],
 		'status'             => 'waiting',
 		'customColor'        => 'default',
@@ -408,13 +427,66 @@ function fr_ap_event( int $customer, int $instructor, string $date, string $time
 		// Повідомлення клієнту лишаємо за Appointer: поки не під'єднано
 		// Telegram-бота, це все одно нічого не надсилає, а SMS платні.
 		'sendSmsAfterSubmit' => (int) apply_filters( 'fr_booking_notify_customer', 0 ),
-	] );
+	];
+
+	$made = fr_ap( 'POST', '/events', $body );
 	if ( is_wp_error( $made ) ) {
 		return $made;
 	}
 
 	$id = (int) ( $made['eventId'] ?? 0 );
-	return $id ? $made : new WP_Error( 'fr_ap_event', 'CRM не повернула запис.' );
+	if ( ! $id ) {
+		return new WP_Error( 'fr_ap_event', 'CRM не повернула запис.' );
+	}
+
+	return fr_ap_event_at( $id, $made, $body, $start, $end );
+}
+
+/** Чи стоїть запис на ту саму мить, яку сайт назвав людині. */
+function fr_ap_event_ok( array $ev, DateTimeImmutable $want ): bool {
+	$got = strtotime( (string) ( $ev['startTimestamp'] ?? '' ) );
+	return $got && $got === $want->getTimestamp();
+}
+
+/**
+ * Запис мусить стояти на тій годині, яку людина побачила на сайті:
+ * вона приїде саме тоді, і сперечатися з нею нема чим.
+ *
+ * Тож не віримо CRM на слово. Якщо час поїхав — посуваємо рівно на
+ * стільки ж назад і перевіряємо ще раз. Друга спроба остання:
+ * мовчазний цикл гірший за гучну заявку, яку менеджер перевірить
+ * руками. Сам запис при цьому лишаємо — людина записалася, і втратити
+ * її через наші незгоди з CRM було б найгірше з усього.
+ */
+function fr_ap_event_at( int $id, array $made, array $body, DateTimeImmutable $want, DateTimeImmutable $end ): array {
+	if ( fr_ap_event_ok( $made, $want ) ) {
+		return $made;
+	}
+
+	$got = strtotime( (string) ( $made['startTimestamp'] ?? '' ) );
+	if ( $got ) {
+		$back = $want->getTimestamp() - $got;
+		$body['startTimestamp'] = fr_ap_stamp( $want->modify( $back . ' seconds' ) );
+		$body['endTimestamp']   = fr_ap_stamp( $end->modify( $back . ' seconds' ) );
+		fr_ap( 'PUT', '/events/' . $id, $body );
+
+		$now = fr_ap( 'GET', '/events/' . $id );
+		if ( ! is_wp_error( $now ) && fr_ap_event_ok( $now, $want ) ) {
+			fr_ap_log( 'подію ' . $id . ' довелося посунути на ' . $back . ' с' );
+			return $now;
+		}
+		$made = is_wp_error( $now ) ? $made : $now;
+	}
+
+	// Те, що CRM показує менеджерові, — щоб у чаті стояла не абстрактна
+	// скарга, а година, яку він побачить у календарі.
+	$shown = strtotime( (string) ( $made['startTimestamp'] ?? '' ) );
+	$made['fr_time_shift'] = $shown
+		? ( new DateTimeImmutable( '@' . $shown ) )->setTimezone( fr_ap_tz() )->format( 'd.m H:i' )
+		: 'невідомо';
+	fr_ap_log( 'подія ' . $id . ' стоїть на ' . $made['fr_time_shift'] . ', а мало бути ' . $want->format( 'd.m H:i' ) );
+
+	return $made;
 }
 
 /* ------------------------------------------------------------------ *
