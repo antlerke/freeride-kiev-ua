@@ -54,9 +54,13 @@
 		var how = (q.get('utm_medium') || '').trim();
 		var what = (q.get('utm_campaign') || '').trim();
 
-		// Реклама часто приводить без міток, зате зі своїм номером кліку.
+		// Переходи часто приходять без міток, зате зі своїм номером кліку.
+		// gclid буває лише в Google Ads, тож це напевно реклама. А от
+		// fbclid Meta дописує до будь-якого вихідного посилання — і до
+		// звичайного допису теж, — тому рекламою його звати не можна.
 		if (!from && q.get('gclid')) { from = 'google'; how = how || 'реклама'; }
-		if (!from && q.get('fbclid')) { from = 'facebook'; how = how || 'реклама'; }
+		if (!from && q.get('fbclid')) { from = 'facebook'; how = how || 'перехід'; }
+		if (!from && q.get('igshid')) { from = 'instagram'; how = how || 'перехід'; }
 
 		if (!from && document.referrer) {
 			try {
