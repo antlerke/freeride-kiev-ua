@@ -484,7 +484,10 @@
         date: pick.date,
         time: pick.time,
         instructor: pick.who || 0,
-        service: DATA.service.id
+        service: DATA.service.id,
+        // Звідки людина прийшла на сайт. Запам'ятовує analytics.js;
+        // якщо його немає, лишається порожнім і нічого не ламає.
+        ref: (typeof window.frSource === 'function' ? window.frSource() : '')
       })
     })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })

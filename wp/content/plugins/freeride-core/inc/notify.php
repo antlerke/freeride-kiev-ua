@@ -225,6 +225,9 @@ function fr_tg_booking( array $d ): bool {
 	if ( ! empty( $d['note'] ) ) {
 		$lines[] = '💬 ' . $e( $d['note'] );
 	}
+	if ( ! empty( $d['ref'] ) ) {
+		$lines[] = '🧭 ' . $e( $d['ref'] );
+	}
 
 	$tail = array_filter( [
 		(string) ( $d['source'] ?? '' ),
@@ -289,6 +292,12 @@ function fr_tg_lead( array $d ): bool {
 	}
 	if ( ! empty( $d['message'] ) ) {
 		$lines[] = '💬 ' . $e( $d['message'] );
+	}
+	// Звідки людина прийшла на сайт. Рядок короткий і стоїть поруч із
+	// темою запиту навмисно: менеджер читає його до того, як набирає
+	// номер, і вже знає, про що з людиною говорити.
+	if ( ! empty( $d['ref'] ) ) {
+		$lines[] = '🧭 ' . $e( $d['ref'] );
 	}
 	if ( ! empty( $d['source'] ) ) {
 		$lines[] = '';

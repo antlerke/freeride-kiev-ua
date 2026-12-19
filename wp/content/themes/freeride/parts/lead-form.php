@@ -81,6 +81,9 @@ $msg    = isset( $_GET['fr'] ) ? sanitize_key( (string) $_GET['fr'] ) : '';
 		<input type="hidden" name="fr_t" value="<?php echo esc_attr( (string) $fr_t ); ?>">
 		<input type="hidden" name="fr_ts" value="<?php echo esc_attr( fr_lead_stamp( $fr_t ) ); ?>">
 		<?php endif; ?>
+		<?php // Звідки людина прийшла на сайт. Заповнює analytics.js; без
+		     // JavaScript лишається порожнім, і це нормально. ?>
+		<input type="hidden" name="fr_ref" value="">
 		<?php // далі звичайні поля ?>
 		<?php if ( $fixed ) : ?>
 			<input type="hidden" name="fr_topic" value="<?php echo esc_attr( $fixed ); ?>">

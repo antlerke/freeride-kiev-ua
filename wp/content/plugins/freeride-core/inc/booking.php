@@ -325,6 +325,8 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 	$phone = fr_ap_phone( (string) $req->get_param( 'phone' ) );
 	$email = sanitize_email( (string) $req->get_param( 'email' ) );
 	$note  = trim( sanitize_textarea_field( (string) $req->get_param( 'note' ) ) );
+	// Джерело переходу: його кладе у форму analytics.js, сервер лише переносить.
+	$ref   = mb_substr( sanitize_text_field( (string) $req->get_param( 'ref' ) ), 0, 120 );
 	$date  = trim( (string) $req->get_param( 'date' ) );
 	$time  = trim( (string) $req->get_param( 'time' ) );
 	$uid   = (int) $req->get_param( 'instructor' );
@@ -420,7 +422,7 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 
 		$event = fr_ap_event( $customer, $uid, $date, $time, $service, $note );
 		if ( is_wp_error( $event ) ) {
-			fr_booking_store( $name, $phone, $email, $date, $time, $uid, $service, $note, 0, $customer, 'помилка CRM' );
+			fr_booking_store( $name, $phone, $email, $date, $time, $uid, $service, $note, 0, $customer, 'помилка CRM', $ref );
 			return fr_booking_err( 'crm', __( 'Не вдалося зберегти запис. Зателефонуйте нам, будь ласка.', 'freeride-core' ), 502 );
 		}
 	} finally {
@@ -435,7 +437,7 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 	$shift  = (string) ( $event['fr_time_shift'] ?? '' );
 	$status = '' === $shift ? 'очікує' : 'час у CRM не збігся: ' . $shift;
 
-	fr_booking_store( $name, $phone, $email, $date, $time, $uid, $service, $note, $eid, $customer, $status );
+	fr_booking_store( $name, $phone, $email, $date, $time, $uid, $service, $note, $eid, $customer, $status, $ref );
 	fr_booking_rate_done( $phone );
 	fr_ap_slots_forget();
 
@@ -454,7 +456,7 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 }
 
 /** Локальний слід запису: у ньому ж потім житиме токен відгуку й карта райдера. */
-function fr_booking_store( string $name, string $phone, string $email, string $date, string $time, int $uid, array $service, string $note, int $eventId, int $customerId, string $status ): int {
+function fr_booking_store( string $name, string $phone, string $email, string $date, string $time, int $uid, array $service, string $note, int $eventId, int $customerId, string $status, string $ref = '' ): int {
 	$id = wp_insert_post( [
 		'post_type'   => FR_BOOKING,
 		'post_status' => 'publish',
@@ -476,6 +478,7 @@ function fr_booking_store( string $name, string $phone, string $email, string $d
 		'appointer_customer_id'     => (string) $customerId,
 		'appointer_company_user_id' => (string) $uid,
 		'status'                    => $status,
+		'ref'                       => $ref,
 	];
 	foreach ( $meta as $k => $v ) {
 		update_post_meta( $id, $k, $v );
@@ -495,6 +498,7 @@ function fr_booking_store( string $name, string $phone, string $email, string $d
 		'note'       => $note,
 		'event'      => $eventId,
 		'source'     => fr_booking_source( $eventId, $status ),
+		'ref'        => $ref,
 	] );
 
 	return (int) $id;
@@ -524,6 +528,7 @@ add_action( 'add_meta_boxes', static function (): void {
 			'Послуга'    => get_post_meta( $p->ID, 'service', true ),
 			'Ціна'       => get_post_meta( $p->ID, 'price', true ),
 			'Коментар'   => get_post_meta( $p->ID, 'note', true ),
+			'Джерело'    => get_post_meta( $p->ID, 'ref', true ),
 			'Статус'     => get_post_meta( $p->ID, 'status', true ),
 			'Запис CRM'  => get_post_meta( $p->ID, 'appointer_event_id', true ),
 			'Клієнт CRM' => get_post_meta( $p->ID, 'appointer_customer_id', true ),

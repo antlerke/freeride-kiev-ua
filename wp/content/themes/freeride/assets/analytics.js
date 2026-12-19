@@ -14,6 +14,76 @@
 
 	var on = window.FR_AN || {};
 
+	/**
+	 * Джерело переходу — звідки людина прийшла на сайт.
+	 *
+	 * Запам'ятовуємо найперший крок у цій сесії: далі вона ходить по
+	 * сторінках, і адреса з мітками вже нічого не скаже. Потрібне це
+	 * не для звітів, а для заявки: менеджер бачить у чаті рядок
+	 * «instagram · bio» поруч із телефоном.
+	 *
+	 * Лежить у sessionStorage, а не в кукі. Нічого не переживає
+	 * закриття вкладки, нікуди не надсилається саме по собі й згоди
+	 * не потребує — на відміну від лічильників, які чекають на
+	 * «Дозволити». Ціна цього чесна: хто прийшов сьогодні, а написав
+	 * за три дні, порахується як прямий захід.
+	 */
+	var SRC = 'fr_src';
+
+	function source() {
+		try {
+			return window.sessionStorage.getItem(SRC) || '';
+		} catch (e) {
+			return '';
+		}
+	}
+
+	window.frSource = source;
+
+	(function remember() {
+		var store;
+		try {
+			store = window.sessionStorage;
+			if (store.getItem(SRC)) return;   // перший крок уже записано
+		} catch (e) {
+			return;   // приватний режим чи заборонене сховище — просто мовчимо
+		}
+
+		var q = new URLSearchParams(window.location.search);
+		var from = (q.get('utm_source') || '').trim();
+		var how = (q.get('utm_medium') || '').trim();
+		var what = (q.get('utm_campaign') || '').trim();
+
+		// Реклама часто приводить без міток, зате зі своїм номером кліку.
+		if (!from && q.get('gclid')) { from = 'google'; how = how || 'реклама'; }
+		if (!from && q.get('fbclid')) { from = 'facebook'; how = how || 'реклама'; }
+
+		if (!from && document.referrer) {
+			try {
+				var host = new URL(document.referrer).hostname.replace(/^www\./, '');
+				if (host && host !== window.location.hostname) {
+					from = host;
+					how = how || 'перехід';
+				}
+			} catch (e) { /* кривий referrer — не біда */ }
+		}
+
+		if (!from) { from = 'прямий захід'; }
+
+		store.setItem(SRC, [from, how, what].filter(Boolean).join(' · ').slice(0, 120));
+	}());
+
+	// Кладемо джерело у форму заявки: так воно доїде разом із нею і
+	// стане видно в адмінці та в чаті. Форм на сторінці буває кілька.
+	document.addEventListener('DOMContentLoaded', function () {
+		var v = source();
+		if (!v) return;
+		Array.prototype.forEach.call(
+			document.querySelectorAll('input[name="fr_ref"]'),
+			function (i) { i.value = v; }
+		);
+	});
+
 	// Назви подій Meta відрізняються від наших — зіставляємо лише ті,
 	// для яких у Meta є стандартна подія. Решта піде як custom.
 	var META = {

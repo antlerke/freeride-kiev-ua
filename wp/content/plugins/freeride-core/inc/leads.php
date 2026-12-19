@@ -222,6 +222,9 @@ function fr_handle_lead(): void {
 	$phone   = sanitize_text_field( wp_unslash( $_POST['fr_phone'] ?? '' ) );
 	$topic   = sanitize_text_field( wp_unslash( $_POST['fr_topic'] ?? '' ) );
 	$message = sanitize_textarea_field( wp_unslash( $_POST['fr_message'] ?? '' ) );
+	// Джерело переходу кладе в поле analytics.js. Це не текст людини,
+	// а наша власна мітка, тож ріжемо по довжині й не більше.
+	$ref = mb_substr( sanitize_text_field( wp_unslash( $_POST['fr_ref'] ?? '' ) ), 0, 120 );
 
 	// Телефон обовʼязковий: без нього заявка нічого не варта
 	if ( '' === $phone || strlen( preg_replace( '/\D/', '', $phone ) ) < 9 ) {
@@ -247,6 +250,7 @@ function fr_handle_lead(): void {
 	update_post_meta( $id, 'topic', $topic );
 	update_post_meta( $id, 'message', $message );
 	update_post_meta( $id, 'source', esc_url_raw( $back ) );
+	update_post_meta( $id, 'ref', $ref );
 
 	// Спам нікуди не йде: він лежить у своїй вкладці в адмінці, і
 	// якщо туди колись потрапить жива людина — заявку можна дістати.
@@ -262,6 +266,7 @@ function fr_handle_lead(): void {
 		'topic'   => $topic,
 		'message' => $message,
 		'source'  => $back,
+		'ref'     => $ref,
 		'admin'   => admin_url( 'post.php?post=' . $id . '&action=edit' ),
 	] );
 	update_post_meta( $id, 'sent', $ok ? '1' : '' );
@@ -277,6 +282,7 @@ add_action( 'add_meta_boxes', static function (): void {
 			'Телефон'      => get_post_meta( $p->ID, 'phone', true ),
 			'Тема'         => get_post_meta( $p->ID, 'topic', true ),
 			'Повідомлення' => get_post_meta( $p->ID, 'message', true ),
+			'Джерело'      => get_post_meta( $p->ID, 'ref', true ),
 			'Звідки'       => get_post_meta( $p->ID, 'source', true ),
 		];
 		echo '<table class="widefat striped"><tbody>';
