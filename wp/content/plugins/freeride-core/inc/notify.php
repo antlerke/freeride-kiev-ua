@@ -602,9 +602,15 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			return;
 		}
 
-		fr_tg_send( $text )
-			? WP_CLI::success( 'Надіслано в чат школи.' )
-			: WP_CLI::error( 'Не вийшло: ' . (string) get_option( 'fr_tg_last_error' ) );
+		if ( ! fr_tg_send( $text ) ) {
+			WP_CLI::error( 'Не вийшло: ' . (string) get_option( 'fr_tg_last_error' ) );
+		}
+		// Позначаємо день як надісланий, інакше запланована подія на
+		// той самий день надішле зведення вдруге. Руками його шлють
+		// саме тоді, коли автоматика не спрацювала вчасно, — і та
+		// подія лишається в черзі.
+		fr_tg_once( 'digest-' . $date );
+		WP_CLI::success( 'Надіслано в чат школи.' );
 	} );
 
 	WP_CLI::add_command( 'fr tg-preview', static function (): void {
