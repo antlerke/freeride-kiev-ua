@@ -26,6 +26,7 @@ KEEP = [                      # лишаються за своєю адресо�
     '/motocourses/', '/en/motocourses/',
     '/motocourses/bazovyj/', '/motocourses/intensiv/',
     '/motocourses/polnyj-kurs/', '/motocourses/gorod/', '/motocourses/probnyj/',
+    '/motocourses/scooter/',
     '/en/motocourses/basic-course/', '/en/motocourses/intensive/',
     '/en/motocourses/full-course/', '/en/motocourses/city/',
     '/en/motocourses/trial/',
@@ -70,14 +71,17 @@ MOVE = {                      # 301 на конкретну адресу
 
     # старі курси без пари в новій лінійці
     '/motocourses/kruizer/':                 '/motocourses/',
-    '/motocourses/scooter/':                 '/motocourses/',
     '/motocourses/povyshenie-kvalifikacii/': '/motocourses/polnyj-kurs/',
     '/uk/motocourses/kruizer/':              '/motocourses/',
-    '/uk/motocourses/scooter/':              '/motocourses/',
     '/uk/motocourses/pidvyshchennya-kvalifikacii/': '/motocourses/polnyj-kurs/',
     '/en/motocourses/cruiser/':              '/en/motocourses/',
-    '/en/motocourses/scooter/':              '/en/motocourses/',
     '/en/motocourses/advanced-training/':    '/en/motocourses/full-course/',
+
+    # Скутер повернувся в лінійку 19.12.2026 (курс SCOOTER A1). Стару
+    # адресу /motocourses/scooter/ курс забрав собі, тож редіректу для
+    # неї більше немає — вона в KEEP. Решта мовних копій ведуть на неї.
+    '/uk/motocourses/scooter/':              '/motocourses/scooter/',
+    '/en/motocourses/scooter/':              '/en/motocourses/scooter-a1/',
 }
 
 # 410 Gone, а не 301 на головну: масовий редірект видаленого вмісту на

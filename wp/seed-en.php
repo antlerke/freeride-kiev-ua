@@ -268,7 +268,12 @@ $courses_en = [
 		'final' => 'Ready for the full level? Start with a trial lesson.',
 	],
 	'skuter' => [
-		'slug'  => 'scooter',
+		// Не `scooter`: ця адреса дісталася українській сторінці, бо на
+		// старому сайті вона була головною. Сид шукає курс за слагом і
+		// без огляду на мову, тож два однакові слаги він сплутав би й
+		// переписав англійську сторінку українським текстом. Стара
+		// англійська адреса /en/motocourses/scooter/ веде сюди 301-м.
+		'slug'  => 'scooter-a1',
 		'title' => 'Scooter A1',
 		'summary' => 'Learn to ride a scooter with confidence and get ready for the practical test at the MVS service centre.',
 		'includes' => [
