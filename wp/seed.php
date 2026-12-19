@@ -401,7 +401,7 @@ $pages_for_course = [
 		],
 		'final' => 'Готові на повний рівень? Почніть із пробного уроку.',
 	],
-	'skuter' => [
+	'scooter' => [
 		'kicker' => 'Підготовка до іспиту на категорію А1',
 		'facts'  => [
 			[ 'icon' => 'i-id',   'title' => 'Документи А1', 'text' => 'включені в ціну' ],
@@ -482,11 +482,18 @@ $pages_for_course = [
 	],
 ];
 foreach ( $pages_for_course as $slug => $d ) {
+	// Ключ тут — слаг курсу. Якщо слаг курсу змінили, а цей ключ ні,
+	// сторінка мовчки лишиться без заголовка, фактів і результатів,
+	// і помітять це вже на сайті. Краще зупинити сід.
+	if ( ! isset( $ids[ $slug ] ) ) {
+		WP_CLI::error( 'вміст сторінки для «' . $slug . '»: курсу з таким слагом немає' );
+	}
 	$cid = $ids[ $slug ];
 	update_field( 'kicker', $d['kicker'], $cid );
 	update_field( 'facts', $d['facts'], $cid );
 	update_field( 'why', $d['why'], $cid );
-	update_field( 'mix_result', $d['mix_result'], $cid );
+	// Блок «із чого складаються години» є не в кожного курсу.
+	update_field( 'mix_result', $d['mix_result'] ?? '', $cid );
 	update_field( 'results', $d['results'], $cid );
 	update_field( 'field_fr_ftxt', $d['final'], $cid );
 }
