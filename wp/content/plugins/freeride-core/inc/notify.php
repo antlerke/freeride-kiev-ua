@@ -212,7 +212,7 @@ function fr_tg_booking( array $d ): bool {
 
 	$phone = trim( (string) ( $d['phone'] ?? '' ) );
 	if ( '' !== $phone ) {
-		$lines[] = '📞 <code>' . $e( $phone ) . '</code>';
+		$lines[] = '📞 ' . $e( fr_tg_phone( $phone ) );
 	}
 
 	if ( ! empty( $d['instructor'] ) ) {
@@ -252,7 +252,7 @@ function fr_tg_changed( string $what, array $d ): bool {
 		'👤 ' . $e( (string) ( $d['name'] ?? 'без імені' ) ),
 	];
 	if ( ! empty( $d['phone'] ) ) {
-		$lines[] = '📞 <code>' . $e( $d['phone'] ) . '</code>';
+		$lines[] = '📞 ' . $e( fr_tg_phone( (string) $d['phone'] ) );
 	}
 	if ( ! empty( $d['instructor'] ) ) {
 		$lines[] = '🧑‍🏫 ' . $e( $d['instructor'] );
@@ -282,7 +282,7 @@ function fr_tg_lead( array $d ): bool {
 	$lines[] = '👤 ' . ( '' !== $who ? '<b>' . $e( $who ) . '</b>' : '<i>без імені</i>' );
 
 	if ( ! empty( $d['phone'] ) ) {
-		$lines[] = '📞 <code>' . $e( $d['phone'] ) . '</code>';
+		$lines[] = '📞 ' . $e( fr_tg_phone( (string) $d['phone'] ) );
 	}
 	if ( ! empty( $d['topic'] ) ) {
 		$lines[] = '🎯 ' . $e( $d['topic'] );
@@ -423,11 +423,22 @@ function fr_tg_chats(): array {
  * ботів у телефоні вже вистачило, щоб заплутатися. У групі є і
  * інструктор, і адміністратор.
  */
+/**
+ * Телефон для повідомлення — завжди у вигляді «+380…» і **без розмітки**.
+ *
+ * Telegram сам знаходить у тексті номери в міжнародному записі й робить
+ * їх натискними: тап — і дзвінок, без копіювання. Усередині <code> він
+ * цього не робить, бо там розмітка каже «це рівно такий текст»; раніше
+ * номер саме так і стояв, і його доводилося виділяти руками. Тому не
+ * загортаємо номер ні в <code>, ні в посилання: `tel:` Bot API не
+ * приймає, дозволені лише http(s) і tg://.
+ */
 function fr_tg_phone( string $raw ): string {
 	// Нормалізуємо тим самим, чим сайт шукає клієнта в CRM. У базі
 	// лежить і «+380…», і «0506576214» — частину карток заводили
 	// руками, — і просте приписування плюса дало б «+0506576214»,
-	// на який не подзвониш.
+	// на який не подзвониш. Для натискності це й головне: від
+	// «0506576214» без коду країни Telegram посилання не зробить.
 	$e164 = fr_ap_phone( $raw );
 	return '' !== $e164 ? $e164 : trim( $raw );
 }
@@ -499,7 +510,7 @@ function fr_tg_digest_text( string $date ): string {
 			$line = $time . ' · ' . $who;
 
 			if ( '' !== $r['phone'] ) {
-				$line .= ' · <code>' . fr_tg_esc( fr_tg_phone( $r['phone'] ) ) . '</code>';
+				$line .= ' · ' . fr_tg_esc( fr_tg_phone( $r['phone'] ) );
 			}
 
 			$lines[] = $r['cancelled'] ? '<s>' . $line . '</s> — скасовано' : $line;
