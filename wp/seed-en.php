@@ -297,6 +297,47 @@ $courses_en = [
 		],
 		'final' => 'An individual approach, professional instructors and systematic training that follows your own level.',
 	],
+	'zahysne-vodinnya' => [
+		'slug'  => 'urban-defense',
+		'title' => 'Urban Defense',
+		'summary' => 'This course teaches you not to get into emergencies, rather than how to get out of them.',
+		'includes' => [
+			'Reading the traffic situation and anticipating danger',
+			'Strategic planning of your ride',
+			'Choosing a safe speed and lane position',
+			'Going through junctions safely',
+			'Reading traffic lights and riding without needless stops',
+			'Keeping following distance and side clearance',
+			'Working with other vehicles’ blind spots',
+			'Planning escape routes and ways around danger',
+			'Analysis and correction of your own mistakes',
+		],
+		'kicker' => 'Defensive riding and road strategy',
+		'facts'  => [
+			[ 'icon' => 'i-id',      'title' => 'Licence required', 'text' => 'category A or A1' ],
+			[ 'icon' => 'i-headset', 'title' => 'Headsets in the helmets', 'text' => 'advice while you ride' ],
+		],
+		'why' => [
+			[ 'icon' => 'i-layers', 'title' => 'Road strategy', 'text' => 'Read traffic as a game of chess: study the position and anticipate what other drivers will do several moves ahead.' ],
+			[ 'icon' => 'i-target', 'title' => 'Anticipating instead of reacting', 'text' => 'Learn to recognise threats early and keep critical situations from developing at all.' ],
+			[ 'icon' => 'i-gauge',  'title' => 'Smoothness and efficiency', 'text' => 'Plan your speed and your line, avoiding needless acceleration, hard braking and unnecessary stops.' ],
+		],
+		'mix_result' => 'A deliberate riding style and the ability to read the road several moves ahead.',
+		'results' => [
+			[ 'icon' => 'i-helmet', 'title' => 'A deliberate riding style' ],
+			[ 'icon' => 'i-layers', 'title' => 'Road sense and strategic thinking' ],
+			[ 'icon' => 'i-city',   'title' => 'Confidence in city traffic' ],
+			[ 'icon' => 'i-shield', 'title' => 'Lower risk of emergencies' ],
+		],
+		'final' => 'Learn to read the traffic situation, anticipate danger and make the right decision before anything becomes critical.',
+		'content' => '<p>Riding a motorcycle well is not only a matter of technique. It is the ability to see more, to think ahead, to anticipate what other road users will do and to decide in time.</p>'
+		           . '<p>Urban Defense is a one-to-one course in defensive riding. Its aim is a safe, deliberate and strategic way of riding a motorcycle in the city.</p>'
+		           . '<h2>How the course runs</h2>'
+		           . '<p>5 one-to-one lessons of 60 minutes each, in real city traffic.</p>'
+		           . '<p>The instructor rides with you on a separate motorcycle, ahead of you or behind you, or rides pillion on your own machine.</p>'
+		           . '<p>You talk through headsets in the helmets, so the instructor’s advice reaches you while you are riding.</p>'
+		           . '<p><strong>A driving licence of category A or A1 is required.</strong></p>',
+	],
 	'probnyj' => [
 		'slug'  => 'trial',
 		'title' => 'Trial lesson',
@@ -353,6 +394,12 @@ foreach ( $courses_en as $uk_slug => $d ) {
 	update_field( 'mix_result', $d['mix_result'], $en_id );
 	update_field( 'results',    $d['results'], $en_id );
 	update_field( 'field_fr_ftxt', $d['final'], $en_id );
+
+	// Як і в українській версії: вміст сторінки пишемо лише раз, далі
+	// його правлять з адмінки, і сид туди не лізе.
+	if ( ! empty( $d['content'] ) && '' === trim( (string) get_post_field( 'post_content', $en_id ) ) ) {
+		wp_update_post( [ 'ID' => $en_id, 'post_content' => $d['content'] ] );
+	}
 
 	WP_CLI::log( sprintf( '  курс %-12s → /en/motocourses/%s/', $d['title'], $d['slug'] ) );
 }
