@@ -1199,3 +1199,11 @@ msgstr "Photo %d"
 #: single-fr_mate.php:125
 msgid "Фото"
 msgstr "Photos"
+
+#: wp/content/themes/freeride/parts/extras.php:36
+msgid "Разові заняття"
+msgstr "Single lessons"
+
+#: wp/content/themes/freeride/parts/extras.php:39
+msgid "Без пакета й без зобовʼязань: платите тільки за ту годину, яку обрали. Мотоцикл, екіпірування та паливо — наші."
+msgstr "No package, no commitment: you pay only for the hour you pick. The motorcycle, the gear and the fuel are ours."

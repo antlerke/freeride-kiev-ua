@@ -92,10 +92,16 @@ function fr_bookable_courses( string $lang = '' ): array {
  * @return array<string,array{id:string,code:string,label:string,rate:int,icon:string}>
  */
 function fr_extra_lessons(): array {
-	$icons = [];
+	// Іконку й опис заняття веде не прайс, а список типів: прайс
+	// відповідає за ціну, список — за те, як заняття виглядає й
+	// називається людською мовою.
+	$look = [];
 	foreach ( (array) get_field( 'lesson_types', 'option' ) as $row ) {
 		if ( ! empty( $row['id'] ) ) {
-			$icons[ (string) $row['id'] ] = (string) ( $row['icon'] ?? 'i-moto' );
+			$look[ (string) $row['id'] ] = [
+				'icon' => (string) ( $row['icon'] ?: 'i-moto' ),
+				'desc' => (string) ( $row['desc'] ?? '' ),
+			];
 		}
 	}
 
@@ -114,7 +120,8 @@ function fr_extra_lessons(): array {
 			'code'  => 'EXTRA-' . strtoupper( $type ),
 			'label' => $name,
 			'rate'  => $rate,
-			'icon'  => $icons[ $type ] ?? 'i-moto',
+			'icon'  => $look[ $type ]['icon'] ?? 'i-moto',
+			'desc'  => $look[ $type ]['desc'] ?? '',
 		];
 	}
 	return $out;
@@ -150,6 +157,9 @@ function fr_bookable_extras( string $lang = '' ): array {
 		// Назва в CRM лишається українською — її читає адміністратор
 		// школи. Перекладаємо лише те, що йде у форму на сайті.
 		$e['label']   = fr_t( $e['label'], $lang );
+		if ( '' !== $e['desc'] ) {
+			$e['desc'] = fr_t( $e['desc'], $lang );
+		}
 		$out[ $e['slug'] ] = $e;
 	}
 	return $out;

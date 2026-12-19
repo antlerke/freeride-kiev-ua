@@ -169,13 +169,49 @@
 .final-in h2 { color: #fff; font-size: clamp(28px, 3.6vw, 40px); }
 .final-in p { font-size: 17.5px; line-height: 1.55; margin: 0 0 28px; max-width: 24em; }
 
-@media (max-width: 1180px) { .levels { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+/* ── Разові заняття ────────────────────────────────────────── */
+/* Світлі картки проти темних карток курсів: пакет лишається головною
+   пропозицією, разове заняття — доступним входом поруч, а не рівним
+   суперником. Та сама сітка з чотирьох, щоб стояли під курсами
+   стовпчик у стовпчик. */
+.xtra-lede { font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 44em; margin: 0 0 22px; }
+.xtra { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.xtra-i {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  text-decoration: none; color: var(--ink);
+  background: var(--ground); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+  transition: transform 190ms cubic-bezier(.2,0,0,1), box-shadow 190ms cubic-bezier(.2,0,0,1), border-color 170ms ease;
+}
+.xtra-i > svg { color: var(--accent-mid); }
+.xtra-i b { font-size: 16.5px; line-height: 1.3; }
+/* Опис тягнеться, щоб «Вибрати час» стояв на одній лінії в усіх
+   картках, хоч би якої довжини були описи. Власний клас, а не
+   `.xtra-i > span`: цінова плашка — теж span, і загальне правило
+   перебивало їй колір, опускаючи контраст на зеленому до 3,7:1. */
+.xtra-i .xtra-d { font-size: 14.5px; line-height: 1.45; color: var(--ink-2); flex-grow: 1; }
+.xtra-i em {
+  font-style: normal; font-weight: 700; font-size: 15px;
+  display: flex; align-items: center; gap: 7px;
+}
+.xtra-i em svg { color: var(--accent-mid); transition: transform 190ms cubic-bezier(.2,0,0,1); }
+
+@media (hover: hover) and (pointer: fine) {
+  .xtra-i:hover, .xtra-i:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 26px rgba(30,31,28,.12); }
+  .xtra-i:active { transform: translateY(-1px); }
+  .xtra-i:hover em svg { transform: translateX(3px); }
+}
+
+@media (max-width: 1180px) {
+  .levels { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .xtra { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
 @media (max-width: 1040px) {
   /* Коли текст збоку переїжджає під телефон окремим рядком, відʼємне
      нижнє поле телефона затягує цей текст під пристрій. Підрізання
      нижнім краєм панелі — десктопний прийом; тут пристрій стоїть цілим. */
   .phone { margin: -10px 0 0; align-self: center; }
   .levels { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .xtra { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .rider { grid-template-columns: 1fr 1fr; }
   .rider-side { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid rgba(0,0,0,.1); padding-top: 22px; }
 }
@@ -188,6 +224,7 @@
 }
 @media (max-width: 620px) {
   .levels { grid-template-columns: 1fr; }
+  .xtra { grid-template-columns: 1fr; }
   .rider { grid-template-columns: 1fr; padding: 24px; }
   /* У стовпчик телефон стоїть прямо й цілком: підрізаний і нахилений
      він тут читався б як помилка верстки, а не як кадр пристрою */

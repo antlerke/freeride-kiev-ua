@@ -39,4 +39,6 @@ $intro = fr_t( (string) get_field( 'archive_intro', 'option' ) );
 	<?php endif; ?>
 </section>
 
+<?php get_template_part( 'parts/extras' ); ?>
+
 <?php get_footer();

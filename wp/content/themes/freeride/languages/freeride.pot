@@ -1199,3 +1199,11 @@ msgstr ""
 #: single-fr_mate.php:174
 msgid "Історії випускників"
 msgstr ""
+
+#: wp/content/themes/freeride/parts/extras.php:36
+msgid "Разові заняття"
+msgstr ""
+
+#: wp/content/themes/freeride/parts/extras.php:39
+msgid "Без пакета й без зобовʼязань: платите тільки за ту годину, яку обрали. Мотоцикл, екіпірування та паливо — наші."
+msgstr ""

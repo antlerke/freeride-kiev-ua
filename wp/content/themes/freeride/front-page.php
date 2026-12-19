@@ -90,6 +90,8 @@ $fid = (int) get_option( 'page_on_front' );
 	</section>
 <?php endif; ?>
 
+<?php get_template_part( 'parts/extras' ); ?>
+
 <?php if ( $rt = get_field( 'rider_text', $fid ) ) : ?>
 	<section class="wrap" id="rider" style="padding: 0 24px 48px">
 		<div class="rider" data-rev="up">
