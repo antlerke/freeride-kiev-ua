@@ -205,6 +205,19 @@ function fr_services_sync( bool $apply ): array {
 	] );
 
 	foreach ( $courses as $c ) {
+		// Мовні копії курсу мають однаковий код, тобто ведуть до однієї
+		// послуги в CRM. Через це кожен деплой перейменовував її то
+		// українською, то англійською — залежно від того, яка копія
+		// трапилася циклу останньою, — і дарма смикав API. Назва
+		// послуги має бути українська: її читають адміністратори
+		// школи в кабінеті Appointer.
+		if ( function_exists( 'pll_get_post_language' ) && function_exists( 'pll_default_language' ) ) {
+			$lang = pll_get_post_language( $c->ID );
+			if ( $lang && $lang !== pll_default_language() ) {
+				continue;
+			}
+		}
+
 		$code = trim( (string) get_field( 'code', $c->ID ) );
 		if ( '' === $code ) {
 			$report[] = [ 'skip', $c->post_name . ': немає коду курсу' ];
