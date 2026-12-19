@@ -51,6 +51,7 @@ msgid "Головна"
 msgstr ""
 
 #: archive-fr_course.php:20
+#: front-page.php
 #: inc/template-tags.php:289
 msgid "Курси"
 msgstr ""
@@ -1224,8 +1225,4 @@ msgstr ""
 
 #: ../single-fr_course.php
 msgid "Програми з фіксованою кількістю годин"
-msgstr ""
-
-#: ../front-page.php
-msgid "Спеціальні програми"
 msgstr ""

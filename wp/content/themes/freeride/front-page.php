@@ -91,7 +91,7 @@ foreach ( $courses as $c ) {
 
 <?php if ( $by_kind['special'] ) : ?>
 	<section class="wrap" id="special" style="padding: 0 24px 48px">
-		<h2 data-rev="up" style="margin-bottom: 26px"><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Спеціальні програми', 'freeride' ); ?></h2>
+		<h2 data-rev="up" style="margin-bottom: 26px"><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Курси', 'freeride' ); ?></h2>
 		<div class="levels<?php echo 3 === count( $by_kind['special'] ) ? ' levels-3' : ''; ?>" data-rev-group="up">
 			<?php foreach ( $by_kind['special'] as $c ) : ?>
 				<?php get_template_part( 'parts/level-card', null, [ 'course' => $c ] ); ?>
