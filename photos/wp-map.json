@@ -1,206 +1,214 @@
 {
-  "_": "Куди який кадр їде у WordPress. thumbnail = головне зображення запису, інше — поле Secure Custom Fields. Шаблони теми вже вміють і те, і те: доки зображення немає, вони показують текстову заглушку.",
-  "social_card": "mvc-greet",
-  "alt": {
-    "_": "Опис кадру для alt. Живе на вкладенні, тож один раз на файл — хоч би в скількох місцях він показувався. Порожній alt у згенерованих кадрів навмисний: вони декоративні. У справжніх фото з людьми опис обовʼязковий.",
-    "mvc-pad-wide": "Учні на мотоциклах на навчальному майданчику біля МВЦ у Києві",
-    "mvc-first-lesson": "Інструктор FreeRide пояснює учениці керування мотоциклом на майданчику",
-    "mvc-brief": "Інструктор розбирає вправу з учнем перед заїздом",
-    "mvc-solo-pad": "Учень відпрацьовує вправу на мотоциклі на закритому майданчику",
-    "mvc-cones-lesson": "Інструктор показує вправу на мотоциклі, позаду — траса з конусів",
-    "mvc-slalom": "Мотоцикл проходить слалом між конусами на майданчику",
-    "mvc-ride": "Мотоцикліст у русі на навчальному майданчику",
-    "mvc-tourer-lean": "Важкий мотоцикл у крутому повороті навколо конуса",
-    "mvc-corner": "Мотоцикліст проходить поворот на навчальному майданчику",
-    "mvc-ground": "Навчальний майданчик FreeRide біля МВЦ: інструктор, учень на мотоциклі й конуси на асфальті",
-    "mate-kostiantyn-supermoto": "Костянтин Колот у повороті на супермото-мотоциклі",
-    "mate-kostiantyn-army": "Костянтин Колот у військовій формі та шоломі",
-    "mate-kostiantyn-track": "Костянтин Колот у нахилі на спортивному мотоциклі на треку",
-    "mate-ruslan-moto": "Руслан у військовій формі біля мотоцикла",
-    "mate-ruslan-buggy": "Руслан за кермом багі у військовому спорядженні",
-    "mvc-greet": "Інструктор FreeRide вітає учня перед заняттям на майданчику",
-    "mvc-lean": "Учень проходить поворот між конусами на навчальному майданчику",
-    "mvc-mount": "Інструктор притримує мотоцикл, поки учениця сідає за кермо",
-    "mvc-explain": "Інструктор пояснює вправу учневі на мотоциклі",
-    "mvc-drill": "Інструктор і учениця відпрацьовують вправу на трасі з конусів",
-    "mvc-fleet": "Навчальні мотоцикли FreeRide і учні в повному захисному екіпіруванні",
-    "mvc-tourer": "Важкий мотоцикл у крутому повороті навколо конуса",
-    "mvc-course": "Учень на мотоциклі перед трасою з конусів",
-    "mvc-meet": "Інструктор зустрічає учня на майданчику перед заняттям",
-    "mvc-riders": "Двоє мотоциклістів в екіпіруванні на майданчику біля МВЦ",
-    "mvc-paddock": "Мотоцикліст на майданчику, позаду — ряд мотоциклів",
-    "mvc-coaching": "Інструктор FreeRide пояснює вправу учневі на майданчику біля МВЦ у Києві",
-    "mvc-before": "Учениця на мотоциклі та інструктор перед початком заняття",
-    "mvc-cones": "Учень на навчальному мотоциклі серед конусів",
-    "mvc-joy": "Учениця розводить руки в русі на мотоциклі",
-    "mvc-bike-gs": "Туристичний BMW R 1200 GS на майданчику, шолом на багажнику",
-    "mvc-consult": "Інструктор FreeRide поруч з учнем на мотоциклі на майданчику біля МВЦ",
-    "mate-andrii-gs": "Андрій біля туристичного мотоцикла BMW GS Adventure на трасі",
-    "mate-andrii-portrait": "Андрій поруч зі своїм мотоциклом BMW GS Adventure",
-    "mate-andrii-event": "Андрій у джерсі 105 Garage на мотофестивалі",
-    "mate-yurii-mvc": "Юрій в екіпіруванні на майданчику біля МВЦ, позаду — мотоцикл",
-    "mate-ivan-race": "Іван у спортивному мотокомбінезоні та кепці Cossacks Pitbike Cup",
-    "hero-kostiantyn": "Костянтин Колот у шоломі та балістичних окулярах",
-    "hero-andrii": "Андрій у кепці біля свого BMW GS Adventure",
-    "hero-ruslan": "Руслан за кермом багі",
-    "hero-yurii": "Юрій на майданчику біля МВЦ",
-    "hero-ivan": "Іван у спортивному мотокомбінезоні"
+ "_": "Куди який кадр їде у WordPress. thumbnail = головне зображення запису, інше — поле Secure Custom Fields. Шаблони теми вже вміють і те, і те: доки зображення немає, вони показують текстову заглушку.",
+ "social_card": "mvc-greet",
+ "alt": {
+  "_": "Опис кадру для alt. Живе на вкладенні, тож один раз на файл — хоч би в скількох місцях він показувався. Порожній alt у згенерованих кадрів навмисний: вони декоративні. У справжніх фото з людьми опис обовʼязковий.",
+  "mvc-pad-wide": "Учні на мотоциклах на навчальному майданчику біля МВЦ у Києві",
+  "mvc-first-lesson": "Інструктор FreeRide пояснює учениці керування мотоциклом на майданчику",
+  "mvc-brief": "Інструктор розбирає вправу з учнем перед заїздом",
+  "mvc-solo-pad": "Учень відпрацьовує вправу на мотоциклі на закритому майданчику",
+  "mvc-cones-lesson": "Інструктор показує вправу на мотоциклі, позаду — траса з конусів",
+  "mvc-slalom": "Мотоцикл проходить слалом між конусами на майданчику",
+  "mvc-ride": "Мотоцикліст у русі на навчальному майданчику",
+  "mvc-tourer-lean": "Важкий мотоцикл у крутому повороті навколо конуса",
+  "mvc-corner": "Мотоцикліст проходить поворот на навчальному майданчику",
+  "mvc-ground": "Навчальний майданчик FreeRide біля МВЦ: інструктор, учень на мотоциклі й конуси на асфальті",
+  "mate-kostiantyn-supermoto": "Костянтин Колот у повороті на супермото-мотоциклі",
+  "mate-kostiantyn-army": "Костянтин Колот у військовій формі та шоломі",
+  "mate-kostiantyn-track": "Костянтин Колот у нахилі на спортивному мотоциклі на треку",
+  "mate-ruslan-moto": "Руслан у військовій формі біля мотоцикла",
+  "mate-ruslan-buggy": "Руслан за кермом багі у військовому спорядженні",
+  "mvc-greet": "Інструктор FreeRide вітає учня перед заняттям на майданчику",
+  "mvc-lean": "Учень проходить поворот між конусами на навчальному майданчику",
+  "mvc-mount": "Інструктор притримує мотоцикл, поки учениця сідає за кермо",
+  "mvc-explain": "Інструктор пояснює вправу учневі на мотоциклі",
+  "mvc-drill": "Інструктор і учениця відпрацьовують вправу на трасі з конусів",
+  "mvc-fleet": "Навчальні мотоцикли FreeRide і учні в повному захисному екіпіруванні",
+  "mvc-tourer": "Важкий мотоцикл у крутому повороті навколо конуса",
+  "mvc-course": "Учень на мотоциклі перед трасою з конусів",
+  "mvc-meet": "Інструктор зустрічає учня на майданчику перед заняттям",
+  "mvc-riders": "Двоє мотоциклістів в екіпіруванні на майданчику біля МВЦ",
+  "mvc-paddock": "Мотоцикліст на майданчику, позаду — ряд мотоциклів",
+  "mvc-coaching": "Інструктор FreeRide пояснює вправу учневі на майданчику біля МВЦ у Києві",
+  "mvc-before": "Учениця на мотоциклі та інструктор перед початком заняття",
+  "mvc-cones": "Учень на навчальному мотоциклі серед конусів",
+  "mvc-joy": "Учениця розводить руки в русі на мотоциклі",
+  "mvc-bike-gs": "Туристичний BMW R 1200 GS на майданчику, шолом на багажнику",
+  "mvc-consult": "Інструктор FreeRide поруч з учнем на мотоциклі на майданчику біля МВЦ",
+  "mate-andrii-gs": "Андрій біля туристичного мотоцикла BMW GS Adventure на трасі",
+  "mate-andrii-portrait": "Андрій поруч зі своїм мотоциклом BMW GS Adventure",
+  "mate-andrii-event": "Андрій у джерсі 105 Garage на мотофестивалі",
+  "mate-yurii-mvc": "Юрій в екіпіруванні на майданчику біля МВЦ, позаду — мотоцикл",
+  "mate-ivan-race": "Іван у спортивному мотокомбінезоні та кепці Cossacks Pitbike Cup",
+  "hero-kostiantyn": "Костянтин Колот у шоломі та балістичних окулярах",
+  "hero-andrii": "Андрій у кепці біля свого BMW GS Adventure",
+  "hero-ruslan": "Руслан за кермом багі",
+  "hero-yurii": "Юрій на майданчику біля МВЦ",
+  "hero-ivan": "Іван у спортивному мотокомбінезоні"
+ },
+ "alt_en": {
+  "_": "Те саме англійською. Polylang не перекладає медіа: вкладення одне на дві мови, тож переклад лежить окремою метою, а фільтр у freeride-core підставляє його на англійських сторінках.",
+  "mvc-pad-wide": "Students riding motorcycles at the FreeRide training ground near the IEC in Kyiv",
+  "mvc-first-lesson": "A FreeRide instructor explaining motorcycle controls to a student at the training ground",
+  "mvc-brief": "An instructor going through an exercise with a student before the run",
+  "mvc-solo-pad": "A student practising an exercise on a motorcycle at a closed training ground",
+  "mvc-cones-lesson": "An instructor demonstrating an exercise, with a cone course behind him",
+  "mvc-slalom": "A motorcycle weaving through a cone slalom at the training ground",
+  "mvc-ride": "A motorcyclist riding at the training ground",
+  "mvc-tourer-lean": "A heavy motorcycle leaning hard around a cone",
+  "mvc-corner": "A motorcyclist taking a corner at the training ground",
+  "mvc-ground": "The FreeRide training ground near the IEC in Kyiv: an instructor, a student on a motorcycle and cones on the asphalt",
+  "mate-kostiantyn-supermoto": "Kostiantyn Kolot cornering on a supermoto",
+  "mate-kostiantyn-army": "Kostiantyn Kolot in military uniform and helmet",
+  "mate-kostiantyn-track": "Kostiantyn Kolot leaning into a corner on a sports bike on track",
+  "mate-ruslan-moto": "Ruslan in military uniform beside a motorcycle",
+  "mate-ruslan-buggy": "Ruslan driving a buggy in military gear",
+  "mvc-greet": "A FreeRide instructor greeting a student before a lesson at the training ground",
+  "mvc-lean": "A student taking a corner between cones at the training ground",
+  "mvc-mount": "An instructor holding the motorcycle while a student gets into the saddle",
+  "mvc-explain": "An instructor explaining an exercise to a student on a motorcycle",
+  "mvc-drill": "An instructor and a student working through a cone course on foot",
+  "mvc-fleet": "FreeRide training motorcycles and students in full protective gear",
+  "mvc-tourer": "A heavy motorcycle leaning hard around a cone",
+  "mvc-course": "A student on a motorcycle in front of a cone course",
+  "mvc-meet": "An instructor meeting a student at the training ground before a lesson",
+  "mvc-riders": "Two riders in full gear at the training ground near the IEC",
+  "mvc-paddock": "A rider at the training ground with a row of motorcycles behind",
+  "mvc-coaching": "A FreeRide instructor explaining an exercise to a student at the training ground near the IEC in Kyiv",
+  "mvc-before": "A student on a motorcycle and an instructor before the lesson starts",
+  "mvc-cones": "A student on a training motorcycle among the cones",
+  "mvc-joy": "A student riding with her arms spread wide",
+  "mvc-bike-gs": "A BMW R 1200 GS touring motorcycle at the training ground, a helmet on the luggage rack",
+  "mvc-consult": "A FreeRide instructor beside a student on a motorcycle at the training ground near the IEC",
+  "mate-andrii-gs": "Andrii beside a BMW GS Adventure touring motorcycle on the highway",
+  "mate-andrii-portrait": "Andrii next to his BMW GS Adventure motorcycle",
+  "mate-andrii-event": "Andrii in a 105 Garage jersey at a motorcycle festival",
+  "mate-yurii-mvc": "Yurii in riding gear at the training ground near the IEC, a motorcycle behind him",
+  "mate-ivan-race": "Ivan in racing leathers and a Cossacks Pitbike Cup cap",
+  "hero-kostiantyn": "Kostiantyn Kolot in a helmet and ballistic glasses",
+  "hero-andrii": "Andrii in a cap beside his BMW GS Adventure",
+  "hero-ruslan": "Ruslan at the wheel of a buggy",
+  "hero-yurii": "Yurii at the training ground near the IEC",
+  "hero-ivan": "Ivan in racing leathers"
+ },
+ "options": {
+  "_": "Поля на сторінці «Контакти сайту → Зображення за замовчуванням». Їх беруть сторінки, у яких свого кадру не передбачено: «Команда», «Калькулятор», «Відгуки» і каталог курсів.",
+  "final_image_default": "mvc-tourer",
+  "courses_hero": "mvc-pad-wide"
+ },
+ "front_page": {
+  "thumbnail": "mvc-greet",
+  "final_image": "mvc-lean"
+ },
+ "pages": {
+  "pro-nas": {
+   "thumbnail": "mvc-mount",
+   "founder_photo": "mate-kostiantyn-army",
+   "mission_image": "mvc-explain",
+   "steps_image": "mvc-drill",
+   "gear_image": "mvc-fleet",
+   "final_image": "mvc-tourer"
   },
-  "alt_en": {
-    "_": "Те саме англійською. Polylang не перекладає медіа: вкладення одне на дві мови, тож переклад лежить окремою метою, а фільтр у freeride-core підставляє його на англійських сторінках.",
-    "mvc-pad-wide": "Students riding motorcycles at the FreeRide training ground near the IEC in Kyiv",
-    "mvc-first-lesson": "A FreeRide instructor explaining motorcycle controls to a student at the training ground",
-    "mvc-brief": "An instructor going through an exercise with a student before the run",
-    "mvc-solo-pad": "A student practising an exercise on a motorcycle at a closed training ground",
-    "mvc-cones-lesson": "An instructor demonstrating an exercise, with a cone course behind him",
-    "mvc-slalom": "A motorcycle weaving through a cone slalom at the training ground",
-    "mvc-ride": "A motorcyclist riding at the training ground",
-    "mvc-tourer-lean": "A heavy motorcycle leaning hard around a cone",
-    "mvc-corner": "A motorcyclist taking a corner at the training ground",
-    "mvc-ground": "The FreeRide training ground near the IEC in Kyiv: an instructor, a student on a motorcycle and cones on the asphalt",
-    "mate-kostiantyn-supermoto": "Kostiantyn Kolot cornering on a supermoto",
-    "mate-kostiantyn-army": "Kostiantyn Kolot in military uniform and helmet",
-    "mate-kostiantyn-track": "Kostiantyn Kolot leaning into a corner on a sports bike on track",
-    "mate-ruslan-moto": "Ruslan in military uniform beside a motorcycle",
-    "mate-ruslan-buggy": "Ruslan driving a buggy in military gear",
-    "mvc-greet": "A FreeRide instructor greeting a student before a lesson at the training ground",
-    "mvc-lean": "A student taking a corner between cones at the training ground",
-    "mvc-mount": "An instructor holding the motorcycle while a student gets into the saddle",
-    "mvc-explain": "An instructor explaining an exercise to a student on a motorcycle",
-    "mvc-drill": "An instructor and a student working through a cone course on foot",
-    "mvc-fleet": "FreeRide training motorcycles and students in full protective gear",
-    "mvc-tourer": "A heavy motorcycle leaning hard around a cone",
-    "mvc-course": "A student on a motorcycle in front of a cone course",
-    "mvc-meet": "An instructor meeting a student at the training ground before a lesson",
-    "mvc-riders": "Two riders in full gear at the training ground near the IEC",
-    "mvc-paddock": "A rider at the training ground with a row of motorcycles behind",
-    "mvc-coaching": "A FreeRide instructor explaining an exercise to a student at the training ground near the IEC in Kyiv",
-    "mvc-before": "A student on a motorcycle and an instructor before the lesson starts",
-    "mvc-cones": "A student on a training motorcycle among the cones",
-    "mvc-joy": "A student riding with her arms spread wide",
-    "mvc-bike-gs": "A BMW R 1200 GS touring motorcycle at the training ground, a helmet on the luggage rack",
-    "mvc-consult": "A FreeRide instructor beside a student on a motorcycle at the training ground near the IEC",
-    "mate-andrii-gs": "Andrii beside a BMW GS Adventure touring motorcycle on the highway",
-    "mate-andrii-portrait": "Andrii next to his BMW GS Adventure motorcycle",
-    "mate-andrii-event": "Andrii in a 105 Garage jersey at a motorcycle festival",
-    "mate-yurii-mvc": "Yurii in riding gear at the training ground near the IEC, a motorcycle behind him",
-    "mate-ivan-race": "Ivan in racing leathers and a Cossacks Pitbike Cup cap",
-    "hero-kostiantyn": "Kostiantyn Kolot in a helmet and ballistic glasses",
-    "hero-andrii": "Andrii in a cap beside his BMW GS Adventure",
-    "hero-ruslan": "Ruslan at the wheel of a buggy",
-    "hero-yurii": "Yurii at the training ground near the IEC",
-    "hero-ivan": "Ivan in racing leathers"
+  "komanda": {
+   "thumbnail": "mvc-coaching"
   },
-  "options": {
-    "_": "Поля на сторінці «Контакти сайту → Зображення за замовчуванням». Їх беруть сторінки, у яких свого кадру не передбачено: «Команда», «Калькулятор», «Відгуки» і каталог курсів.",
-    "final_image_default": "mvc-tourer",
-    "courses_hero": "mvc-pad-wide"
+  "otzyvy": {
+   "thumbnail": "mvc-course"
   },
-  "front_page": {
-    "thumbnail": "mvc-greet",
-    "final_image": "mvc-lean"
+  "kontakty": {
+   "thumbnail": "mvc-meet",
+   "loc_photo": "mvc-ground"
   },
-  "pages": {
-    "pro-nas": {
-      "thumbnail": "mvc-mount",
-      "founder_photo": "mate-kostiantyn-army",
-      "mission_image": "mvc-explain",
-      "steps_image": "mvc-drill",
-      "gear_image": "mvc-fleet",
-      "final_image": "mvc-tourer"
-    },
-    "komanda": {
-      "thumbnail": "mvc-coaching"
-    },
-    "otzyvy": {
-      "thumbnail": "mvc-course"
-    },
-    "kontakty": {
-      "thumbnail": "mvc-meet",
-      "loc_photo": "mvc-ground"
-    },
-    "zapys": {
-      "thumbnail": "mvc-before"
-    },
-    "galereya": {
-      "thumbnail": "mvc-riders",
-      "cta_image": "mvc-paddock"
-    },
-    "kalkulyator": {
-      "thumbnail": "mvc-cones"
-    },
-    "sertifikat": {
-      "thumbnail": "mvc-joy"
-    },
-    "podbor-motoczikla": {
-      "thumbnail": "mvc-bike-gs",
-      "proof_image": "mvc-consult"
-    },
-    "polityka-konfidencijnosti": {
-      "thumbnail": "mvc-pad-wide"
-    }
+  "zapys": {
+   "thumbnail": "mvc-before"
   },
-  "courses": {
-    "_": "Кадр добирається під характер курсу: «Початківець» — майданчик і конуси, «Інтенсив» — слалом, «Базовий» — рух, «Повний курс» — складний маневр на важкій техніці. Усі зняті на майданчику біля МВЦ.",
-    "gorod": {
-      "thumbnail": "mvc-cones-lesson",
-      "final_image": "mvc-corner"
-    },
-    "intensiv": {
-      "thumbnail": "mvc-slalom",
-      "final_image": "mvc-corner"
-    },
-    "bazovyj": {
-      "thumbnail": "mvc-ride",
-      "final_image": "mvc-corner"
-    },
-    "polnyj-kurs": {
-      "thumbnail": "mvc-tourer-lean",
-      "final_image": "mvc-corner"
-    },
-    "probnyj": {
-      "thumbnail": "mvc-first-lesson",
-      "final_image": "mvc-corner",
-      "why_0_image": "mvc-solo-pad",
-      "why_1_image": "mvc-brief"
-    }
+  "galereya": {
+   "thumbnail": "mvc-riders",
+   "cta_image": "mvc-paddock"
   },
-  "mates": {
-    "_": "Інструктори за слагом. thumbnail — обкладинка: картка на «Команді» й «Про нас», і перший кадр слайдера. hero — широкий кадр для смуги-шапки сторінки інструктора, його збирає photos/hero/build.py; без нього в шапку піде обкладинка, і обличчя там зріже. photos — решта кадрів слайдера; обкладинку в них дублювати не треба. Описи кадрів — у загальному розділі «alt».",
-    "kostiantyn": {
-      "thumbnail": "mate-kostiantyn-track",
-      "photos": [
-        "mate-kostiantyn-army"
-      ],
-      "hero": "hero-kostiantyn"
-    },
-    "ruslan": {
-      "thumbnail": "mate-ruslan-moto",
-      "photos": [
-        "mate-ruslan-buggy"
-      ],
-      "hero": "hero-ruslan"
-    },
-    "andrii": {
-      "thumbnail": "mate-andrii-gs",
-      "photos": [
-        "mate-andrii-portrait",
-        "mate-andrii-event"
-      ],
-      "hero": "hero-andrii"
-    },
-    "yurii": {
-      "thumbnail": "mate-yurii-mvc",
-      "hero": "hero-yurii"
-    },
-    "ivan": {
-      "thumbnail": "mate-ivan-race",
-      "hero": "hero-ivan"
-    }
+  "kalkulyator": {
+   "thumbnail": "mvc-cones"
   },
-  "skip": {
-    "founder_photo": "портрет Костянтина Колота на «Про нас» — лише справжнє фото",
-    "quote_photo": "аватарка автора цитати — лише справжнє фото",
-    "fr_review thumbnail": "фото учнів і кадри відеовідгуків — лише справжні"
+  "sertifikat": {
+   "thumbnail": "mvc-joy"
+  },
+  "podbor-motoczikla": {
+   "thumbnail": "mvc-bike-gs",
+   "proof_image": "mvc-consult"
+  },
+  "polityka-konfidencijnosti": {
+   "thumbnail": "mvc-pad-wide"
   }
+ },
+ "courses": {
+  "_": "Кадр добирається під характер курсу: «Початківець» — майданчик і конуси, «Інтенсив» — слалом, «Базовий» — рух, «Повний курс» — складний маневр на важкій техніці, «Захисне водіння» — двоє в русі один за одним, як воно й відбувається на курсі, «Підвищення кваліфікації» — розбір із інструктором. Усі зняті на майданчику біля МВЦ. Скутера серед справжніх кадрів немає, тому на курсі «Скутер А1» поки згенерований extra-scooter.jpg — його треба зняти.",
+  "gorod": {
+   "thumbnail": "mvc-cones-lesson",
+   "final_image": "mvc-corner"
+  },
+  "intensiv": {
+   "thumbnail": "mvc-slalom",
+   "final_image": "mvc-corner"
+  },
+  "bazovyj": {
+   "thumbnail": "mvc-ride",
+   "final_image": "mvc-corner"
+  },
+  "polnyj-kurs": {
+   "thumbnail": "mvc-tourer-lean",
+   "final_image": "mvc-corner"
+  },
+  "probnyj": {
+   "thumbnail": "mvc-first-lesson",
+   "final_image": "mvc-corner",
+   "why_0_image": "mvc-solo-pad",
+   "why_1_image": "mvc-brief"
+  },
+  "zahysne-vodinnya": {
+   "thumbnail": "mvc-riders",
+   "final_image": "mvc-corner"
+  },
+  "povyshenie-kvalifikacii": {
+   "thumbnail": "mvc-coaching",
+   "final_image": "mvc-corner"
+  }
+ },
+ "mates": {
+  "_": "Інструктори за слагом. thumbnail — обкладинка: картка на «Команді» й «Про нас», і перший кадр слайдера. hero — широкий кадр для смуги-шапки сторінки інструктора, його збирає photos/hero/build.py; без нього в шапку піде обкладинка, і обличчя там зріже. photos — решта кадрів слайдера; обкладинку в них дублювати не треба. Описи кадрів — у загальному розділі «alt».",
+  "kostiantyn": {
+   "thumbnail": "mate-kostiantyn-track",
+   "photos": [
+    "mate-kostiantyn-army"
+   ],
+   "hero": "hero-kostiantyn"
+  },
+  "ruslan": {
+   "thumbnail": "mate-ruslan-moto",
+   "photos": [
+    "mate-ruslan-buggy"
+   ],
+   "hero": "hero-ruslan"
+  },
+  "andrii": {
+   "thumbnail": "mate-andrii-gs",
+   "photos": [
+    "mate-andrii-portrait",
+    "mate-andrii-event"
+   ],
+   "hero": "hero-andrii"
+  },
+  "yurii": {
+   "thumbnail": "mate-yurii-mvc",
+   "hero": "hero-yurii"
+  },
+  "ivan": {
+   "thumbnail": "mate-ivan-race",
+   "hero": "hero-ivan"
+  }
+ },
+ "skip": {
+  "founder_photo": "портрет Костянтина Колота на «Про нас» — лише справжнє фото",
+  "quote_photo": "аватарка автора цитати — лише справжнє фото",
+  "fr_review thumbnail": "фото учнів і кадри відеовідгуків — лише справжні"
+ }
 }
