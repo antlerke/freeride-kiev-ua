@@ -1221,3 +1221,7 @@ msgstr ""
 #: ../single-fr_course.php
 msgid "Кількість занять — за індивідуальною програмою"
 msgstr ""
+
+#: ../single-fr_course.php
+msgid "Програми з фіксованою кількістю годин"
+msgstr ""

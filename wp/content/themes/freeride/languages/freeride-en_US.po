@@ -1221,3 +1221,7 @@ msgstr "%s UAH"
 #: ../single-fr_course.php
 msgid "Кількість занять — за індивідуальною програмою"
 msgstr "The number of lessons follows your own programme"
+
+#: ../single-fr_course.php
+msgid "Програми з фіксованою кількістю годин"
+msgstr "Programmes with a fixed number of hours"

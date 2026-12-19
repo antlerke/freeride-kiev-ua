@@ -230,8 +230,15 @@ while ( have_posts() ) :
 		?>
 		<section class="wrap" style="padding: 0 24px 48px">
 			<h2 data-rev="up" style="margin-bottom: 20px"><span class="slash"><i></i><i></i></span><?php
-				/* translators: %s — код курсу, наприклад STREET. */
-				printf( esc_html__( '%s у порівнянні з іншими програмами', 'freeride' ), esc_html( $code ) );
+				// Курс без фіксованих годин у таблиці не стоїть, тож
+				// «цей курс у порівнянні з іншими» було б неправдою:
+				// порівнювати в ній його нема з чим.
+				if ( in_array( $cid, array_map( static fn( $c ) => (int) $c->ID, $all ), true ) ) {
+					/* translators: %s — код курсу, наприклад STREET. */
+					printf( esc_html__( '%s у порівнянні з іншими програмами', 'freeride' ), esc_html( $code ) );
+				} else {
+					esc_html_e( 'Програми з фіксованою кількістю годин', 'freeride' );
+				}
 				?></h2>
 			<div class="cmp-wrap" tabindex="0" role="region" aria-label="<?php esc_attr_e( 'Таблиця порівняння програм, прокручується вбік', 'freeride' ); ?>">
 				<table class="cmp">

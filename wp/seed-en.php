@@ -442,7 +442,8 @@ foreach ( $courses_en as $uk_slug => $d ) {
 	update_field( 'kicker',     $d['kicker'], $en_id );
 	update_field( 'facts',      $d['facts'], $en_id );
 	update_field( 'why',        $d['why'], $en_id );
-	update_field( 'mix_result', $d['mix_result'], $en_id );
+	// Блок «із чого складаються години» є не в кожного курсу.
+	update_field( 'mix_result', $d['mix_result'] ?? '', $en_id );
 	update_field( 'results',    $d['results'], $en_id );
 	update_field( 'field_fr_ftxt', $d['final'], $en_id );
 
