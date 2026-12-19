@@ -267,6 +267,36 @@ $courses_en = [
 		],
 		'final' => 'Ready for the full level? Start with a trial lesson.',
 	],
+	'skuter' => [
+		'slug'  => 'scooter',
+		'title' => 'Scooter A1',
+		'summary' => 'Learn to ride a scooter with confidence and get ready for the practical test at the MVS service centre.',
+		'includes' => [
+			'5 one-to-one lessons of 60 minutes',
+			'Basic scooter control',
+			'Slow-speed manoeuvring and balance',
+			'Practice of the test exercises',
+			'Analysis and correction of mistakes',
+			'School completion documents for category A1 — included',
+		],
+		'kicker' => 'Preparation for the category A1 test',
+		'facts'  => [
+			[ 'icon' => 'i-id',   'title' => 'A1 documents', 'text' => 'included in the price' ],
+			[ 'icon' => 'i-cert', 'title' => 'The MVS test',  'text' => 'this is what we prepare you for' ],
+		],
+		'why' => [
+			[ 'icon' => 'i-gauge',  'title' => 'Confident control',  'text' => 'Correct seating, balance, smooth starts, manoeuvring and braking.' ],
+			[ 'icon' => 'i-cone',   'title' => 'The test exercises', 'text' => 'Focused preparation for the practical test, with mistakes analysed and corrected.' ],
+			[ 'icon' => 'i-shield', 'title' => 'A safe place to learn', 'text' => 'A closed training ground; the scooter and the protective gear are ours.' ],
+		],
+		'mix_result' => 'Confident control of a scooter on the training ground and readiness for the practical test.',
+		'results' => [
+			[ 'icon' => 'i-scooter', 'title' => 'Confident scooter control on the training ground' ],
+			[ 'icon' => 'i-cone',    'title' => 'The test exercises practised' ],
+			[ 'icon' => 'i-id',      'title' => 'Preparation for the category A1 test' ],
+		],
+		'final' => 'An individual approach, professional instructors and systematic training that follows your own level.',
+	],
 	'probnyj' => [
 		'slug'  => 'trial',
 		'title' => 'Trial lesson',
