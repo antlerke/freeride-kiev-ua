@@ -143,3 +143,14 @@
 @media (prefers-reduced-motion: reduce) {
   .vid-play { transition: none; } .vid:hover .vid-play { transform: translate(-50%,-50%); }
 }
+
+/* Вміст сторінки курсу. Його пишуть в адмінці звичайним текстом, тож
+   стилі потрібні самим тегам, а не класам. Ширину тримаємо таку саму,
+   як у форми запису нижче: рядок на всю сторінку читати важко. */
+.entry { max-width: 760px; }
+.entry p, .entry ul, .entry ol { margin: 0 0 14px; }
+.entry ul, .entry ol { padding-left: 22px; }
+.entry li { margin-bottom: 8px; }
+.entry h2 { margin: 32px 0 14px; }
+.entry h2:first-child { margin-top: 0; }
+.entry > :last-child { margin-bottom: 0; }

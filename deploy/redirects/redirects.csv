@@ -2,13 +2,11 @@ source,target,regex,code
 /en/front-page/,/en/,0,301
 /en/moto-park/,/en/about/#motopark,0,301
 /en/moto/,/en/motocourses/,0,301
-/en/motocourses/advanced-training/,/en/motocourses/full-course/,0,301
 /en/motocourses/cruiser/,/en/motocourses/,0,301
 /en/motocourses/scooter/,/en/motocourses/scooter-a1/,0,301
 /galereya-2/,/galereya/,0,301
 /glavnaya-stranicza/,/,0,301
 /motocourses/kruizer/,/motocourses/,0,301
-/motocourses/povyshenie-kvalifikacii/,/motocourses/polnyj-kurs/,0,301
 /motokursy/,/motocourses/,0,301
 /motopark/,/pro-nas/#motopark,0,301
 /podarochnyj-sertifikat-3/,/sertifikat/,0,301
@@ -22,7 +20,7 @@ source,target,regex,code
 /uk/motocourses/intensiv/,/motocourses/intensiv/,0,301
 /uk/motocourses/kruizer/,/motocourses/,0,301
 /uk/motocourses/misto/,/motocourses/gorod/,0,301
-/uk/motocourses/pidvyshchennya-kvalifikacii/,/motocourses/polnyj-kurs/,0,301
+/uk/motocourses/pidvyshchennya-kvalifikacii/,/motocourses/povyshenie-kvalifikacii/,0,301
 /uk/motocourses/povnij-kurs/,/motocourses/polnyj-kurs/,0,301
 /uk/motocourses/probnij/,/motocourses/probnyj/,0,301
 /uk/motocourses/scooter/,/motocourses/scooter/,0,301

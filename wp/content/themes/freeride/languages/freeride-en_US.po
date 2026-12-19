@@ -1207,3 +1207,17 @@ msgstr "Single lessons"
 #: wp/content/themes/freeride/parts/extras.php:39
 msgid "Без пакета й без зобовʼязань: платите тільки за ту годину, яку обрали. Мотоцикл, екіпірування та паливо — наші."
 msgstr "No package, no commitment: you pay only for the hour you pick. The motorcycle, the gear and the fuel are ours."
+
+#: ../../plugins/freeride-core/inc/seo.php
+#. translators: %s — сума, наприклад «1 500».
+msgid "від %s грн/год"
+msgstr "from %s UAH/hour"
+
+#: ../../plugins/freeride-core/inc/seo.php
+#. translators: %s — сума, наприклад «13 500».
+msgid "%s грн"
+msgstr "%s UAH"
+
+#: ../single-fr_course.php
+msgid "Кількість занять — за індивідуальною програмою"
+msgstr "The number of lessons follows your own programme"

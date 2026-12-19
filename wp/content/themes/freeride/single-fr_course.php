@@ -33,7 +33,6 @@ while ( have_posts() ) :
 	the_post();
 	$cid     = get_the_ID();
 	$code   = (string) get_field( 'code', $cid );
-	$price  = (int) get_field( 'price', $cid );
 	$hours  = fr_course_hours( $cid );
 	$docs   = (array) ( get_field( 'docs', $cid ) ?: [] );
 	$doctxt = implode( __( ' та ', 'freeride' ), array_map( $doc_label, $docs ) );
@@ -111,9 +110,16 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<aside class="pricebox" data-rev="right">
-				<div class="sum"><?php echo esc_html( number_format_i18n( $price ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></div>
+				<div class="sum"><?php echo esc_html( fr_course_price( $cid ) ); ?></div>
 				<p class="sum-note">
-					<?php echo esc_html( (string) $hours ); ?> <?php echo esc_html( fr_plural( $hours, 'година', 'години', 'годин' ) ); ?> <?php esc_html_e( 'практики', 'freeride' ); ?><?php
+					<?php
+					// У курсу без фіксованої програми годин немає взагалі:
+					// «0 годин практики» тут було б просто неправдою.
+					if ( $hours ) {
+						echo esc_html( (string) $hours ) . ' ' . esc_html( fr_plural( $hours, 'година', 'години', 'годин' ) ) . ' ' . esc_html__( 'практики', 'freeride' );
+					} else {
+						esc_html_e( 'Кількість занять — за індивідуальною програмою', 'freeride' );
+					}
 					/* translators: %s — перелік категорій, наприклад «А та А1». */
 					echo $doctxt ? ' · ' . esc_html( sprintf( __( 'документи %s включені', 'freeride' ), $doctxt ) ) : ''; ?>
 				</p>

@@ -147,7 +147,7 @@ foreach ( $pages as $uk_slug => [ $en_slug, $title ] ) {
 // перекладаються — їх копіюємо з оригіналу. Так прайс лишається в
 // одному місці: змінили українською, англійська підхопила сама.
 $copy_raw = [
-	'code', 'legacy', 'icon', 'field_fr_price', 'docs', 'in_calculator', 'mix',
+	'code', 'legacy', 'icon', 'field_fr_price', 'hourly', 'docs', 'in_calculator', 'mix',
 	'field_fr_vurl', 'video_poster', 'video_length', 'field_fr_fimg',
 ];
 
@@ -301,6 +301,50 @@ $courses_en = [
 			[ 'icon' => 'i-id',      'title' => 'Preparation for the category A1 test' ],
 		],
 		'final' => 'An individual approach, professional instructors and systematic training that follows your own level.',
+	],
+	'povyshenie-kvalifikacii' => [
+		// Адреса англійської копії на старому сайті — /en/motocourses/advanced-training/.
+		'slug'  => 'advanced-training',
+		'title' => 'Advanced Control',
+		'summary' => 'Sharpen your riding technique, whatever your experience and however long you have ridden.',
+		'includes' => [
+			'Assessment of your skills and correction of mistakes',
+			'A training programme built for you',
+			'Refining your riding technique',
+			'Practising what to do in critical situations',
+			'Training on your own motorcycle or on one of ours',
+		],
+		'kicker' => 'Emergency-avoidance training and advanced riding',
+		'facts'  => [
+			[ 'icon' => 'i-moto',  'title' => 'Your own bike', 'text' => 'or one of ours' ],
+			[ 'icon' => 'i-chart', 'title' => 'A programme for you', 'text' => 'built from the assessment' ],
+		],
+		'why' => [
+			[ 'icon' => 'i-target', 'title' => 'The assessment comes first', 'text' => 'We watch how you actually ride and work on what truly needs work, rather than on everything at once.' ],
+			[ 'icon' => 'i-gauge',  'title' => 'Any amount of experience', 'text' => 'The programme is built from your own skills, so it works after your first season and after your twentieth.' ],
+			[ 'icon' => 'i-shield', 'title' => 'Critical situations', 'text' => 'We practise what happens without warning on the road: emergency braking, swerving around an obstacle, losing grip.' ],
+		],
+		'results' => [
+			[ 'icon' => 'i-gauge',  'title' => 'More precise control' ],
+			[ 'icon' => 'i-shield', 'title' => 'Readiness for critical situations' ],
+			[ 'icon' => 'i-moto',   'title' => 'Confidence on a heavy machine' ],
+			[ 'icon' => 'i-chart',  'title' => 'Progress recorded in your Ride Card' ],
+		],
+		'final' => 'Not the number of lessons, but the quality of the result.',
+		'content' => '<p>Advanced Control is emergency-avoidance training and advanced riding for people who already ride. The programme is built around you: first we look at how you handle the motorcycle, then we work on what actually needs work.</p>'
+		           . '<h2>Areas of training</h2>'
+		           . '<p>You can pick a particular area, or leave the programme to your instructor.</p>'
+		           . '<ul>'
+		           . '<li><strong>RIDER ASSESSMENT</strong> — assessing and grading your skills</li>'
+		           . '<li><strong>SLOW CONTROL</strong> — slow-speed manoeuvring and balance</li>'
+		           . '<li><strong>BRAKING</strong> — braking and swerving around obstacles</li>'
+		           . '<li><strong>CORNERING</strong> — corners, countersteering and lines</li>'
+		           . '<li><strong>SEASON READY</strong> — getting your skills back after a break</li>'
+		           . '<li><strong>BIG BIKE CONTROL</strong> — handling heavy motorcycles</li>'
+		           . '<li><strong>TWO-UP RIDING</strong> — riding with a passenger</li>'
+		           . '<li><strong>PROFESSIONAL RIDER</strong> — preparing professional motorcycle riders</li>'
+		           . '</ul>'
+		           . '<p>What you achieve is recorded in your FreeRide Ride Card.</p>',
 	],
 	'zahysne-vodinnya' => [
 		'slug'  => 'urban-defense',

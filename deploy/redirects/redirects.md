@@ -4,9 +4,9 @@
 
 | | кількість |
 |---|---|
-| 301 на нову адресу | 33 |
+| 301 на нову адресу | 31 |
 | 410 видалено | 101 |
-| лишається як є | 25 |
+| лишається як є | 27 |
 | **разом** | **159** |
 
 ## 301
@@ -16,13 +16,11 @@
 | `/en/front-page/` | `/en/` |
 | `/en/moto-park/` | `/en/about/#motopark` |
 | `/en/moto/` | `/en/motocourses/` |
-| `/en/motocourses/advanced-training/` | `/en/motocourses/full-course/` |
 | `/en/motocourses/cruiser/` | `/en/motocourses/` |
 | `/en/motocourses/scooter/` | `/en/motocourses/scooter-a1/` |
 | `/galereya-2/` | `/galereya/` |
 | `/glavnaya-stranicza/` | `/` |
 | `/motocourses/kruizer/` | `/motocourses/` |
-| `/motocourses/povyshenie-kvalifikacii/` | `/motocourses/polnyj-kurs/` |
 | `/motokursy/` | `/motocourses/` |
 | `/motopark/` | `/pro-nas/#motopark` |
 | `/podarochnyj-sertifikat-3/` | `/sertifikat/` |
@@ -36,7 +34,7 @@
 | `/uk/motocourses/intensiv/` | `/motocourses/intensiv/` |
 | `/uk/motocourses/kruizer/` | `/motocourses/` |
 | `/uk/motocourses/misto/` | `/motocourses/gorod/` |
-| `/uk/motocourses/pidvyshchennya-kvalifikacii/` | `/motocourses/polnyj-kurs/` |
+| `/uk/motocourses/pidvyshchennya-kvalifikacii/` | `/motocourses/povyshenie-kvalifikacii/` |
 | `/uk/motocourses/povnij-kurs/` | `/motocourses/polnyj-kurs/` |
 | `/uk/motocourses/probnij/` | `/motocourses/probnyj/` |
 | `/uk/motocourses/scooter/` | `/motocourses/scooter/` |
@@ -79,6 +77,7 @@
 - `/en/gallery/`
 - `/en/gift-certificate/`
 - `/en/motocourses/`
+- `/en/motocourses/advanced-training/`
 - `/en/motocourses/basic-course/`
 - `/en/motocourses/city/`
 - `/en/motocourses/full-course/`
@@ -94,6 +93,7 @@
 - `/motocourses/gorod/`
 - `/motocourses/intensiv/`
 - `/motocourses/polnyj-kurs/`
+- `/motocourses/povyshenie-kvalifikacii/`
 - `/motocourses/probnyj/`
 - `/motocourses/scooter/`
 - `/otzyvy/`

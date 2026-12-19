@@ -10,7 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 $cid    = get_the_ID();
 $hours = fr_course_hours( $cid );
-$price = (int) get_field( 'price', $cid );
 $docs  = (array) ( get_field( 'docs', $cid ) ?: [] );
 ?>
 <article class="prog">
@@ -48,7 +47,7 @@ $docs  = (array) ( get_field( 'docs', $cid ) ?: [] );
 
 		<div class="prog-foot">
 			<div class="prog-price">
-				<?php echo esc_html( number_format_i18n( $price ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?>
+				<?php echo esc_html( fr_course_price( $cid ) ); ?>
 				<?php if ( $docs ) : ?>
 					<s><?php esc_html_e( 'разом із документами', 'freeride' ); ?><?php echo count( $docs ) > 1 ? esc_html__( ' А та А1', 'freeride' ) : ''; ?></s>
 				<?php endif; ?>

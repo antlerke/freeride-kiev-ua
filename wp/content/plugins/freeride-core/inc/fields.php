@@ -102,7 +102,13 @@ add_action( 'acf/init', static function (): void {
 				'key' => 'field_fr_price', 'name' => 'price', 'label' => 'Ціна, грн',
 				'type' => 'number', 'required' => 1, 'min' => 0, 'step' => 100,
 				'wrapper' => [ 'width' => 25 ],
-				'instructions' => 'Ціна всього пакета. Кількість годин сайт рахує сам зі складу нижче.',
+				'instructions' => 'Ціна всього пакета. Кількість годин сайт рахує сам зі складу нижче. Якщо програма складається індивідуально — увімкніть «ціну за годину» поруч.',
+			],
+			[
+				'key' => 'field_fr_hourly', 'name' => 'hourly', 'label' => 'Ціна за годину',
+				'type' => 'true_false', 'ui' => 1, 'default_value' => 0,
+				'wrapper' => [ 'width' => 25 ],
+				'instructions' => 'Увімкніть для курсів без фіксованої програми: ціна покажеться як «від N грн/год», а не як вартість пакета.',
 			],
 			[
 				'key' => 'field_fr_summary', 'name' => 'summary', 'label' => 'Короткий опис',

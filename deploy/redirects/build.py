@@ -26,7 +26,8 @@ KEEP = [                      # лишаються за своєю адресо�
     '/motocourses/', '/en/motocourses/',
     '/motocourses/bazovyj/', '/motocourses/intensiv/',
     '/motocourses/polnyj-kurs/', '/motocourses/gorod/', '/motocourses/probnyj/',
-    '/motocourses/scooter/',
+    '/motocourses/scooter/', '/motocourses/povyshenie-kvalifikacii/',
+    '/en/motocourses/advanced-training/',
     '/en/motocourses/basic-course/', '/en/motocourses/intensive/',
     '/en/motocourses/full-course/', '/en/motocourses/city/',
     '/en/motocourses/trial/',
@@ -71,11 +72,14 @@ MOVE = {                      # 301 на конкретну адресу
 
     # старі курси без пари в новій лінійці
     '/motocourses/kruizer/':                 '/motocourses/',
-    '/motocourses/povyshenie-kvalifikacii/': '/motocourses/polnyj-kurs/',
     '/uk/motocourses/kruizer/':              '/motocourses/',
-    '/uk/motocourses/pidvyshchennya-kvalifikacii/': '/motocourses/polnyj-kurs/',
     '/en/motocourses/cruiser/':              '/en/motocourses/',
-    '/en/motocourses/advanced-training/':    '/en/motocourses/full-course/',
+
+    # Підвищення кваліфікації повернулося в лінійку 19.12.2026 (курс
+    # ADVANCED CONTROL) і забрало свою стару адресу, тож вона в KEEP.
+    # Доти вона вела на повний курс — а він для новачків із нуля,
+    # тобто людина за старим посиланням потрапляла зовсім не туди.
+    '/uk/motocourses/pidvyshchennya-kvalifikacii/': '/motocourses/povyshenie-kvalifikacii/',
 
     # Скутер повернувся в лінійку 19.12.2026 (курс SCOOTER A1). Стару
     # адресу /motocourses/scooter/ курс забрав собі, тож редіректу для
