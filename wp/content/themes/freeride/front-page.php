@@ -61,30 +61,40 @@ $fid = (int) get_option( 'page_on_front' );
 	</section>
 <?php endif; ?>
 
-<?php $courses = fr_courses( true ); ?>
-<?php if ( $courses ) : ?>
+<?php
+// Сходинка навчання й окремі програми — це різні речі, тож і блоки
+// різні. Ділить їх поле «місце на головній», а не прапорець
+// калькулятора: ADVANCED CONTROL у калькуляторі не потрібен (годин
+// у нього немає), але на головній потрібен.
+$courses = fr_courses();
+$by_kind = [ 'level' => [], 'special' => [] ];
+foreach ( $courses as $c ) {
+	$k = (string) ( get_field( 'kind', $c->ID ) ?: 'level' );
+	if ( isset( $by_kind[ $k ] ) ) {
+		$by_kind[ $k ][] = $c;
+	}
+}
+?>
+<?php if ( $by_kind['level'] ) : ?>
 	<section class="wrap" id="levels" style="padding: 44px 24px 48px">
 		<div data-rev="up" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; margin-bottom: 26px">
 			<h2 style="margin: 0; flex-grow: 1"><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Оберіть свій рівень навчання', 'freeride' ); ?></h2>
 			<a href="<?php echo esc_url( (string) get_post_type_archive_link( FR_COURSE ) ); ?>" style="font-weight: 700; font-size: 15px"><?php esc_html_e( 'Усі курси та ціни →', 'freeride' ); ?></a>
 		</div>
 		<div class="levels" data-rev-group="up">
-			<?php foreach ( $courses as $c ) : $h = fr_course_hours( $c->ID ); ?>
-				<a class="lvl" href="<?php echo esc_url( (string) get_permalink( $c ) ); ?>">
-					<div class="lvl-head"><i></i><span>
-						<b><?php echo esc_html( (string) get_field( 'code', $c->ID ) ); ?></b>
-						<em><?php echo esc_html( get_the_title( $c ) ); ?></em>
-					</span></div>
-					<div class="lvl-media<?php echo has_post_thumbnail( $c->ID ) ? '' : ' ph'; ?>">
-						<?php echo has_post_thumbnail( $c->ID )
-							? get_the_post_thumbnail( $c->ID, 'fr-card', [ 'alt' => '', 'loading' => 'lazy' ] )
-							: esc_html__( '[ФОТО не додано]', 'freeride' ); ?>
-					</div>
-					<div class="lvl-foot">
-						<span class="lvl-hrs"><?php echo fr_icon( 'i-clock', 19 ); ?><?php echo esc_html( (string) $h ); ?> <?php echo esc_html( fr_plural( $h, 'година', 'години', 'годин' ) ); ?></span>
-						<span class="lvl-go"><?php echo fr_icon( 'i-arrow', 17 ); ?></span>
-					</div>
-				</a>
+			<?php foreach ( $by_kind['level'] as $c ) : ?>
+				<?php get_template_part( 'parts/level-card', null, [ 'course' => $c ] ); ?>
+			<?php endforeach; ?>
+		</div>
+	</section>
+<?php endif; ?>
+
+<?php if ( $by_kind['special'] ) : ?>
+	<section class="wrap" id="special" style="padding: 0 24px 48px">
+		<h2 data-rev="up" style="margin-bottom: 26px"><span class="slash"><i></i><i></i></span><?php esc_html_e( 'Спеціальні програми', 'freeride' ); ?></h2>
+		<div class="levels<?php echo 3 === count( $by_kind['special'] ) ? ' levels-3' : ''; ?>" data-rev-group="up">
+			<?php foreach ( $by_kind['special'] as $c ) : ?>
+				<?php get_template_part( 'parts/level-card', null, [ 'course' => $c ] ); ?>
 			<?php endforeach; ?>
 		</div>
 	</section>

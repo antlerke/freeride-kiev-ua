@@ -1225,3 +1225,7 @@ msgstr "The number of lessons follows your own programme"
 #: ../single-fr_course.php
 msgid "Програми з фіксованою кількістю годин"
 msgstr "Programmes with a fixed number of hours"
+
+#: ../front-page.php
+msgid "Спеціальні програми"
+msgstr "Special programmes"

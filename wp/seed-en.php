@@ -147,7 +147,7 @@ foreach ( $pages as $uk_slug => [ $en_slug, $title ] ) {
 // перекладаються — їх копіюємо з оригіналу. Так прайс лишається в
 // одному місці: змінили українською, англійська підхопила сама.
 $copy_raw = [
-	'code', 'legacy', 'icon', 'field_fr_price', 'hourly', 'docs', 'in_calculator', 'mix',
+	'code', 'legacy', 'icon', 'field_fr_price', 'hourly', 'docs', 'in_calculator', 'kind', 'mix',
 	'field_fr_vurl', 'video_poster', 'video_length', 'field_fr_fimg',
 ];
 

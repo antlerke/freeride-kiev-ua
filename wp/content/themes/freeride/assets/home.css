@@ -50,6 +50,10 @@
 
 /* ── Рівні навчання ────────────────────────────────────────── */
 .levels { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+/* Спеціальних програм три, і в сітці на чотири колонки четверта
+   лишалася б порожньою — наче картку загубили. Вужчі екрани ловлять
+   ті самі правила, що й сходинка: вони нижче по файлу. */
+.levels-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .lvl {
   display: flex; flex-direction: column; text-decoration: none;
   background: var(--slate-deep); color: #fff; border-radius: 18px; padding: 18px;

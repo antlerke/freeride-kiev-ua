@@ -157,28 +157,28 @@ update_field( 'messengers', [
 // Слаги — зі старого сайту, затверджені замовником.
 $courses = [
 	[ 'slug' => 'gorod', 'title' => 'Початківець', 'order' => 10, 'calc' => 1,
-	  'code' => 'STARTER', 'legacy' => 'EXAM', 'icon' => 'i-cone', 'price' => 13500,
+	  'kind' => 'level', 'code' => 'STARTER', 'legacy' => 'EXAM', 'icon' => 'i-cone', 'price' => 13500,
 	  'summary' => 'Перші навички, базовий контроль, впевненість на майданчику.',
 	  'mix' => [ 'small' => 5 ], 'docs' => [ 'A' ],
 	  'includes' => [ '5 індивідуальних занять по 60 хвилин', 'Екзаменаційні вправи та корекція помилок',
 	                  'Підготовка до категорії А', 'Документи категорії А — включені' ] ],
 
 	[ 'slug' => 'intensiv', 'title' => 'Інтенсив', 'order' => 20, 'calc' => 1,
-	  'code' => 'CONTROL', 'legacy' => 'INTENSIVE', 'icon' => 'i-gauge', 'price' => 23000,
+	  'kind' => 'level', 'code' => 'CONTROL', 'legacy' => 'INTENSIVE', 'icon' => 'i-gauge', 'price' => 23000,
 	  'summary' => 'Упевнене керування й контроль мотоцикла на майданчику.',
 	  'mix' => [ 'small' => 10 ], 'docs' => [ 'A' ],
 	  'includes' => [ '10 індивідуальних занять по 60 хвилин', 'Повний набір вправ на контроль',
 	                  'Екстрене гальмування та маневрування', 'Документи категорії А — включені' ] ],
 
 	[ 'slug' => 'bazovyj', 'title' => 'Базовий', 'order' => 30, 'calc' => 1,
-	  'code' => 'STREET', 'legacy' => 'BASIC', 'icon' => 'i-road', 'price' => 32200,
+	  'kind' => 'level', 'code' => 'STREET', 'legacy' => 'BASIC', 'icon' => 'i-road', 'price' => 32200,
 	  'summary' => 'Майданчик плюс перший виїзд у реальний міський рух.',
 	  'mix' => [ 'small' => 13, 'big' => 1, 'city' => 1 ], 'docs' => [ 'A' ],
 	  'includes' => [ '13 занять на малокубатурному мотоциклі', '1 заняття на великому мотоциклі',
 	                  '1 виїзд у місто з інструктором', 'Документи категорії А — включені' ] ],
 
 	[ 'slug' => 'polnyj-kurs', 'title' => 'Повний курс', 'order' => 40, 'calc' => 1,
-	  'code' => 'ADVANCED', 'legacy' => '', 'icon' => 'i-medal', 'price' => 47200,
+	  'kind' => 'level', 'code' => 'ADVANCED', 'legacy' => '', 'icon' => 'i-medal', 'price' => 47200,
 	  'summary' => 'Повна програма: майданчик, скутер, великий мотоцикл і місто.',
 	  'mix' => [ 'small' => 13, 'scooter' => 2, 'big' => 1, 'city' => 4 ], 'docs' => [ 'A', 'A1' ],
 	  'includes' => [ '13 занять на малокубатурному мотоциклі', '2 заняття на скутері',
@@ -196,7 +196,7 @@ $courses = [
 	// (7125) плюс 4000 за документи. Так її порахував замовник
 	// (15.12.2026), і так само її показує розрахунок на сторінці.
 	[ 'slug' => 'scooter', 'title' => 'Скутер А1', 'order' => 50, 'calc' => 1,
-	  'code' => 'SCOOTER A1', 'legacy' => '', 'icon' => 'i-scooter', 'price' => 11125,
+	  'kind' => 'special', 'code' => 'SCOOTER A1', 'legacy' => '', 'icon' => 'i-scooter', 'price' => 11125,
 	  'summary' => 'Навчіться впевнено керувати скутером та підготуйтеся до складання практичного іспиту в сервісному центрі МВС.',
 	  'mix' => [ 'scooter' => 5 ], 'docs' => [ 'A1' ],
 	  'includes' => [ '5 індивідуальних занять по 60 хвилин', 'Базові навички керування скутером',
@@ -219,7 +219,7 @@ $courses = [
 	// Слаг український, бо сторінка українська; англійська копія
 	// лежить на /en/motocourses/urban-defense/ під самою назвою курсу.
 	[ 'slug' => 'zahysne-vodinnya', 'title' => 'Захисне водіння', 'order' => 60, 'calc' => 1,
-	  'code' => 'URBAN DEFENSE', 'legacy' => '', 'icon' => 'i-city', 'price' => 14250,
+	  'kind' => 'special', 'code' => 'URBAN DEFENSE', 'legacy' => '', 'icon' => 'i-city', 'price' => 14250,
 	  'summary' => 'На цьому курсі ми вчимо не виходити з екстрених ситуацій, а не потрапляти в них.',
 	  'mix' => [ 'city' => 5 ], 'docs' => [],
 	  'includes' => [ 'Аналіз дорожньої ситуації та прогнозування небезпеки',
@@ -249,7 +249,7 @@ $courses = [
 	// у калькуляторі й таблиці порівняння курсу без твердих годин
 	// немає з чим порівнювати.
 	[ 'slug' => 'povyshenie-kvalifikacii', 'title' => 'Підвищення кваліфікації', 'order' => 70, 'calc' => 0,
-	  'code' => 'ADVANCED CONTROL', 'legacy' => '', 'icon' => 'i-shield', 'price' => 1500, 'hourly' => 1,
+	  'kind' => 'special', 'code' => 'ADVANCED CONTROL', 'legacy' => '', 'icon' => 'i-shield', 'price' => 1500, 'hourly' => 1,
 	  'summary' => 'Вдосконалюйте техніку керування мотоциклом незалежно від вашого досвіду та стажу водіння.',
 	  'mix' => [], 'docs' => [],
 	  'includes' => [ 'Діагностика навичок та корекція помилок',
@@ -273,7 +273,7 @@ $courses = [
 	             . '<p>Результати тренувань фіксуються у FreeRide Ride Card.</p>' ],
 
 	[ 'slug' => 'probnyj', 'title' => 'Пробний урок', 'order' => 5, 'calc' => 0,
-	  'code' => 'TRIAL', 'legacy' => '', 'icon' => 'i-target', 'price' => 1500,
+	  'kind' => 'trial', 'code' => 'TRIAL', 'legacy' => '', 'icon' => 'i-target', 'price' => 1500,
 	  'summary' => 'Одна година з інструктором, щоб зрозуміти, чи ваше це взагалі.',
 	  'mix' => [ 'small' => 1 ], 'docs' => [],
 	  'includes' => [ '60 хвилин з інструктором', 'Мотоцикл і екіпірування — наші',
@@ -296,6 +296,7 @@ foreach ( $courses as $c ) {
 	update_field( 'summary', $c['summary'], $id );
 	update_field( 'docs',    $c['docs'],    $id );
 	update_field( 'in_calculator', $c['calc'], $id );
+	update_field( 'kind', $c['kind'], $id );
 	// Ключ є не в кожного курсу: він потрібен лише тим, де програма
 	// складається індивідуально.
 	update_field( 'hourly', $c['hourly'] ?? 0, $id );

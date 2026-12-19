@@ -1225,3 +1225,7 @@ msgstr ""
 #: ../single-fr_course.php
 msgid "Програми з фіксованою кількістю годин"
 msgstr ""
+
+#: ../front-page.php
+msgid "Спеціальні програми"
+msgstr ""
