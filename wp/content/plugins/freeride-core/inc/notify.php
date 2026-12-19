@@ -143,24 +143,27 @@ function fr_tg_once( string $key ): bool {
  * взяті з `date_i18n`: у крон-запуску й у wp-cli переклад може бути
  * не завантажений, і менеджер отримає «Saturday, 6 December».
  */
-function fr_tg_when( string $slot ): string {
+function fr_tg_day( DateTimeImmutable $d ): string {
 	$months = [ 1 => 'січня', 'лютого', 'березня', 'квітня', 'травня', 'червня',
 		'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня' ];
 	$days = [ 1 => 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота', 'неділя' ];
 
+	return sprintf(
+		'%s, %d %s',
+		$days[ (int) $d->format( 'N' ) ],
+		(int) $d->format( 'j' ),
+		$months[ (int) $d->format( 'n' ) ]
+	);
+}
+
+function fr_tg_when( string $slot ): string {
 	try {
 		$d = new DateTimeImmutable( $slot, fr_ap_tz() );
 	} catch ( Exception $e ) {
 		return $slot;
 	}
 
-	return sprintf(
-		'%s, %d %s, %s',
-		$days[ (int) $d->format( 'N' ) ],
-		(int) $d->format( 'j' ),
-		$months[ (int) $d->format( 'n' ) ],
-		$d->format( 'H:i' )
-	);
+	return fr_tg_day( $d ) . ', ' . $d->format( 'H:i' );
 }
 
 /** Скільки лишилося до заняття — менеджерові важливіше за саму дату. */
@@ -393,6 +396,166 @@ function fr_tg_chats(): array {
 	return $out;
 }
 
+/* ------------------------------------------------------------------ *
+ *  Зведення на завтра
+ * ------------------------------------------------------------------ */
+
+/**
+ * О 18:00 — список завтрашніх занять у чат школи.
+ *
+ * Навіщо. Appointer сповіщає інструктора про кожне заняття окремо, за
+ * дві години до нього, і дня наперед не показує ніколи: зведення він
+ * робити не вміє — текст для співробітника один на всі випадки, зі
+ * змінними під один запис. Через це про чотири заняття в неділю
+ * інструктор дізнався б чотирма повідомленнями з 09:00 до 12:00, і
+ * жодного разу — цілим днем. Ще гірше з тими записами, що з'явилися
+ * до його підписки на бота: про них він не дізнається взагалі.
+ *
+ * Чому 18:00 — вибір замовника (2026-12-19): «саме закінчиться
+ * робочий день і щось можна буде ще змінити, бо не пізно». Тобто це
+ * не звіт, а остання точка, де завтра ще можна переграти. Звідси й
+ * решта рішень: скасовані заняття лишаються в списку закресленими
+ * (звільнилася година, її ще є кому віддати), а в дні без занять ми
+ * мовчимо — порожнє повідомлення привчає не читати.
+ *
+ * У чат, а не особисто: наш бот не може написати інструкторові
+ * першим, поки той не натисне «Старт» саме в ньому, а двох схожих
+ * ботів у телефоні вже вистачило, щоб заплутатися. У групі є і
+ * інструктор, і адміністратор.
+ */
+function fr_tg_phone( string $raw ): string {
+	// Нормалізуємо тим самим, чим сайт шукає клієнта в CRM. У базі
+	// лежить і «+380…», і «0506576214» — частину карток заводили
+	// руками, — і просте приписування плюса дало б «+0506576214»,
+	// на який не подзвониш.
+	$e164 = fr_ap_phone( $raw );
+	return '' !== $e164 ? $e164 : trim( $raw );
+}
+
+/**
+ * Текст зведення на вказану добу. Порожній рядок — занять немає,
+ * і тоді нікуди нічого не йде.
+ */
+function fr_tg_digest_text( string $date ): string {
+	[ $from, $to ] = fr_ap_day_bounds( $date );
+
+	$events = fr_ap( 'GET', '/events', null, [ 'from' => $from, 'to' => $to ] );
+	if ( is_wp_error( $events ) ) {
+		return '';
+	}
+
+	$by_user = [];
+	foreach ( (array) $events as $e ) {
+		// Видалене прибрали з календаря зовсім — показувати його нема
+		// сенсу. Скасоване лишаємо: саме воно й звільняє годину.
+		if ( ! empty( $e['isDeleted'] ) ) {
+			continue;
+		}
+		$ts = strtotime( (string) ( $e['startTimestamp'] ?? '' ) );
+		if ( ! $ts ) {
+			continue;
+		}
+		$uid = (int) ( ( (array) ( $e['companyUserId'] ?? [] ) )[0] ?? 0 );
+		$c   = (array) ( ( (array) ( $e['customer'] ?? [] ) )[0] ?? [] );
+
+		$by_user[ $uid ][] = [
+			'ts'        => $ts,
+			'name'      => trim( (string) ( $c['firstName'] ?? '' ) . ' ' . (string) ( $c['lastName'] ?? '' ) ),
+			'phone'     => (string) ( $c['phone'] ?? '' ),
+			'cancelled' => 'cancelled' === ( $e['status'] ?? '' ),
+		];
+	}
+
+	if ( ! $by_user ) {
+		return '';
+	}
+
+	$names = fr_ap_instructors();
+	$day   = new DateTimeImmutable( $date, fr_ap_tz() );
+	$today = fr_ap_now()->format( 'Y-m-d' );
+
+	$prefix = '';
+	if ( $day->format( 'Y-m-d' ) === $today ) {
+		$prefix = 'Сьогодні — ';
+	} elseif ( $day->modify( '-1 day' )->format( 'Y-m-d' ) === $today ) {
+		$prefix = 'Завтра — ';
+	}
+
+	$lines = [ '📋 <b>' . fr_tg_esc( $prefix . fr_tg_day( $day ) ) . '</b>' ];
+
+	// Інструктори йдуть у порядку свого першого заняття: хто починає
+	// раніше, той і вище.
+	uasort( $by_user, static fn( array $a, array $b ): int => min( array_column( $a, 'ts' ) ) <=> min( array_column( $b, 'ts' ) ) );
+
+	foreach ( $by_user as $uid => $list ) {
+		usort( $list, static fn( array $a, array $b ): int => $a['ts'] <=> $b['ts'] );
+
+		$lines[] = '';
+		$lines[] = '<b>' . fr_tg_esc( (string) ( $names[ $uid ]['name'] ?? 'Інструктор' ) ) . '</b>';
+
+		foreach ( $list as $r ) {
+			$time = ( new DateTimeImmutable( '@' . $r['ts'] ) )->setTimezone( fr_ap_tz() )->format( 'H:i' );
+			$who  = '' !== $r['name'] ? fr_tg_esc( $r['name'] ) : '<i>без імені</i>';
+			$line = $time . ' · ' . $who;
+
+			if ( '' !== $r['phone'] ) {
+				$line .= ' · <code>' . fr_tg_esc( fr_tg_phone( $r['phone'] ) ) . '</code>';
+			}
+
+			$lines[] = $r['cancelled'] ? '<s>' . $line . '</s> — скасовано' : $line;
+		}
+	}
+
+	return implode( "\n", $lines );
+}
+
+/** Надсилає зведення на завтра. Один раз на добу, скільки б разів не покликали. */
+function fr_tg_digest_send(): bool {
+	if ( ! fr_tg_ready() || ! fr_ap_ready() ) {
+		return false;
+	}
+
+	$date = fr_ap_now()->modify( '+1 day' )->format( 'Y-m-d' );
+	if ( ! fr_tg_once( 'digest-' . $date ) ) {
+		return false;
+	}
+
+	$text = fr_tg_digest_text( $date );
+	return '' !== $text && fr_tg_send( $text );
+}
+
+/**
+ * Наступні 18:00 за київським часом.
+ *
+ * Разова подія, а не `daily`: у повторюваної час зафіксований у UTC,
+ * і після переведення годинників зведення поїхало б на годину й
+ * лишилося б так назавжди. Разова щоразу рахується наново від
+ * київського поясу, тож переведення переживає сама.
+ *
+ * Системний крон на хостингу смикає wp-cron кожні чверть години, тож
+ * фактично зведення йде між 18:00 і 18:15. Для вечірнього досить.
+ */
+function fr_tg_digest_arm(): void {
+	if ( wp_next_scheduled( 'fr_tg_digest' ) ) {
+		return;
+	}
+
+	$now = fr_ap_now();
+	$at  = $now->setTime( 18, 0 );
+	if ( $at <= $now ) {
+		$at = $at->modify( '+1 day' );
+	}
+
+	wp_schedule_single_event( $at->getTimestamp(), 'fr_tg_digest' );
+}
+
+add_action( 'init', 'fr_tg_digest_arm' );
+
+add_action( 'fr_tg_digest', static function (): void {
+	fr_tg_digest_send();
+	fr_tg_digest_arm();   // завести будильник на завтра
+} );
+
 if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	WP_CLI::add_command( 'fr tg-chat', static function (): void {
 		if ( '' === fr_tg_token() ) {
@@ -411,6 +574,36 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 	WP_CLI::add_command( 'fr tg-test', static function (): void {
 		$ok = fr_tg_send( '🏍 <b>Перевірка звʼязку</b>' . "\n" . '<i>Сайт FreeRide на ' . fr_tg_esc( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) . '</i>' );
 		$ok ? WP_CLI::success( 'Надіслано.' )
+			: WP_CLI::error( 'Не вийшло: ' . (string) get_option( 'fr_tg_last_error' ) );
+	} );
+
+	/**
+	 * Зведення на завтра — подивитися, не надсилаючи.
+	 *
+	 *   wp fr tg-digest                     завтрашній день, сухий прогін
+	 *   wp fr tg-digest --date=2026-12-20   інший день
+	 *   wp fr tg-digest --send              справді надіслати в чат
+	 */
+	WP_CLI::add_command( 'fr tg-digest', static function ( $args, $opts ): void {
+		$date = (string) ( $opts['date'] ?? fr_ap_now()->modify( '+1 day' )->format( 'Y-m-d' ) );
+		$send = ! empty( $opts['send'] );
+
+		$text = fr_tg_digest_text( $date );
+		if ( '' === $text ) {
+			WP_CLI::warning( 'Занять на ' . $date . ' немає — у цей день зведення не йде.' );
+			return;
+		}
+
+		WP_CLI::line( $text );
+		WP_CLI::line( str_repeat( '─', 40 ) );
+
+		if ( ! $send ) {
+			WP_CLI::success( 'Сухий прогін. Додайте --send, щоб надіслати в чат.' );
+			return;
+		}
+
+		fr_tg_send( $text )
+			? WP_CLI::success( 'Надіслано в чат школи.' )
 			: WP_CLI::error( 'Не вийшло: ' . (string) get_option( 'fr_tg_last_error' ) );
 	} );
 
