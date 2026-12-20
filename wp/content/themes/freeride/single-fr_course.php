@@ -246,7 +246,7 @@ while ( have_posts() ) :
 						<tr>
 							<th scope="col"><?php esc_html_e( 'Що входить', 'freeride' ); ?></th>
 							<?php foreach ( $all as $c ) : $ch = fr_course_hours( $c->ID ); ?>
-								<th scope="col"><b><?php echo esc_html( (string) get_field( 'code', $c->ID ) ); ?></b><span><?php echo esc_html( (string) $ch ); ?> <?php esc_html_e( 'год', 'freeride' ); ?></span></th>
+								<th scope="col"<?php echo $c->ID === $cid ? ' class="now" aria-current="true"' : ''; ?>><b><?php echo esc_html( (string) get_field( 'code', $c->ID ) ); ?></b><span><?php echo esc_html( (string) $ch ); ?> <?php esc_html_e( 'год', 'freeride' ); ?></span></th>
 							<?php endforeach; ?>
 						</tr>
 					</thead>
@@ -258,7 +258,7 @@ while ( have_posts() ) :
 							<tr>
 								<th scope="row"><?php echo esc_html( fr_t( (string) ( $t['label'] ?? $tid ) ) ); ?></th>
 								<?php foreach ( $all as $c ) : $h = $mixes[ $c->ID ][ $tid ] ?? 0; ?>
-									<td class="<?php echo $c->ID === $cid ? 'yes' : ( $h ? '' : 'no' ); ?>"><?php echo $h ? esc_html( $h . ' ' . __( 'год', 'freeride' ) ) : '—'; ?></td>
+									<td class="<?php echo $c->ID === $cid ? ( $h ? 'now yes' : 'now no' ) : ( $h ? '' : 'no' ); ?>"><?php echo $h ? esc_html( $h . ' ' . __( 'год', 'freeride' ) ) : '—'; ?></td>
 								<?php endforeach; ?>
 							</tr>
 						<?php endforeach; ?>
@@ -267,13 +267,13 @@ while ( have_posts() ) :
 							<?php foreach ( $all as $c ) :
 								$d   = (array) ( get_field( 'docs', $c->ID ) ?: [] );
 								$txt = implode( __( ' та ', 'freeride' ), array_map( $doc_label, $d ) ); ?>
-								<td class="<?php echo $c->ID === $cid ? 'yes' : ( $txt ? '' : 'no' ); ?>"><?php echo esc_html( $txt ?: '—' ); ?></td>
+								<td class="<?php echo $c->ID === $cid ? ( $txt ? 'now yes' : 'now no' ) : ( $txt ? '' : 'no' ); ?>"><?php echo esc_html( $txt ?: '—' ); ?></td>
 							<?php endforeach; ?>
 						</tr>
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Вартість', 'freeride' ); ?></th>
 							<?php foreach ( $all as $c ) : ?>
-								<td class="sum"><?php echo esc_html( number_format_i18n( (int) get_field( 'price', $c->ID ) ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></td>
+								<td class="sum<?php echo $c->ID === $cid ? ' now' : ''; ?>"><?php echo esc_html( number_format_i18n( (int) get_field( 'price', $c->ID ) ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></td>
 							<?php endforeach; ?>
 						</tr>
 					</tbody>

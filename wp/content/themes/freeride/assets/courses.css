@@ -61,6 +61,14 @@
 .cmp .yes { color: var(--accent-ink); font-weight: 700; }
 .cmp .no { color: var(--ink-3); }
 .cmp .sum { font-family: 'Montserrat', sans-serif; font-weight: 800; font-style: italic; font-size: 19px; }
+
+/* Стовпчик курсу, сторінку якого людина зараз читає. Заливка ледь
+   помітна: її завдання — показати, що саме порівнюють з рештою, а не
+   перетягнути увагу на себе. У шапці залити не можна (там світлий
+   текст на сірому), тож стовпчик відкриває зелена риска під назвою. */
+.cmp thead th.now { border-bottom: 3px solid var(--accent); }
+.cmp td.now { background: var(--accent-wash); }
+
 .cmp-hint { font-size: 13.5px; color: var(--ink-3); margin: 10px 0 0; }
 /* Про горизонтальну прокрутку треба сказати: інакше на телефоні
    видно лише два стовпці й здається, що це вся таблиця */
