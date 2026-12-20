@@ -1144,8 +1144,20 @@ $social = array_merge( $social, [
 	// Yoast тримає тут не адресу, а саме імʼя: у twitter:site він
 	// додає «@», а в sameAs — «https://x.com/».
 	'twitter_site'     => 'FRmotoshkola',
-	'instagram_url'    => 'https://www.instagram.com/freeridekievua/',
-	'youtube_url'      => 'https://www.youtube.com/channel/UCT4MeFFmHkUqWR6xDjjfBhg',
+	// Решта мереж — одним масивом, а не окремими ключами. Окремі
+	// `instagram_url` і `youtube_url` Yoast тримає лише заради
+	// одноразового перенесення у `other_social_urls` (inc/class-upgrade.php,
+	// upgrade_189); воно давно відпрацювало, і все, що сід записав у них
+	// після того, у sameAs уже не потрапляло. Знайдено 20.12.2026.
+	'other_social_urls' => [
+		'https://www.instagram.com/freeridekievua/',
+		'https://www.youtube.com/channel/UCT4MeFFmHkUqWR6xDjjfBhg',
+	],
+	// Порожні рядки, а не відсутні ключі: array_merge старого значення
+	// не стирає, і ті самі дві адреси лишилися б у базі другою копією,
+	// яку ніхто не читає.
+	'instagram_url'    => '',
+	'youtube_url'      => '',
 	'twitter_card_type' => 'summary_large_image',
 ] );
 if ( $og_id ) {
