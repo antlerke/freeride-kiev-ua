@@ -37,6 +37,7 @@ function fr_icon_boxes(): array {
 		'i-cone' => '0 0 28 28',
 		'i-doc' => '0 0 28 28',
 		'i-ext' => '0 0 20 20',
+		'i-fb' => '0 0 22 22',
 		'i-gauge' => '0 0 28 28',
 		'i-google' => '0 0 22 22',
 		'i-headset' => '0 0 28 28',
@@ -87,6 +88,7 @@ function fr_sprite(): void {
 		<g id="i-cone"><path d="M14 4 20.8 22H7.2L14 4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10.6 13h6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.5 24h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
 		<g id="i-doc"><rect x="5.5" y="3" width="17" height="22" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5h9M9.5 14h9M9.5 18.5h5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
 		<g id="i-ext"><path d="M8.5 4.5H4.5V16H16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 4.5H16V9M16 4.5 9.6 10.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+		<g id="i-fb"><circle cx="11" cy="11" r="8.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path transform="translate(7.71 5.5) scale(.0214844)" d="M80 299.3V512h116V299.3h86.5l18-97.8H196v-34.6c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4.4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H6v97.8h74z" fill="currentColor"/></g>
 		<g id="i-gauge"><path d="M4 21a11 11 0 1 1 20 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m14 15 5.2-5.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="16.6" r="2" fill="currentColor"/></g>
 		<g id="i-google"><path d="M11 9.1V13h5.5c-.25 1.45-1.8 4.2-5.5 4.2a6.2 6.2 0 1 1 0-12.4c1.78 0 2.97.76 3.65 1.42l2.48-2.4A9.65 9.65 0 0 0 11 1.2a9.8 9.8 0 1 0 0 19.6c5.66 0 9.4-3.98 9.4-9.58 0-.65-.07-1.14-.16-1.62L11 9.1Z" fill="currentColor"/></g>
 		<g id="i-headset"><path d="M5 17v-3a9 9 0 0 1 18 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="2.6" y="15.4" width="5.4" height="8" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="20" y="15.4" width="5.4" height="8" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 23.4v.6a2.6 2.6 0 0 1-2.6 2.6H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g>
