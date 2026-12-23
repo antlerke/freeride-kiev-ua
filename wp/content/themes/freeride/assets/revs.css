@@ -26,9 +26,13 @@
 
    Рамку він малює суцільною і теж через !important, прибрати її не
    вийде — тому фарбуємо в колір тла, і вона просто зникає.
+
+   !important на тлі не зайвий: окрім звичайного правила, плагін
+   задає той самий сірий ще раз, згрупованим правилом із !important.
+   Без цього більша вага селектора нічого не дає.
    Плагін: .ti-widget.ti-goog .ti-review-item>.ti-inner */
 .revs-emb.revs-emb .ti-widget .ti-review-item > .ti-inner {
-  background-color: var(--ground);
+  background-color: var(--ground) !important;
   border-color: var(--ground) !important;
   border-radius: 18px !important;
   color: var(--ink);
@@ -55,7 +59,7 @@
    тонкою рамкою й пігулкою замість прямокутника. Навід плагін
    задає через !important, тому й ми теж. */
 .revs-emb.revs-emb .ti-widget .ti-load-more-reviews-container .ti-load-more-reviews-button {
-  background: var(--ground);
+  background-color: var(--ground) !important;
   border-color: var(--line);
   border-radius: var(--r-pill);
   color: var(--ink);
