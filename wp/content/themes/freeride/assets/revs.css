@@ -24,8 +24,10 @@
    теплому тлі сторінки — зводимо до того самого вигляду, щоб свої
    й чужі відгуки не сперечалися між собою.
 
-   Рамку він малює суцільною і теж через !important, прибрати її не
-   вийде — тому фарбуємо в колір тла, і вона просто зникає.
+   Рамку плагін малює суцільною, нульової товщини й кольору тла.
+   Робимо з неї таку саму волосинку, як на картках .xtra-i у
+   home.css: 1px кольору --line. Товщину теж через !important —
+   інакше лишається нуль.
 
    !important на тлі не зайвий: окрім звичайного правила, плагін
    задає той самий сірий ще раз, згрупованим правилом із !important.
@@ -33,7 +35,8 @@
    Плагін: .ti-widget.ti-goog .ti-review-item>.ti-inner */
 .revs-emb.revs-emb .ti-widget .ti-review-item > .ti-inner {
   background-color: var(--ground) !important;
-  border-color: var(--ground) !important;
+  border-color: var(--line) !important;
+  border-width: 1px !important;
   border-radius: 18px !important;
   color: var(--ink);
 }
@@ -83,3 +86,18 @@
    вела б углиб блоку, якого на головній немає. */
 .revs-emb.revs-emb.is-short .ti-review-item:nth-child(n + 4) { display: none; }
 .revs-emb.revs-emb.is-short .ti-load-more-reviews-container { display: none; }
+
+/* ── Посилання на саме джерело ──────────────────────────────────
+   Під кожним віджетом — рядок «подивитися все там». Блок «Рейтинг
+   на Google» нижче на сторінці теж веде на карту, але він лишився
+   під вісімнадцятьма картками, і до нього просто не догортають.
+   Тут посилання стоїть одразу там, де в людини виникає питання
+   «а це справжнє?».
+
+   .pill-btn живе в pages.css, який на цій сторінці вже підключено. */
+.revs-src {
+  margin: 2px 0 30px;
+  text-align: center;
+}
+.revs-src .pill-btn { font-size: 14px; }
+.revs-src .pill-btn svg:first-child { color: inherit; }

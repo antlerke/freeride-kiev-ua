@@ -746,6 +746,14 @@ msgstr ""
 msgid "Рейтинг на Google"
 msgstr ""
 
+#: page-reviews.php
+msgid "Усі відгуки в Google"
+msgstr ""
+
+#: page-reviews.php
+msgid "Усі відгуки у Facebook"
+msgstr ""
+
 #: page-reviews.php:215
 msgid "Переглянути на карті"
 msgstr ""

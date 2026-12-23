@@ -581,6 +581,14 @@ msgstr "In the press"
 msgid "Рейтинг на Google"
 msgstr "Google rating"
 
+#: page-reviews.php
+msgid "Усі відгуки в Google"
+msgstr "All reviews on Google"
+
+#: page-reviews.php
+msgid "Усі відгуки у Facebook"
+msgstr "All reviews on Facebook"
+
 #: page-reviews.php:215
 msgid "Переглянути на карті"
 msgstr "View on the map"

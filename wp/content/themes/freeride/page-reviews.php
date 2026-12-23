@@ -168,15 +168,51 @@ while ( have_posts() ) :
 	 * Поки своїх відгуків у базі немає, цей блок і є «що говорять
 	 * учні» — інакше він лише доповнює свої, і заголовок інший.
 	 */
-	$rv_out = fr_reviews_html( 'google' ) . fr_reviews_html( 'facebook' );
-	if ( $rv_out ) :
+	$rv_google = fr_reviews_html( 'google' );
+	$rv_fb     = fr_reviews_html( 'facebook' );
+
+	// Адреси самих джерел. Гуглова лежить у полі сторінки (те саме
+	// поле читає блок «Рейтинг на Google» нижче), фейсбукова — серед
+	// посилань на соцмережі в налаштуваннях сайту, звідки її бере й
+	// підвал. Окремого поля не заводимо: адреса сторінки школи одна
+	// на весь сайт, і двоє полів для неї рано чи пізно розійдуться.
+	$rv_gurl = (string) get_field( 'google_url', $pid );
+	$rv_furl = '';
+	foreach ( fr_contacts()['socials'] as $rv_s ) {
+		if ( 'fb' === ( $rv_s['kind'] ?? '' ) && ! empty( $rv_s['url'] ) ) {
+			$rv_furl = (string) $rv_s['url'];
+			break;
+		}
+	}
+
+	if ( $rv_google || $rv_fb ) :
 		?>
 	<section class="wrap" id="sec-outside" style="padding: 0 24px 48px">
 		<div class="head-row" data-rev="up">
 			<h2><span class="slash"><i></i><i></i></span><?php echo esc_html( $texts ? __( 'Нас оцінюють і поза сайтом', 'freeride' ) : __( 'Що говорять наші учні', 'freeride' ) ); ?></h2>
 		</div>
 		<div data-rev="up">
-			<?php echo $rv_out; ?>
+			<?php echo $rv_google; ?>
+			<?php if ( $rv_google && $rv_gurl ) : ?>
+				<p class="revs-src">
+					<a class="pill-btn" href="<?php echo esc_url( $rv_gurl ); ?>" target="_blank" rel="noopener">
+						<?php echo fr_icon( 'i-google', 18 ); ?>
+						<?php esc_html_e( 'Усі відгуки в Google', 'freeride' ); ?>
+						<?php echo fr_icon( 'i-ext', 15 ); ?>
+					</a>
+				</p>
+			<?php endif; ?>
+
+			<?php echo $rv_fb; ?>
+			<?php if ( $rv_fb && $rv_furl ) : ?>
+				<p class="revs-src">
+					<a class="pill-btn" href="<?php echo esc_url( $rv_furl ); ?>" target="_blank" rel="noopener">
+						<?php echo fr_icon( 'i-fb', 18 ); ?>
+						<?php esc_html_e( 'Усі відгуки у Facebook', 'freeride' ); ?>
+						<?php echo fr_icon( 'i-ext', 15 ); ?>
+					</a>
+				</p>
+			<?php endif; ?>
 		</div>
 	</section>
 	<?php endif; ?>
