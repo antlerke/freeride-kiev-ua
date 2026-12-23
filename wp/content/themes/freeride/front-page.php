@@ -133,29 +133,31 @@ foreach ( $courses as $c ) {
 
 <?php
 /*
- * Відгуки на головній — справжні, з Google, тим самим Elfsight, що й на
- * сторінці відгуків, але окремим віджетом: він скорочений (кілька карток
- * каруселлю, без фільтрів і форми), і покази двох віджетів рахуються
- * нарізно, тож головна не з'їдає місячний ліміт сторінки відгуків.
+ * Відгуки на головній — ті самі, що й на сторінці відгуків, і той
+ * самий віджет: безкоштовний тариф Trustindex дозволяє один віджет
+ * на плагін, окремого «короткого» не налаштувати. Тому тут лише
+ * гуглові (вони свіжі) і лише перший ряд — решту ховає клас
+ * is-short у revs.css, а поруч із заголовком стоїть посилання на
+ * повну сторінку.
  *
- * Самі тексти до нас не потрапляють і в базі не зберігаються — умови
- * Google це прямо забороняють.
+ * Чому Trustindex і чому без згоди на кукі — у fr_reviews_html()
+ * (inc/template-tags.php).
  */
-$elf = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) get_field( 'elfsight_app', $fid ) ) );
-if ( $elf ) :
+$rv_google = fr_reviews_html( 'google', 'is-short' );
+if ( $rv_google ) :
 	$rv_link = (string) get_field( 'reviews_link', $fid );
 	?>
-	<section class="wrap" id="review" style="padding: 0 24px 40px">
-		<div data-rev="up" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; margin-bottom: 22px">
-			<h2 style="margin: 0; flex-grow: 1"><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( get_field( 'reviews_title', $fid ) ?: __( 'Що про нас кажуть', 'freeride' ) ) ); ?></h2>
-			<?php if ( $rv_link ) : ?>
-				<a href="<?php echo esc_url( $rv_link ); ?>" style="font-weight: 700; font-size: 15px"><?php esc_html_e( 'Усі відгуки', 'freeride' ); ?> &rarr;</a>
-			<?php endif; ?>
-		</div>
-		<div data-rev="up">
-			<?php fr_elfsight( $elf ); ?>
-		</div>
-	</section>
+<section class="wrap" id="review" style="padding: 0 24px 40px">
+	<div data-rev="up" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline; margin-bottom: 22px">
+		<h2 style="margin: 0; flex-grow: 1"><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( get_field( 'reviews_title', $fid ) ?: __( 'Що про нас кажуть', 'freeride' ) ) ); ?></h2>
+		<?php if ( $rv_link ) : ?>
+			<a href="<?php echo esc_url( $rv_link ); ?>" style="font-weight: 700; font-size: 15px"><?php esc_html_e( 'Усі відгуки', 'freeride' ); ?> &rarr;</a>
+		<?php endif; ?>
+	</div>
+	<div data-rev="up">
+		<?php echo $rv_google; ?>
+	</div>
+</section>
 <?php endif; ?>
 
 <section class="final" id="final">

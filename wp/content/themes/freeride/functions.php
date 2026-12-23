@@ -184,6 +184,11 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 	if ( is_page_template( [ 'page-about.php', 'page-reviews.php', 'page-team.php' ] ) ) {
 		fr_style( 'fr-pages', 'pages.css', [ 'fr-base' ] );
 	}
+	// Віджети відгуків Trustindex стоять на двох сторінках — підгонка
+	// їхнього вигляду під сайт потрібна лише там.
+	if ( is_front_page() || is_page_template( 'page-reviews.php' ) ) {
+		fr_style( 'fr-revs', 'revs.css', [ 'fr-base' ] );
+	}
 	// Сторінка інструктора: там і картки відгуків, і зірки
 	if ( is_singular( FR_MATE ) ) {
 		fr_style( 'fr-pages', 'pages.css', [ 'fr-base' ] );
