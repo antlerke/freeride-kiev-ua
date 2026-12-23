@@ -7,10 +7,16 @@
    приїжджають оновленими разом із плагіном, і що менше ми в них
    лізємо, то менше зламається наступного разу.
 
-   Частину своїх правил він ставить із !important, тож і наші теж:
-   інакше їх не перебити. Усе прив'язане до .revs-emb — нашої
-   обгортки, щоб ці правила не поїхали на віджет, який колись
-   поставлять деінде.
+   Чому клас обгортки подвоєний (.revs-emb.revs-emb), і це не
+   друкарська помилка: свій файл плагін підключає не в <head>, а в
+   тілі сторінки, просто перед віджетом. Тобто він завжди пізніший
+   за наш, і при однаковій вазі селектора перемагає він. Подвоєний
+   клас важить рівно на один більше, а розмітки не стосується.
+
+   Там, де плагін пише довший селектор, ми повторюємо його
+   структуру — щоб лишатися попереду на один крок, а не на три:
+   чим ближче наші правила до його власних, тим менша ймовірність,
+   що наступне оновлення пройде повз них.
    ─────────────────────────────────────────────────────────────── */
 
 /* Картка. У плагіна вона сіра (#f4f4f4) із заокругленням 12. Наші
@@ -18,22 +24,47 @@
    теплому тлі сторінки — зводимо до того самого вигляду, щоб свої
    й чужі відгуки не сперечалися між собою.
 
-   Рамку плагін малює суцільною і теж через !important, прибрати її
-   не вийде — тому фарбуємо в колір тла, і вона просто зникає. */
-.revs-emb .ti-widget .ti-review-item > .ti-inner {
+   Рамку він малює суцільною і теж через !important, прибрати її не
+   вийде — тому фарбуємо в колір тла, і вона просто зникає.
+   Плагін: .ti-widget.ti-goog .ti-review-item>.ti-inner */
+.revs-emb.revs-emb .ti-widget .ti-review-item > .ti-inner {
   background-color: var(--ground);
   border-color: var(--ground) !important;
   border-radius: 18px !important;
   color: var(--ink);
 }
 
-/* Текст у плагіна чисто чорний; найтемніше, що є на сайті, — --ink. */
-.revs-emb .ti-widget .ti-name,
-.revs-emb .ti-widget .ti-review-text-container { color: var(--ink); }
+/* Ім'я автора: у плагіна чисто чорне, найтемніше в нас — --ink.
+   Плагін: .ti-widget.ti-goog .ti-widget-container .ti-name */
+.revs-emb.revs-emb .ti-widget .ti-widget-container .ti-name { color: var(--ink); }
 
-/* Дата й «читати далі» — другорядні, як і скрізь у нас. */
-.revs-emb .ti-widget .ti-date,
-.revs-emb .ti-widget .ti-read-more { color: var(--ink-2); }
+/* Дата — другорядна, як і скрізь у нас.
+   Плагін: .ti-widget.ti-goog .ti-widget-container .ti-date */
+.revs-emb.revs-emb .ti-widget .ti-widget-container .ti-date { color: var(--ink-2); }
+
+/* «Читати далі». Плагін гасить його прозорістю 0.5 поверх чорного;
+   беремо натомість наш другорядний колір на повну силу — так воно
+   лишається читабельним і не виглядає зламаним.
+   Плагін: .ti-widget.ti-goog .ti-read-more span */
+.revs-emb.revs-emb .ti-widget .ti-read-more span {
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+/* Кнопка «завантажити більше» — під наш .btn-ghost: біла, з
+   тонкою рамкою й пігулкою замість прямокутника. Навід плагін
+   задає через !important, тому й ми теж. */
+.revs-emb.revs-emb .ti-widget .ti-load-more-reviews-container .ti-load-more-reviews-button {
+  background: var(--ground);
+  border-color: var(--line);
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  font-weight: 700;
+}
+.revs-emb.revs-emb .ti-widget .ti-load-more-reviews-container .ti-load-more-reviews-button:hover {
+  background-color: var(--warm) !important;
+  border-color: var(--line) !important;
+}
 
 /* ── Короткий варіант для головної ──────────────────────────────
    Безкоштовний тариф дозволяє один віджет на плагін, тож окремий,
@@ -44,6 +75,7 @@
    На вузькому екрані колонка одна, і три картки стають трьома
    рядками — це теж правильно: блок на головній має дражнити, а не
    замінювати сторінку відгуків, куди веде посилання поруч із
-   заголовком. */
-.revs-emb.is-short .ti-review-item:nth-child(n + 4) { display: none; }
-.revs-emb.is-short .ti-load-more-reviews-container { display: none; }
+   заголовком. Кнопку «завантажити більше» там же й ховаємо: вона
+   вела б углиб блоку, якого на головній немає. */
+.revs-emb.revs-emb.is-short .ti-review-item:nth-child(n + 4) { display: none; }
+.revs-emb.revs-emb.is-short .ti-load-more-reviews-container { display: none; }
