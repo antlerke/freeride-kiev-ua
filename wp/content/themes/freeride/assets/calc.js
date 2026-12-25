@@ -76,12 +76,17 @@
     var baseLines = [];
     var addLines = [];
     var baseSum = 0, addSum = 0;
+    /* Те саме, що в рядках вище, але числами й з адресою позиції:
+       акція може діяти лише на частину курсів чи занять, і тоді
+       віднімати її від загальної суми не можна. */
+    var parts = [];
     if (!c.custom) {
       baseLines.push({
         label: fmt(txt('pack', 'Пакет %1$s · %2$s'), c.name, hours(courseHours(c))),
         value: money(c.price)
       });
       baseSum = c.price;
+      parts.push({ sum: c.price, course: c.id });
     }
 
     D.extras.forEach(function (x) {
@@ -90,6 +95,7 @@
       mix[x.type] = (mix[x.type] || 0) + h;
       var sum = h * x.rate;
       addSum += sum;
+      parts.push({ sum: sum, extra: x.id });
       addLines.push({ label: x.label + ' · ' + hours(h) + ' × ' + money(x.rate), value: money(sum) });
     });
 
@@ -103,6 +109,9 @@
         if (!st.docs[d.id]) return;
         docs.push(d.id);
         addSum += d.price;
+        /* Документ — не курс і не заняття. Вибіркова акція його не
+           зачіпає; знижка «на все» дістає і його. */
+        parts.push({ sum: d.price, doc: d.id });
         addLines.push({ label: d.label, value: money(d.price) });
       });
 
@@ -119,7 +128,7 @@
       course: c, mix: mix, docs: docs, custom: !!c.custom,
       empty: !!c.custom && total === 0,
       baseLines: baseLines, addLines: addLines,
-      baseSum: baseSum, addSum: addSum, total: total, disc: discount(total),
+      baseSum: baseSum, addSum: addSum, total: total, disc: discount(total, parts),
       compare: compare(c), upsell: upsell(c, total)
     };
   }
@@ -137,16 +146,65 @@
      Знижки за документом тут немає й бути не може: калькулятор не
      бачить посвідчення, а пообіцяти −20% кожному — гірше, ніж не
      обіцяти нічого. Про неї окремий рядок нижче. */
-  function discount(total) {
+  /* Чи дістає акція цю позицію. Курс названо слагом, заняття — кодом;
+     документів вибіркові акції не зачіпають. */
+  function covers(item, part) {
+    if (item.all) return true;
+    if (part.course) return (item.courses || []).indexOf(part.course) >= 0;
+    if (part.extra) return (item.extras || []).indexOf(part.extra) >= 0;
+    return false;
+  }
+
+  /* Знижки, які віднімають усім без перевірки.
+
+     Рахуємо порядково: кожна акція бере свою частину позицій, і від
+     неї вже відсоток. Коли акція «на все», це те саме, що відняти від
+     суми, — але тепер одне правило працює в обох випадках.
+
+     Округлюємо кінцеву суму, а не знижку: округлена знижка дає до
+     сплати число, яке не ділиться, і рядки чека перестають сходитися.
+     47 200 −10% = 42 480 ділиться й так, а от 11 125 дає 10 012,5 —
+     саме заради таких випадків замовник і просив крок 10. Останній
+     рядок забирає залишок округлення, тож сума рядків завжди точно
+     дорівнює різниці між «разом» і «до сплати».
+
+     Знижки за документом тут немає й бути не може: калькулятор не
+     бачить посвідчення, а пообіцяти −20% кожному гірше, ніж не
+     обіцяти нічого. Про неї окремий рядок нижче. */
+  function discount(total, parts) {
     var d = D.discount;
-    if (!d || !d.percent || total <= 0) return null;
+    if (!d || !d.items || !d.items.length || total <= 0) return null;
 
     var step = d.round > 0 ? d.round : 1;
-    var due = Math.round(total * (100 - d.percent) / 100 / step) * step;
-    if (due >= total) return null;
+    var rows = [];
+    var raw = 0;
 
-    return { label: d.label, percent: d.percent, due: due, off: total - due };
+    d.items.forEach(function (item) {
+      var base = 0;
+      parts.forEach(function (p) { if (covers(item, p)) base += p.sum; });
+      if (base <= 0) return;
+      var off = base * item.percent / 100;
+      raw += off;
+      rows.push({ label: item.label, percent: item.percent, off: off });
+    });
+
+    if (!rows.length) return null;
+
+    var due = Math.round((total - raw) / step) * step;
+    if (due >= total || due < 0) return null;
+
+    // Рядки, крім останнього, округлюємо; останній добирає залишок.
+    var left = total - due;
+    for (var i = 0; i < rows.length - 1; i++) {
+      rows[i].off = Math.round(rows[i].off / step) * step;
+      left -= rows[i].off;
+    }
+    rows[rows.length - 1].off = left;
+
+    return { rows: rows, due: due, off: total - due };
   }
+
+
 
   /* Порівняння: ліворуч — обраний курс, добудований щонайменше
      до складу повного; праворуч — повний курс цілком.
@@ -303,13 +361,12 @@
        множення на константу не міняє, що дорожче. */
     var d = r.disc;
     el('#total-sub').hidden = !d;
-    el('#total-cut').hidden = !d;
     el('#total-cap').textContent = d ? (D.discount.due || TOTAL_CAP) : TOTAL_CAP;
-    if (d) {
-      el('#total-sub-val').textContent = money(r.total);
-      el('#total-cut-cap').textContent = d.label + ' −' + d.percent + '%';
-      el('#total-cut-val').textContent = '−' + money(d.off);
-    }
+    el('#total-cuts').innerHTML = d ? d.rows.map(function (row) {
+      return '<div class="total-sub is-cut"><span>' + row.label + ' −' + row.percent +
+        '%</span><b>−' + money(row.off) + '</b></div>';
+    }).join('') : '';
+    if (d) el('#total-sub-val').textContent = money(r.total);
     el('#total').textContent = money(d ? d.due : r.total);
     var split = el('#total-split');
     if (r.empty) {

@@ -111,6 +111,73 @@ function fr_promo_auto( ?int $fid = null ): array {
 const FR_PRICE_ROUND = 10;
 
 /**
+ * Запис у мові-джерелі.
+ *
+ * Акція вказує на український курс, а ціну малює англійська сторінка
+ * з іншим ID. Звіряти напряму не можна — зводимо обидва боки до
+ * однієї мови, і порівняння знову має сенс.
+ */
+function fr_post_base_lang( int $id ): int {
+	if ( ! $id || ! function_exists( 'pll_get_post' ) || ! function_exists( 'pll_default_language' ) ) {
+		return $id;
+	}
+	$def = pll_default_language( 'slug' );
+	if ( ! is_string( $def ) || '' === $def ) {
+		return $id;
+	}
+	return (int) ( pll_get_post( $id, $def ) ?: $id );
+}
+
+/**
+ * Чи поширюється акція на цю позицію.
+ *
+ * `$target` — ID курсу числом або код заняття рядком («small»,
+ * «city»). `null` означає «позиція невідома»: тоді вибіркова знижка
+ * не застосовується. Так безпечніше — краще не відняти там, де було
+ * можна, ніж відняти там, де не можна.
+ */
+function fr_promo_covers( array $promo, $target = null ): bool {
+	if ( 'pick' !== ( $promo['scope'] ?? 'all' ) ) {
+		return true;
+	}
+	if ( null === $target ) {
+		return false;
+	}
+
+	if ( is_int( $target ) ) {
+		$want = fr_post_base_lang( $target );
+		foreach ( (array) ( $promo['scope_courses'] ?: [] ) as $c ) {
+			$id = is_object( $c ) ? (int) $c->ID : (int) $c;
+			if ( $id && fr_post_base_lang( $id ) === $want ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	return in_array( (string) $target, (array) ( $promo['scope_extras'] ?: [] ), true );
+}
+
+/**
+ * Сумарний відсоток автоматичних знижок на цю позицію.
+ *
+ * Відсотки складаються, а не множаться: замовник рахує «−10% і −10%
+ * це −20%», і сайт має рахувати так само, інакше розбіжність
+ * знайдеться на касі.
+ */
+function fr_promo_percent( $target = null, ?int $fid = null ): int {
+	$percent = 0;
+	foreach ( fr_promos( $fid ) as $p ) {
+		$pct = (int) ( $p['percent'] ?? 0 );
+		if ( $pct > 0 && fr_promo_covers( $p, $target ) ) {
+			$percent += $pct;
+		}
+	}
+	// Понад сто відсотків — помилка в полі, а не подарунок.
+	return min( $percent, 100 );
+}
+
+/**
  * Ціна з урахуванням знижки, яку дають усім.
  *
  * Округлюємо кінцеву суму, а не знижку: округлена знижка дає до сплати
@@ -119,15 +186,52 @@ const FR_PRICE_ROUND = 10;
  * Знижка за документом сюди не входить — її не можна перевірити, а
  * показана всім вона стає обіцянкою, якої школа не давала.
  */
-function fr_price_due( int $sum, ?int $fid = null ): int {
-	$auto = fr_promo_auto( $fid );
-	if ( ! $auto || $sum <= 0 ) {
+function fr_price_due( int $sum, $target = null, ?int $fid = null ): int {
+	$pct = fr_promo_percent( $target, $fid );
+	if ( $pct <= 0 || $sum <= 0 ) {
 		return $sum;
 	}
 
-	$due = (int) ( round( $sum * ( 100 - $auto['percent'] ) / 100 / FR_PRICE_ROUND ) * FR_PRICE_ROUND );
+	$due = (int) ( round( $sum * ( 100 - $pct ) / 100 / FR_PRICE_ROUND ) * FR_PRICE_ROUND );
 
 	// Знижка, що робить ціну більшою або нульовою, — помилка в полях.
 	// Краще показати звичайну ціну, ніж дивну.
 	return ( $due > 0 && $due < $sum ) ? $due : $sum;
+}
+
+/**
+ * Перелік того, на що діє вибіркова акція, — людськими назвами.
+ *
+ * Порожньо для акції «на все»: писати «діє на всі курси» там, де це
+ * і так зрозуміло, означає вчити читача не читати дрібний шрифт.
+ */
+function fr_promo_scope_text( array $promo ): string {
+	if ( 'pick' !== ( $promo['scope'] ?? 'all' ) ) {
+		return '';
+	}
+
+	$names = [];
+	foreach ( (array) ( $promo['scope_courses'] ?: [] ) as $c ) {
+		$id = is_object( $c ) ? (int) $c->ID : (int) $c;
+		if ( $id ) {
+			$names[] = get_the_title( $id );
+		}
+	}
+
+	$labels = [];
+	foreach ( (array) get_field( 'extras', 'option' ) as $row ) {
+		if ( ! empty( $row['type'] ) ) {
+			$labels[ (string) $row['type'] ] = (string) ( $row['label'] ?? $row['type'] );
+		}
+	}
+	foreach ( (array) ( $promo['scope_extras'] ?: [] ) as $x ) {
+		$names[] = fr_t( $labels[ (string) $x ] ?? (string) $x );
+	}
+
+	if ( ! $names ) {
+		return '';
+	}
+
+	/* translators: %s — перелік курсів і занять через кому. */
+	return sprintf( __( 'лише: %s', 'freeride-core' ), implode( ', ', $names ) );
 }

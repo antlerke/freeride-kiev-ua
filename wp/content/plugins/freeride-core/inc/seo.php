@@ -28,7 +28,7 @@ function fr_course_hours( int $post_id ): int {
  * сума пакета просто не існує, і показувати треба ставку за годину.
  */
 function fr_course_price( int $post_id ): string {
-	return fr_price_label( fr_price_due( (int) get_field( 'price', $post_id ) ), (bool) get_field( 'hourly', $post_id ) );
+	return fr_price_label( fr_price_due( (int) get_field( 'price', $post_id ), $post_id ), (bool) get_field( 'hourly', $post_id ) );
 }
 
 /**
@@ -41,7 +41,7 @@ function fr_course_price( int $post_id ): string {
  */
 function fr_course_price_full( int $post_id ): string {
 	$sum = (int) get_field( 'price', $post_id );
-	return fr_price_due( $sum ) === $sum
+	return fr_price_due( $sum, $post_id ) === $sum
 		? ''
 		: fr_price_label( $sum, (bool) get_field( 'hourly', $post_id ) );
 }
@@ -69,7 +69,7 @@ add_action( 'wpseo_register_extra_replacements', static function (): void {
 	}
 	wpseo_register_var_replacement( '%%fr_price%%', static function () {
 		$id = get_the_ID();
-		return $id ? fr_seo_money( fr_price_due( (int) get_field( 'price', $id ) ) ) : '';
+		return $id ? fr_seo_money( fr_price_due( (int) get_field( 'price', $id ), $id ) ) : '';
 	}, 'advanced', 'Ціна курсу, грн' );
 
 	wpseo_register_var_replacement( '%%fr_hours%%', static function () {
@@ -95,7 +95,7 @@ add_filter( 'wpseo_schema_graph', static function ( $graph, $context ) {
 	$hours = fr_course_hours( $id );
 	// Пошук має бачити те саме число, що й людина на сторінці:
 	// розбіжність між розміткою й текстом Google вважає помилкою.
-	$price = fr_price_due( (int) get_field( 'price', $id ) );
+	$price = fr_price_due( (int) get_field( 'price', $id ), $id );
 
 	$node = [
 		'@type'       => 'Course',
@@ -349,7 +349,7 @@ function fr_seo_hours_word( int $n ): string {
 function fr_seo_course_desc( int $id ): string {
 	$summary = trim( (string) get_field( 'summary', $id ) );
 	$hours   = fr_course_hours( $id );
-	$price   = fr_price_due( (int) get_field( 'price', $id ) );
+	$price   = fr_price_due( (int) get_field( 'price', $id ), $id );
 
 	$bits = [];
 	if ( '' !== $summary ) {
@@ -463,7 +463,7 @@ add_filter( 'wpseo_twitter_description', static function ( $desc ) {
 function fr_seo_course_title( int $id ): string {
 	$name  = get_the_title( $id );
 	$hours = fr_course_hours( $id );
-	$price = fr_price_due( (int) get_field( 'price', $id ) );
+	$price = fr_price_due( (int) get_field( 'price', $id ), $id );
 	$money = $price ? fr_seo_money( $price ) . ' ' . __( 'грн', 'freeride-core' ) : '';
 
 	if ( 'TRIAL' === (string) get_field( 'code', $id ) ) {

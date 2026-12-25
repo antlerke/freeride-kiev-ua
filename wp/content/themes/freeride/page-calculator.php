@@ -76,9 +76,10 @@ get_header();
         <div class="total-sub" id="total-sub" hidden>
           <span><?php esc_html_e( 'Разом', 'freeride' ); ?></span><b id="total-sub-val"></b>
         </div>
-        <div class="total-sub is-cut" id="total-cut" hidden>
-          <span id="total-cut-cap"></span><b id="total-cut-val"></b>
-        </div>
+        <?php /* Рядків знижки може бути кілька: акція може діяти лише
+                 на частину курсів, і тоді кожна віднімається своїм
+                 рядком — як у звичайному чеку. */ ?>
+        <div class="total-cuts" id="total-cuts"></div>
         <span id="total-cap"><?php esc_html_e( 'Разом', 'freeride' ); ?></span>
         <b id="total"></b>
         <small id="total-split" hidden></small>
@@ -168,7 +169,7 @@ get_header();
 		<?php
 		$trial = get_posts( [ 'post_type' => FR_COURSE, 'name' => 'probnyj', 'numberposts' => 1 ] );
 		if ( $trial ) :
-			$price = fr_price_due( (int) get_field( 'price', $trial[0]->ID ) );
+			$price = fr_price_due( (int) get_field( 'price', $trial[0]->ID ), (int) $trial[0]->ID );
 			?>
 			<a class="btn btn-go btn-xl" href="<?php echo esc_url( get_permalink( $trial[0] ) ); ?>">
 				<?php echo fr_icon( 'i-cal', 21 ); ?>

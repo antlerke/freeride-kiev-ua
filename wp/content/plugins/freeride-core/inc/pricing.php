@@ -117,9 +117,36 @@ function fr_pricing_payload( string $lang = '' ): array {
 	}
 	$auto = function_exists( 'fr_promo_auto' ) ? fr_promo_auto( $fp_id ) : [];
 
+	// Курси в прайсі названі слагом, і слаг у кожної мови свій. Акція
+	// вказує на запис — переводимо його в ту мову, якою віддаємо прайс.
+	$slug_for = static function ( $c ) use ( $lang ): string {
+		$id = is_object( $c ) ? (int) $c->ID : (int) $c;
+		if ( ! $id ) {
+			return '';
+		}
+		if ( $lang && function_exists( 'pll_get_post' ) ) {
+			$id = (int) ( pll_get_post( $id, $lang ) ?: $id );
+		}
+		$post = get_post( $id );
+		return $post ? (string) $post->post_name : '';
+	};
+
+	$items  = [];
 	$manual = [];
 	foreach ( function_exists( 'fr_promos' ) ? fr_promos( $fp_id ) : [] as $p ) {
 		if ( (int) ( $p['percent'] ?? 0 ) > 0 ) {
+			$pick    = 'pick' === ( $p['scope'] ?? 'all' );
+			$items[] = [
+				'percent' => (int) $p['percent'],
+				'label'   => (string) $p['title'],
+				'all'     => ! $pick,
+				'courses' => $pick
+					? array_values( array_filter( array_map( $slug_for, (array) ( $p['scope_courses'] ?: [] ) ) ) )
+					: [],
+				'extras'  => $pick
+					? array_values( array_map( 'strval', (array) ( $p['scope_extras'] ?: [] ) ) )
+					: [],
+			];
 			continue;
 		}
 		$manual[] = [
@@ -145,11 +172,14 @@ function fr_pricing_payload( string $lang = '' ): array {
 		],
 		// Крок округлення. Віддаємо в даних, щоб JS не тримав у собі
 		// умову замовника; саме число — у FR_PRICE_ROUND.
-		'discount'    => $auto ? [
-			'percent' => (int) $auto['percent'],
-			'label'   => implode( ' + ', $auto['titles'] ),
-			'round'   => FR_PRICE_ROUND,
-			'due'     => __( 'До сплати', 'freeride-core' ),
+		//
+		// Акції йдуть переліком, а не одним відсотком: кожна може
+		// діяти лише на частину позицій, і калькулятор віднімає їх
+		// порядково, а не від загальної суми.
+		'discount'    => $items ? [
+			'round' => FR_PRICE_ROUND,
+			'due'   => __( 'До сплати', 'freeride-core' ),
+			'items' => $items,
 		] : null,
 		// Знижки, яких калькулятор не віднімає, бо їх дають за
 		// документом. Промовчати про них не можна: військовий інакше

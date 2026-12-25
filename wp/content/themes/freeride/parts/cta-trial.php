@@ -13,7 +13,7 @@ $trial = get_posts( [ 'post_type' => FR_COURSE, 'name' => 'probnyj', 'numberpost
 if ( ! $trial ) {
 	return;
 }
-$price = fr_price_due( (int) get_field( 'price', $trial[0]->ID ) );
+$price = fr_price_due( (int) get_field( 'price', $trial[0]->ID ), (int) $trial[0]->ID );
 $class = 'btn btn-go ' . ( $args['size'] ?? 'btn-xl' ) . ' ' . ( $args['class'] ?? '' );
 ?>
 <a class="<?php echo esc_attr( trim( $class ) ); ?>" href="<?php echo esc_url( get_permalink( $trial[0] ) ); ?>">

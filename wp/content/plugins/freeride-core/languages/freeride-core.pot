@@ -95,6 +95,11 @@ msgstr ""
 msgid "До сплати"
 msgstr ""
 
+#. translators: %s — перелік курсів і занять через кому.
+#: inc/promos.php
+msgid "лише: %s"
+msgstr ""
+
 #: inc/pricing.php:115
 #: inc/seo.php:203
 #: inc/seo.php:300

@@ -44,7 +44,7 @@ while ( have_posts() ) :
 					<div class="gifts">
 						<?php foreach ( $gifts as $g ) :
 							$cid   = (int) ( $g['course'] ?? 0 );
-							$price = $cid ? fr_price_due( (int) get_field( 'price', $cid ) ) : 0;
+							$price = $cid ? fr_price_due( (int) get_field( 'price', $cid ), $cid ) : 0;
 							$href  = $cid ? get_permalink( $cid ) : '';
 							?>
 							<div class="gift">

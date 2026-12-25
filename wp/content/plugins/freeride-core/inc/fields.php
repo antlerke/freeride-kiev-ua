@@ -415,3 +415,5 @@ function fr_lesson_type_choices( array $field ): array {
 }
 add_filter( 'acf/load_field/key=field_fr_mix_type', 'fr_lesson_type_choices' );
 add_filter( 'acf/load_field/key=field_fr_x_type', 'fr_lesson_type_choices' );
+// Вибір занять, на які діє акція, — із того самого прайсу.
+add_filter( 'acf/load_field/key=field_fr_fp_pr_sc_x', 'fr_lesson_type_choices' );

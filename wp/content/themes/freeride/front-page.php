@@ -85,7 +85,13 @@ if ( $promos ) :
 						<?php if ( $pt = (string) ( $p['text'] ?? '' ) ) : ?>
 							<span class="promo-d"><?php echo esc_html( $pt ); ?></span>
 						<?php endif; ?>
-						<em class="promo-u"><?php echo esc_html( fr_promo_until( (string) ( $p['until'] ?? '' ) ) ); ?></em>
+						<?php
+						// Акція може діяти не на все — тоді мовчати про це
+						// означає пообіцяти більше, ніж дають.
+						$scope = function_exists( 'fr_promo_scope_text' ) ? fr_promo_scope_text( $p ) : '';
+						$until = fr_promo_until( (string) ( $p['until'] ?? '' ) );
+						?>
+						<em class="promo-u"><?php echo esc_html( trim( $scope . ( $scope && $until ? ' · ' : '' ) . $until ) ); ?></em>
 					</div>
 				<?php endforeach; ?>
 			</div>

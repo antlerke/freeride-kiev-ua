@@ -129,7 +129,7 @@ while ( have_posts() ) :
 					/* translators: %s — перелік категорій, наприклад «А та А1». */
 					echo $doctxt ? ' · ' . esc_html( sprintf( __( 'документи %s включені', 'freeride' ), $doctxt ) ) : ''; ?>
 				</p>
-				<?php get_template_part( 'parts/promo-plate', null, [ 'class' => 'is-box' ] ); ?>
+				<?php get_template_part( 'parts/promo-plate', null, [ 'class' => 'is-box', 'target' => (int) $cid ] ); ?>
 				<a class="btn btn-go" href="<?php echo $bookable ? '#booking' : '#final'; ?>">
 					<?php echo fr_icon( 'i-cal', 19 ); ?><?php echo esc_html( $bookable ? __( 'Вибрати час', 'freeride' ) : __( 'Записатися на курс', 'freeride' ) ); ?>
 				</a>
@@ -280,7 +280,7 @@ while ( have_posts() ) :
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Вартість', 'freeride' ); ?></th>
 							<?php foreach ( $all as $c ) : ?>
-								<td class="sum<?php echo $c->ID === $cid ? ' now' : ''; ?>"><?php echo esc_html( number_format_i18n( fr_price_due( (int) get_field( 'price', $c->ID ) ) ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></td>
+								<td class="sum<?php echo $c->ID === $cid ? ' now' : ''; ?>"><?php echo esc_html( number_format_i18n( fr_price_due( (int) get_field( 'price', $c->ID ), (int) $c->ID ) ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></td>
 							<?php endforeach; ?>
 						</tr>
 					</tbody>

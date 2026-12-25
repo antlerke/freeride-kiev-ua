@@ -179,8 +179,12 @@
 .total-sub span { font-family: inherit; font-style: normal; font-weight: 600; font-size: 15px; letter-spacing: 0; }
 .total-sub b { font-family: inherit; font-style: normal; font-weight: 700; font-size: 15px; letter-spacing: 0; }
 .total-sub.is-cut, .total-sub.is-cut b { color: var(--accent-ink); }
-/* Риска відділяє зняте від того, що лишилося заплатити */
-.total-sub.is-cut { padding-bottom: 11px; border-bottom: 1px solid rgba(30,31,28,.13); }
+/* Риска відділяє зняте від того, що лишилося заплатити. Вона на
+   контейнері, а не на рядку: рядків буває кілька, і кожен зі своєю
+   рискою перетворив би чек на таблицю. :not(:empty) — щоб без знижки
+   не лишалося висячої лінії. */
+.total-cuts { width: 100%; display: grid; gap: 4px; }
+.total-cuts:not(:empty) { padding-bottom: 11px; border-bottom: 1px solid rgba(30,31,28,.13); }
 
 /* Знижки, яких калькулятор не рахує */
 .promo-more { margin: 11px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }

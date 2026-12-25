@@ -11,13 +11,30 @@
  * знала, звідки вона, — або навпаки, не дізналася б, що їй належить
  * ще одна.
  *
+ * Аргумент `target` звужує перелік до тих акцій, що справді діють на
+ * цю позицію: ID курсу числом або код заняття рядком. Без нього
+ * показуємо всі — так потрібно над каталогом, де курсів багато.
+ *
  * Аргумент `class` дозволяє підсунути місцеві відступи, не плодячи
  * варіантів самої плашки.
  */
 
 declare( strict_types = 1 );
 
-$fr_pl = function_exists( 'fr_promos' ) ? fr_promos() : [];
+if ( ! function_exists( 'fr_promos' ) ) {
+	return;
+}
+
+$fr_target = $args['target'] ?? null;
+$fr_pl     = fr_promos();
+
+if ( null !== $fr_target ) {
+	$fr_pl = array_values( array_filter(
+		$fr_pl,
+		static fn( $p ) => fr_promo_covers( $p, $fr_target )
+	) );
+}
+
 if ( ! $fr_pl ) {
 	return;
 }
@@ -36,8 +53,18 @@ if ( ! $fr_pl ) {
 				<?php if ( $fr_t = trim( (string) ( $fr_p['text'] ?? '' ) ) ) : ?>
 					&mdash; <?php echo esc_html( $fr_t ); ?>
 				<?php endif; ?>
-				<?php if ( $fr_until ) : ?>
-					<em>(<?php echo esc_html( $fr_until ); ?>)</em>
+				<?php
+				/* Умови — однією дужкою, а не кількома поспіль.
+				   Коли позиція відома, перелік не потрібен: людина вже
+				   дивиться на те, на що знижка діє. Над каталогом —
+				   навпаки, без переліку акція виглядала б загальною. */
+				$fr_notes = array_filter( [
+					null === $fr_target ? fr_promo_scope_text( $fr_p ) : '',
+					$fr_until,
+				] );
+				if ( $fr_notes ) :
+					?>
+					<em>(<?php echo esc_html( implode( ' · ', $fr_notes ) ); ?>)</em>
 				<?php endif; ?>
 			</span>
 		</p>

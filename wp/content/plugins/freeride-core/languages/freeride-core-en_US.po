@@ -81,6 +81,11 @@ msgstr "The booking could not be saved. Please give us a call."
 msgid "До сплати"
 msgstr "To pay"
 
+#. translators: %s — перелік курсів і занять через кому.
+#: inc/promos.php
+msgid "лише: %s"
+msgstr "only: %s"
+
 #: inc/pricing.php:115
 #: inc/seo.php:203
 #: inc/seo.php:300
