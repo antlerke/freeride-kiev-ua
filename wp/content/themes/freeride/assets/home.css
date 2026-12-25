@@ -48,6 +48,50 @@
 .perk span { font-size: 15px; color: var(--ink-2); }
 .perk svg { flex: none; }
 
+/* ── Акції ─────────────────────────────────────────────────── */
+/* Світло-зелена смуга між перевагами й цінами. Картки всередині білі:
+   на суцільному зеленому цифри губилися б, а так кожна знижка —
+   окремий предмет, який можна порахувати очима.
+
+   Відсоток набрано тим самим Montserrat 800 italic, що й оцінка в
+   відгуках і назви курсів, — у цієї теми великі числа виглядають так.
+   Колір --accent-ink, а не --accent: яскраво-зелений на білому дає
+   2,2:1 і читається як декор, а не як текст. */
+.promos { background: var(--accent-soft); border-radius: var(--r-card); padding: 30px 32px 32px; }
+.promos-h { margin: 0 0 20px; }
+/* auto-fit, а не фіксовані дві колонки: акцій може стати три, і тоді
+   сітка перебудується сама, без правки стилів. */
+.promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.promo {
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--ground); border-radius: 18px; padding: 20px 22px;
+}
+.promo-top { display: flex; align-items: center; gap: 12px; }
+.promo-ic { color: var(--accent-mid); flex: none; }
+.promo-val {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-style: italic;
+  font-size: 34px; line-height: 1; letter-spacing: -0.01em; color: var(--accent-ink);
+}
+.promo-t { font-size: 17px; line-height: 1.3; }
+/* Опис тягнеться, щоб рядок про строк стояв на одній лінії в усіх
+   картках, якої б довжини не були умови. */
+.promo-d { font-size: 15px; line-height: 1.45; color: var(--ink-2); flex-grow: 1; }
+.promo-u {
+  font-style: normal; font-weight: 600; font-size: 13.5px; color: var(--ink-2);
+  border-top: 1px solid var(--line); padding-top: 11px; margin-top: 3px;
+}
+.promo-note {
+  display: flex; gap: 11px; align-items: flex-start;
+  margin: 18px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2);
+}
+.promo-note svg { flex: none; color: var(--accent-mid); margin-top: 2px; }
+
+@media (max-width: 620px) {
+  .promos { padding: 24px 20px 26px; }
+  .promo { padding: 18px 18px; }
+  .promo-val { font-size: 30px; }
+}
+
 /* ── Рівні навчання ────────────────────────────────────────── */
 .levels { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
 /* Спеціальних програм три, і в сітці на чотири колонки четверта

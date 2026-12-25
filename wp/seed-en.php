@@ -660,6 +660,24 @@ update_field( 'perks', [
 	[ 'icon' => 'i-layers', 'title' => 'Systematic training', 'text' => 'to a clear method' ],
 	[ 'icon' => 'i-people', 'title' => 'Experienced',         'text' => 'hands-on instructors' ],
 ], $fp );
+
+// Акції. Строки й відсотки не перекладаються — беремо дати з
+// української версії, щоб вони не розійшлися: редактор правитиме
+// знижку в одному місці, а обидві мови мають гаснути одночасно.
+update_field( 'promos_title', 'Deals and discounts', $fp );
+$uk_promos = (array) ( get_field( 'promos', $fp_uk ) ?: [] );
+$en_promos = [
+	[ 'title' => 'Winter discount',   'text' => 'On all courses and lessons.' ],
+	[ 'title' => 'For service members','text' => 'On presenting a combat veteran certificate.' ],
+];
+foreach ( $uk_promos as $i => $row ) {
+	if ( isset( $en_promos[ $i ] ) ) {
+		$uk_promos[ $i ]['title'] = $en_promos[ $i ]['title'];
+		$uk_promos[ $i ]['text']  = $en_promos[ $i ]['text'];
+	}
+}
+update_field( 'field_fr_fp_prs', $uk_promos, $fp );
+update_field( 'promos_note', 'The discounts stack: service members get −20% on any course or lesson for as long as the winter offer runs.', $fp );
 update_field( 'rider_lede', 'Your progress in training', $fp );
 update_field( 'rider_points', array_map(
 	static fn( $t ) => [ 'text' => $t ],

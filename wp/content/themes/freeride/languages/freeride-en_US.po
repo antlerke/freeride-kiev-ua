@@ -581,6 +581,19 @@ msgstr "In the press"
 msgid "Рейтинг на Google"
 msgstr "Google rating"
 
+#: front-page.php inc/template-tags.php
+msgid "Акції та знижки"
+msgstr "Deals and discounts"
+
+#: front-page.php inc/template-tags.php
+msgid "безстроково"
+msgstr "ongoing"
+
+#. translators: %s — дата, до якої діє знижка.
+#: front-page.php inc/template-tags.php
+msgid "діє до %s"
+msgstr "valid until %s"
+
 #: page-reviews.php
 msgid "Усі відгуки в Google"
 msgstr "All reviews on Google"

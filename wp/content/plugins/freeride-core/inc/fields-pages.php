@@ -125,6 +125,30 @@ add_action( 'acf/init', static function (): void {
 				],
 			],
 
+			[ 'key' => 'field_fr_fp_tabpr', 'label' => 'Акції', 'type' => 'tab' ],
+			[ 'key' => 'field_fr_fp_prt', 'name' => 'promos_title', 'label' => 'Заголовок', 'type' => 'text', 'default_value' => 'Акції та знижки' ],
+			[
+				'key' => 'field_fr_fp_prs', 'name' => 'promos', 'label' => 'Акції',
+				'type' => 'repeater', 'layout' => 'row', 'button_label' => 'Додати акцію',
+				'instructions' => 'Блок на головній стоїть перед цінами. Прострочені акції зникають самі — досить заповнити дату. Жодної чинної акції — блоку немає.',
+				'sub_fields' => [
+					[ 'key' => 'field_fr_fp_pr_i', 'name' => 'icon',  'label' => 'Іконка', 'type' => 'select', 'choices' => fr_icon_choices(), 'wrapper' => [ 'width' => 20 ] ],
+					[ 'key' => 'field_fr_fp_pr_v', 'name' => 'value', 'label' => 'Розмір', 'type' => 'text', 'required' => 1, 'placeholder' => '−10%', 'wrapper' => [ 'width' => 20 ], 'instructions' => 'Великим зеленим.' ],
+					[ 'key' => 'field_fr_fp_pr_t', 'name' => 'title', 'label' => 'Назва', 'type' => 'text', 'required' => 1, 'wrapper' => [ 'width' => 30 ] ],
+					[
+						'key' => 'field_fr_fp_pr_u', 'name' => 'until', 'label' => 'Діє до', 'type' => 'date_picker',
+						'display_format' => 'd.m.Y', 'return_format' => 'Ymd', 'first_day' => 1, 'wrapper' => [ 'width' => 30 ],
+						'instructions' => 'Останній день, коли знижка працює. Порожньо — безстроково.',
+					],
+					[ 'key' => 'field_fr_fp_pr_s', 'name' => 'text', 'label' => 'Умова', 'type' => 'text', 'instructions' => 'Одним рядком: на що діє або що пред’явити.' ],
+				],
+			],
+			[
+				'key' => 'field_fr_fp_prn', 'name' => 'promos_note', 'label' => 'Примітка під акціями',
+				'type' => 'textarea', 'rows' => 2, 'new_lines' => '',
+				'instructions' => 'Показується, лише коли чинних акцій більше однієї — тут доречно пояснити, чи вони сумуються. Дат краще не писати: вони вже є в картках і там оновлюються самі.',
+			],
+
 			[ 'key' => 'field_fr_fp_tab3', 'label' => 'Rider Card', 'type' => 'tab' ],
 			[ 'key' => 'field_fr_fp_rlede', 'name' => 'rider_lede', 'label' => 'Підзаголовок', 'type' => 'text', 'default_value' => 'Твій прогрес у навчанні' ],
 			[

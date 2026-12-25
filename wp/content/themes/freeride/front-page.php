@@ -62,6 +62,44 @@ $fid = (int) get_option( 'page_on_front' );
 <?php endif; ?>
 
 <?php
+// Акції стоять перед цінами, а не після: знижку треба побачити до
+// того, як прочитаєш суму, інакше блок перетворюється на втіху
+// заднім числом. Прострочене відсіює fr_promos().
+$promos = fr_promos( $fid );
+if ( $promos ) :
+	$pr_note = trim( (string) get_field( 'promos_note', $fid ) );
+	?>
+	<section class="wrap" id="promos" style="padding: 40px 24px 0">
+		<div class="promos" data-rev="up">
+			<h2 class="promos-h"><span class="slash"><i></i><i></i></span><?php echo esc_html( (string) ( get_field( 'promos_title', $fid ) ?: __( 'Акції та знижки', 'freeride' ) ) ); ?></h2>
+			<div class="promo-grid">
+				<?php foreach ( $promos as $p ) : ?>
+					<div class="promo">
+						<div class="promo-top">
+							<?php echo fr_icon( (string) ( $p['icon'] ?: 'i-piggy' ), 26, 'promo-ic' ); ?>
+							<b class="promo-val"><?php echo esc_html( (string) $p['value'] ); ?></b>
+						</div>
+						<b class="promo-t"><?php echo esc_html( (string) $p['title'] ); ?></b>
+						<?php if ( $pt = (string) ( $p['text'] ?? '' ) ) : ?>
+							<span class="promo-d"><?php echo esc_html( $pt ); ?></span>
+						<?php endif; ?>
+						<em class="promo-u"><?php echo esc_html( fr_promo_until( (string) ( $p['until'] ?? '' ) ) ); ?></em>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<?php
+			// Примітка пояснює, як акції поєднуються між собою. Коли
+			// чинна лишилася одна, поєднувати нема з чим — і рядок
+			// зникає разом із простроченою акцією, сам.
+			if ( $pr_note && count( $promos ) > 1 ) :
+				?>
+				<p class="promo-note"><?php echo fr_icon( 'i-check', 19 ); ?><span><?php echo esc_html( $pr_note ); ?></span></p>
+			<?php endif; ?>
+		</div>
+	</section>
+<?php endif; ?>
+
+<?php
 // Сходинка навчання й окремі програми — це різні речі, тож і блоки
 // різні. Ділить їх поле «місце на головній», а не прапорець
 // калькулятора: ADVANCED CONTROL у калькуляторі не потрібен (годин

@@ -738,6 +738,19 @@ msgstr ""
 msgid "Рейтинг на Google"
 msgstr ""
 
+#: front-page.php inc/template-tags.php
+msgid "Акції та знижки"
+msgstr ""
+
+#: front-page.php inc/template-tags.php
+msgid "безстроково"
+msgstr ""
+
+#. translators: %s — дата, до якої діє знижка.
+#: front-page.php inc/template-tags.php
+msgid "діє до %s"
+msgstr ""
+
 #: page-reviews.php
 msgid "Усі відгуки в Google"
 msgstr ""
