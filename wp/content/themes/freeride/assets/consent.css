@@ -41,16 +41,3 @@
 
 /* Кнопка в підвалі, якою рішення міняють пізніше. */
 .cc-reopen { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; }
-
-/* ── Заглушка на місці чужого віджета ───────────────────────────── */
-
-.emb-ask {
-  display: grid; justify-items: center; gap: 12px; text-align: center;
-  padding: 36px 24px;
-  background: var(--accent-soft);
-  border: 1px dashed var(--go-edge);
-  border-radius: var(--r-card);
-}
-.emb-ask svg { color: var(--accent-mid); }
-.emb-ask p { margin: 0; max-width: 46ch; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-.emb.is-on { display: block; }

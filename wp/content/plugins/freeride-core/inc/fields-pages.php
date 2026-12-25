@@ -138,11 +138,6 @@ add_action( 'acf/init', static function (): void {
 			[ 'key' => 'field_fr_fp_tab4', 'label' => 'Відгуки', 'type' => 'tab' ],
 			[ 'key' => 'field_fr_fp_rvt', 'name' => 'reviews_title', 'label' => 'Заголовок', 'type' => 'text', 'default_value' => 'Що про нас кажуть', 'wrapper' => [ 'width' => 60 ] ],
 			[ 'key' => 'field_fr_fp_rvl', 'name' => 'reviews_link',  'label' => 'Посилання «Усі відгуки»', 'type' => 'url', 'wrapper' => [ 'width' => 40 ] ],
-			[
-				'key' => 'field_fr_fp_elf', 'name' => 'elfsight_app', 'label' => 'Віджет відгуків Elfsight',
-				'type' => 'text', 'placeholder' => '9c03a9f3-917b-4eb9-b3de-d1683f0083ac',
-				'instructions' => 'Номер віджета з Elfsight — те, що в коді встановлення стоїть після <code>elfsight-app-</code>. На головній має бути окремий, скорочений віджет, а не той самий, що на сторінці відгуків: вони рахують покази нарізно. Порожньо — блоку немає.',
-			],
 
 			[ 'key' => 'field_fr_fp_tab5', 'label' => 'Заклик унизу', 'type' => 'tab' ],
 			[ 'key' => 'field_fr_fp_ftxt', 'name' => 'final_text',  'label' => 'Текст', 'type' => 'textarea', 'rows' => 2, 'new_lines' => '' ],
@@ -353,11 +348,6 @@ add_action( 'acf/init', static function (): void {
 			[ 'key' => 'field_fr_rp_gurl', 'name' => 'google_url',   'label' => 'Посилання на профіль', 'type' => 'url' ],
 			[ 'key' => 'field_fr_rp_grate','name' => 'google_rating','label' => 'Оцінка в Google', 'type' => 'text', 'wrapper' => [ 'width' => 30 ] ],
 			[ 'key' => 'field_fr_rp_gcnt', 'name' => 'google_count', 'label' => 'Скільки відгуків', 'type' => 'text', 'wrapper' => [ 'width' => 70 ] ],
-			[
-				'key' => 'field_fr_rp_elf', 'name' => 'elfsight_app', 'label' => 'Віджет відгуків Elfsight',
-				'type' => 'text', 'placeholder' => 'e84b5858-0070-47d8-8109-2be7280e8422',
-				'instructions' => 'Номер віджета з Elfsight (у коді встановлення — те, що після <code>elfsight-app-</code>). Показує відгуки з Google і Facebook просто на цій сторінці. Порожньо — блоку немає.',
-			],
 			[ 'key' => 'field_fr_rp_tab3', 'label' => 'Про нас пишуть', 'type' => 'tab' ],
 			[
 				'key' => 'field_fr_rp_press', 'name' => 'press', 'label' => 'Згадки в медіа',

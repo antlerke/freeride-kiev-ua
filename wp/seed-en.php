@@ -631,7 +631,7 @@ if ( class_exists( 'PLL_MO' ) ) {
 
 // ── Тексти сторінок ─────────────────────────────────────────────────
 // Поля, назви яких повторюються в кількох групях (`steps`, `stats`,
-// `final_text`, `form_intro`, `elfsight_app`), пишемо за ключем:
+// `final_text`, `form_intro`), пишемо за ключем:
 // update_field() за назвою сам вибирає групу й може влучити не в ту.
 //
 // Зображення не перекладаються — беремо ті самі, що українською.
@@ -671,8 +671,6 @@ update_field( 'rider_text', '', $fp );
 update_field( 'rider_url',  '#rider', $fp );
 update_field( 'reviews_title', 'What people say about us', $fp );
 update_field( 'reviews_link',  get_permalink( $en_pages['otzyvy'] ), $fp );
-// Той самий віджет Elfsight: відгуки в ньому справжні й ті самі.
-update_field( 'field_fr_fp_elf', (string) get_field( 'field_fr_fp_elf', $fp_uk, false ), $fp );
 update_field( 'field_fr_fp_ftxt', 'Book a trial lesson and feel what it is like to ride with confidence.', $fp );
 $copy_img( [ 'field_fr_fp_fimg' ], $fp_uk, $fp );
 
@@ -864,8 +862,8 @@ $copy_img( [ 'proof_image' ], $pk_uk, $pk );
 
 // Відгуки ────────────────────────────────────────────────────────────
 // Самі відгуки не перекладаємо: їх пишуть справжні люди, і машинний
-// переклад чужої прямої мови — це вже не їхні слова. Віджет Elfsight
-// показує те саме, що українською.
+// переклад чужої прямої мови — це вже не їхні слова. Віджет
+// Trustindex показує те саме, що українською.
 $rv_uk = get_page_by_path( 'otzyvy' )->ID;
 $rv    = $en_pages['otzyvy'];
 update_field( 'field_fr_rp_stats', [

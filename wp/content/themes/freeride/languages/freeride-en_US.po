@@ -1135,14 +1135,6 @@ msgstr "No connection. Please try again."
 msgid "Налаштування кукі"
 msgstr "Cookie settings"
 
-#: inc/template-tags.php:377
-msgid "Відгуки живуть у Google, а показує їх сторонній сервіс Elfsight. Щоб завантажити їх, потрібна ваша згода."
-msgstr "The reviews live on Google and are displayed by Elfsight, a third-party service. Loading them needs your consent."
-
-#: inc/template-tags.php:378
-msgid "Показати відгуки"
-msgstr "Show the reviews"
-
 #: parts/consent.php:26
 msgid "Згода на сторонні сервіси"
 msgstr "Consent for third-party services"

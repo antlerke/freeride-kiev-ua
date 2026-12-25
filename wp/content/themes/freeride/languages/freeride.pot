@@ -271,14 +271,6 @@ msgstr ""
 msgid "Немає звʼязку. Спробуйте ще раз."
 msgstr ""
 
-#: inc/template-tags.php:377
-msgid "Відгуки живуть у Google, а показує їх сторонній сервіс Elfsight. Щоб завантажити їх, потрібна ваша згода."
-msgstr ""
-
-#: inc/template-tags.php:378
-msgid "Показати відгуки"
-msgstr ""
-
 #: index.php:15
 msgid "Нічого не знайдено."
 msgstr ""
