@@ -69,10 +69,21 @@ get_header();
         <div id="cost-add"></div>
       </div>
       <div class="total">
-        <span><?php esc_html_e( 'Разом', 'freeride' ); ?></span>
+        <?php /* Чек, а не одна цифра: коли діє знижка, видно і повну
+                 суму, і скільки з неї зняли. Ціни в рядках вище
+                 лишаються повними — такими ж, як на сторінках курсів,
+                 щоб людина не шукала, чому числа різні. */ ?>
+        <div class="total-sub" id="total-sub" hidden>
+          <span><?php esc_html_e( 'Разом', 'freeride' ); ?></span><b id="total-sub-val"></b>
+        </div>
+        <div class="total-sub is-cut" id="total-cut" hidden>
+          <span id="total-cut-cap"></span><b id="total-cut-val"></b>
+        </div>
+        <span id="total-cap"><?php esc_html_e( 'Разом', 'freeride' ); ?></span>
         <b id="total"></b>
         <small id="total-split" hidden></small>
       </div>
+      <p class="promo-more" id="promo-more" hidden></p>
       <p class="upsell" id="upsell" hidden></p>
 
       <div class="vs" id="vs" hidden>

@@ -109,6 +109,26 @@ function fr_pricing_payload( string $lang = '' ): array {
 	}
 	$target    = $target_id ? get_post( $target_id ) : null;
 
+	// Знижка, яку рахують автоматично. Мовна копія головної своя:
+	// назва акції має прийти тією ж мовою, що й решта прайсу.
+	$fp_id = (int) get_option( 'page_on_front' );
+	if ( $fp_id && $lang && function_exists( 'pll_get_post' ) ) {
+		$fp_id = (int) ( pll_get_post( $fp_id, $lang ) ?: $fp_id );
+	}
+	$auto = function_exists( 'fr_promo_auto' ) ? fr_promo_auto( $fp_id ) : [];
+
+	$manual = [];
+	foreach ( function_exists( 'fr_promos' ) ? fr_promos( $fp_id ) : [] as $p ) {
+		if ( (int) ( $p['percent'] ?? 0 ) > 0 ) {
+			continue;
+		}
+		$manual[] = [
+			'title' => (string) $p['title'],
+			'value' => (string) $p['value'],
+			'text'  => (string) ( $p['text'] ?? '' ),
+		];
+	}
+
 	$payload = [
 		'_'           => 'Згенеровано FreeRide Core з даних адмінки. Редагувати тут нічого не треба.',
 		'version'     => (string) get_option( 'fr_pricing_version', '1' ),
@@ -123,6 +143,19 @@ function fr_pricing_payload( string $lang = '' ): array {
 			'enabled' => (bool) get_field( 'compare_enabled', 'option' ) && $target instanceof WP_Post,
 			'target'  => $target instanceof WP_Post ? $target->post_name : '',
 		],
+		// Крок округлення знижки. Лежить у даних, а не в JS: це умова
+		// замовника, а не властивість калькулятора, і міняється вона
+		// без правки скриптів.
+		'discount'    => $auto ? [
+			'percent' => (int) $auto['percent'],
+			'label'   => implode( ' + ', $auto['titles'] ),
+			'round'   => 10,
+			'due'     => __( 'До сплати', 'freeride-core' ),
+		] : null,
+		// Знижки, яких калькулятор не віднімає, бо їх дають за
+		// документом. Промовчати про них не можна: військовий інакше
+		// вирішить, що −10% — це все, на що він може розраховувати.
+		'promosManual' => $manual,
 		'custom'      => [
 			'enabled' => (bool) get_field( 'custom_enabled', 'option' ),
 			'id'      => 'custom',
@@ -134,7 +167,25 @@ function fr_pricing_payload( string $lang = '' ): array {
 		],
 	];
 
-	set_transient( $cache, $payload, DAY_IN_SECONDS );
+	// Кеш не має пережити саму акцію: інакше наступного дня після її
+	// кінця калькулятор ще добу віднімав би знижку, якої вже немає.
+	// Доба — стеля, а не строк.
+	$ttl = DAY_IN_SECONDS;
+	if ( ! empty( $auto['until'] ) ) {
+		$end = DateTimeImmutable::createFromFormat(
+			'Ymd H:i:s',
+			$auto['until'] . ' 23:59:59',
+			wp_timezone()
+		);
+		if ( $end ) {
+			$left = $end->getTimestamp() - time();
+			if ( $left > 0 && $left < $ttl ) {
+				$ttl = $left;
+			}
+		}
+	}
+
+	set_transient( $cache, $payload, $ttl );
 	return $payload;
 }
 
@@ -152,6 +203,24 @@ add_action( 'save_post_' . FR_COURSE, 'fr_flush_pricing' );
 add_action( 'deleted_post', 'fr_flush_pricing' );
 add_action( 'acf/save_post', static function ( $id ): void {
 	if ( 'options' === $id || get_post_type( $id ) === FR_COURSE ) {
+		fr_flush_pricing();
+		return;
+	}
+
+	// Акції лежать на головній, а знижка входить у прайс. Без цього
+	// змінений в адмінці відсоток добу не доходив би до калькулятора.
+	// Мовних копій головної стільки ж, скільки мов.
+	$front = (int) get_option( 'page_on_front' );
+	if ( ! $front ) {
+		return;
+	}
+	$fronts = [ $front ];
+	if ( function_exists( 'pll_languages_list' ) && function_exists( 'pll_get_post' ) ) {
+		foreach ( (array) pll_languages_list( [ 'fields' => 'slug' ] ) as $l ) {
+			$fronts[] = (int) pll_get_post( $front, $l );
+		}
+	}
+	if ( in_array( (int) $id, $fronts, true ) ) {
 		fr_flush_pricing();
 	}
 }, 20 );

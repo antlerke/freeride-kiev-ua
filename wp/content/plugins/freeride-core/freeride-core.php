@@ -33,6 +33,7 @@ require_once FR_DIR . 'inc/fields-pages.php';
 require_once FR_DIR . 'inc/leads.php';
 require_once FR_DIR . 'inc/mates.php';
 require_once FR_DIR . 'inc/reviews.php';
+require_once FR_DIR . 'inc/promos.php';
 require_once FR_DIR . 'inc/pricing.php';
 require_once FR_DIR . 'inc/appointer.php';
 require_once FR_DIR . 'inc/notify.php';

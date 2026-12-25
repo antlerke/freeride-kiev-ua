@@ -91,6 +91,10 @@ msgstr ""
 msgid "Курс"
 msgstr ""
 
+#: inc/pricing.php
+msgid "До сплати"
+msgstr ""
+
 #: inc/pricing.php:115
 #: inc/seo.php:203
 #: inc/seo.php:300

@@ -140,7 +140,12 @@ add_action( 'acf/init', static function (): void {
 						'display_format' => 'd.m.Y', 'return_format' => 'Ymd', 'first_day' => 1, 'wrapper' => [ 'width' => 30 ],
 						'instructions' => 'Останній день, коли знижка працює. Порожньо — безстроково.',
 					],
-					[ 'key' => 'field_fr_fp_pr_s', 'name' => 'text', 'label' => 'Умова', 'type' => 'text', 'instructions' => 'Одним рядком: на що діє або що пред’явити.' ],
+					[ 'key' => 'field_fr_fp_pr_s', 'name' => 'text', 'label' => 'Умова', 'type' => 'text', 'wrapper' => [ 'width' => 70 ], 'instructions' => 'Одним рядком: на що діє або що пред’явити.' ],
+					[
+						'key' => 'field_fr_fp_pr_p', 'name' => 'percent', 'label' => 'Відсоток', 'type' => 'number',
+						'min' => 0, 'max' => 100, 'step' => 1, 'append' => '%', 'wrapper' => [ 'width' => 30 ],
+						'instructions' => 'Заповнюйте, лише якщо знижку дають усім без перевірки: калькулятор тоді рахує ціни одразу з нею. Знижка за документом має лишатися порожньою — інакше калькулятор пообіцяє її кожному.',
+					],
 				],
 			],
 			[

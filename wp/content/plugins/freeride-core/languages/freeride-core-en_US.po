@@ -77,6 +77,10 @@ msgstr "That instructor is not available at that hour. Pick another time or anot
 msgid "Не вдалося зберегти запис. Зателефонуйте нам, будь ласка."
 msgstr "The booking could not be saved. Please give us a call."
 
+#: inc/pricing.php
+msgid "До сплати"
+msgstr "To pay"
+
 #: inc/pricing.php:115
 #: inc/seo.php:203
 #: inc/seo.php:300

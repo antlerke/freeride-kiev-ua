@@ -11,6 +11,10 @@
   var D = null;                 // дані
   var CUSTOM = null;            // псевдокурс «лише окремі заняття», якщо дозволений
   var state = { course: null, extras: {}, docs: {} };
+  /* Підпис підсумку міняється на «До сплати», коли діє знижка, тож
+     початковий треба запамʼятати — інакше після зняття знижки нічим
+     його повернути. Беремо з розмітки: там він уже перекладений. */
+  var TOTAL_CAP = (document.getElementById('total-cap') || {}).textContent || '';
 
   /* Варіанти кроку 1 — пакети плюс, за наявності, збірка без пакета.
      CUSTOM навмисне має форму курсу (price 0, порожні mix і docs),
@@ -95,9 +99,33 @@
       course: c, mix: mix, docs: docs, custom: !!c.custom,
       empty: !!c.custom && total === 0,
       baseLines: baseLines, addLines: addLines,
-      baseSum: baseSum, addSum: addSum, total: total,
+      baseSum: baseSum, addSum: addSum, total: total, disc: discount(total),
       compare: compare(c), upsell: upsell(c, total)
     };
+  }
+
+  /* Знижка, яку віднімають усім без перевірки.
+
+     Рахуємо кінцеву суму й округлюємо її, а не саму знижку: округлити
+     знижку означає отримати в чеку число, яке не дає рівної суми до
+     сплати. Тут навпаки — до сплати завжди кругле, а знижка виходить
+     різницею, тож рядки чека сходяться точно.
+
+     47 200 −10% = 42 480 ділиться й так, а от 11 125 (SCOOTER A1) дає
+     10 012,5 — саме заради таких випадків замовник і просив крок 10.
+
+     Знижки за документом тут немає й бути не може: калькулятор не
+     бачить посвідчення, а пообіцяти −20% кожному — гірше, ніж не
+     обіцяти нічого. Про неї окремий рядок нижче. */
+  function discount(total) {
+    var d = D.discount;
+    if (!d || !d.percent || total <= 0) return null;
+
+    var step = d.round > 0 ? d.round : 1;
+    var due = Math.round(total * (100 - d.percent) / 100 / step) * step;
+    if (due >= total) return null;
+
+    return { label: d.label, percent: d.percent, due: due, off: total - due };
   }
 
   /* Порівняння: ліворуч — обраний курс, добудований щонайменше
@@ -250,7 +278,19 @@
     addCap.textContent = isC ? 'Обрані заняття' : 'Додано вручну';
     addCap.classList.toggle('is-add', !isC);
 
-    el('#total').textContent = money(r.total);
+    /* Порівняння пакетів і підказка про перебір рахуються з повних
+       цін — і лишаються правильними: знижка однакова для всіх, а
+       множення на константу не міняє, що дорожче. */
+    var d = r.disc;
+    el('#total-sub').hidden = !d;
+    el('#total-cut').hidden = !d;
+    el('#total-cap').textContent = d ? (D.discount.due || TOTAL_CAP) : TOTAL_CAP;
+    if (d) {
+      el('#total-sub-val').textContent = money(r.total);
+      el('#total-cut-cap').textContent = d.label + ' −' + d.percent + '%';
+      el('#total-cut-val').textContent = '−' + money(d.off);
+    }
+    el('#total').textContent = money(d ? d.due : r.total);
     var split = el('#total-split');
     if (r.empty) {
       split.hidden = false;
@@ -369,6 +409,16 @@
           price: 0, mix: {}, docs: [], custom: true
         };
       }
+      /* Знижки, яких калькулятор не рахує. Одного разу: від вибраного
+         курсу вони не залежать, а перемальовувати нерухоме — зайве. */
+      var more = document.getElementById('promo-more');
+      if (more && D.promosManual && D.promosManual.length) {
+        more.innerHTML = D.promosManual.map(function (p) {
+          return '<b>' + p.title + ' ' + p.value + '</b> — ' + p.text;
+        }).join('<br>');
+        more.hidden = false;
+      }
+
       state.course = (D.compare && D.compare.target) || D.courses[D.courses.length - 1].id;
       renderInputs();
       bind();

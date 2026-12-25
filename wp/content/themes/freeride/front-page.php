@@ -65,7 +65,9 @@ $fid = (int) get_option( 'page_on_front' );
 // Акції стоять перед цінами, а не після: знижку треба побачити до
 // того, як прочитаєш суму, інакше блок перетворюється на втіху
 // заднім числом. Прострочене відсіює fr_promos().
-$promos = fr_promos( $fid );
+// Акції читає плагін: там же описані й самі поля. Без нього
+// сторінка має жити далі, а не падати.
+$promos = function_exists( 'fr_promos' ) ? fr_promos( $fid ) : [];
 if ( $promos ) :
 	$pr_note = trim( (string) get_field( 'promos_note', $fid ) );
 	?>
