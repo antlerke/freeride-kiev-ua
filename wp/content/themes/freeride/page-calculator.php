@@ -168,7 +168,7 @@ get_header();
 		<?php
 		$trial = get_posts( [ 'post_type' => FR_COURSE, 'name' => 'probnyj', 'numberposts' => 1 ] );
 		if ( $trial ) :
-			$price = (int) get_field( 'price', $trial[0]->ID );
+			$price = fr_price_due( (int) get_field( 'price', $trial[0]->ID ) );
 			?>
 			<a class="btn btn-go btn-xl" href="<?php echo esc_url( get_permalink( $trial[0] ) ); ?>">
 				<?php echo fr_icon( 'i-cal', 21 ); ?>

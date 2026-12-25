@@ -28,12 +28,32 @@ function fr_course_hours( int $post_id ): int {
  * сума пакета просто не існує, і показувати треба ставку за годину.
  */
 function fr_course_price( int $post_id ): string {
-	$sum = number_format_i18n( (int) get_field( 'price', $post_id ) );
-	return get_field( 'hourly', $post_id )
+	return fr_price_label( fr_price_due( (int) get_field( 'price', $post_id ) ), (bool) get_field( 'hourly', $post_id ) );
+}
+
+/**
+ * Ціна до знижки — щоб показати її перекресленою поруч.
+ *
+ * Порожній рядок означає «знижки немає»: виклик зверху так і
+ * перевіряє, без окремого прапорця. Формат той самий, що й у
+ * зниженої: два по-різному оформлені числа поруч читалися б як
+ * різні речі, а не як «було — стало».
+ */
+function fr_course_price_full( int $post_id ): string {
+	$sum = (int) get_field( 'price', $post_id );
+	return fr_price_due( $sum ) === $sum
+		? ''
+		: fr_price_label( $sum, (bool) get_field( 'hourly', $post_id ) );
+}
+
+/** Сума словами: пакетна чи погодинна. */
+function fr_price_label( int $sum, bool $hourly ): string {
+	$n = number_format_i18n( $sum );
+	return $hourly
 		/* translators: %s — сума, наприклад «1 500». */
-		? sprintf( __( 'від %s грн/год', 'freeride' ), $sum )
+		? sprintf( __( 'від %s грн/год', 'freeride' ), $n )
 		/* translators: %s — сума, наприклад «13 500». */
-		: sprintf( __( '%s грн', 'freeride' ), $sum );
+		: sprintf( __( '%s грн', 'freeride' ), $n );
 }
 
 /**
@@ -49,7 +69,7 @@ add_action( 'wpseo_register_extra_replacements', static function (): void {
 	}
 	wpseo_register_var_replacement( '%%fr_price%%', static function () {
 		$id = get_the_ID();
-		return $id ? fr_seo_money( (int) get_field( 'price', $id ) ) : '';
+		return $id ? fr_seo_money( fr_price_due( (int) get_field( 'price', $id ) ) ) : '';
 	}, 'advanced', 'Ціна курсу, грн' );
 
 	wpseo_register_var_replacement( '%%fr_hours%%', static function () {
@@ -73,7 +93,9 @@ add_filter( 'wpseo_schema_graph', static function ( $graph, $context ) {
 	}
 	$id    = get_the_ID();
 	$hours = fr_course_hours( $id );
-	$price = (int) get_field( 'price', $id );
+	// Пошук має бачити те саме число, що й людина на сторінці:
+	// розбіжність між розміткою й текстом Google вважає помилкою.
+	$price = fr_price_due( (int) get_field( 'price', $id ) );
 
 	$node = [
 		'@type'       => 'Course',
@@ -98,14 +120,26 @@ add_filter( 'wpseo_schema_graph', static function ( $graph, $context ) {
 	}
 
 	if ( $price > 0 ) {
-		$node['offers'] = [ [
+		$offer = [
 			'@type'         => 'Offer',
 			'price'         => (string) $price,
 			'priceCurrency' => 'UAH',
 			'category'      => 'Paid',
 			'availability'  => 'https://schema.org/InStock',
 			'url'           => get_permalink( $id ),
-		] ];
+		];
+
+		// Поки діє знижка, кажемо пошуку, доки ціна дійсна: інакше він
+		// триматиме її в індексі й після кінця акції.
+		$auto = function_exists( 'fr_promo_auto' ) ? fr_promo_auto() : [];
+		if ( ! empty( $auto['until'] ) ) {
+			$end = DateTimeImmutable::createFromFormat( 'Ymd', $auto['until'], wp_timezone() );
+			if ( $end ) {
+				$offer['priceValidUntil'] = $end->format( 'Y-m-d' );
+			}
+		}
+
+		$node['offers'] = [ $offer ];
 	}
 
 	$graph[] = $node;
@@ -315,7 +349,7 @@ function fr_seo_hours_word( int $n ): string {
 function fr_seo_course_desc( int $id ): string {
 	$summary = trim( (string) get_field( 'summary', $id ) );
 	$hours   = fr_course_hours( $id );
-	$price   = (int) get_field( 'price', $id );
+	$price   = fr_price_due( (int) get_field( 'price', $id ) );
 
 	$bits = [];
 	if ( '' !== $summary ) {
@@ -429,7 +463,7 @@ add_filter( 'wpseo_twitter_description', static function ( $desc ) {
 function fr_seo_course_title( int $id ): string {
 	$name  = get_the_title( $id );
 	$hours = fr_course_hours( $id );
-	$price = (int) get_field( 'price', $id );
+	$price = fr_price_due( (int) get_field( 'price', $id ) );
 	$money = $price ? fr_seo_money( $price ) . ' ' . __( 'грн', 'freeride-core' ) : '';
 
 	if ( 'TRIAL' === (string) get_field( 'code', $id ) ) {

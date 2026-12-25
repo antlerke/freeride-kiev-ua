@@ -175,6 +175,7 @@ add_action( 'wp_enqueue_scripts', static function (): void {
 		if ( function_exists( 'fr_lang' ) && fr_lang() ) {
 			$price_url = add_query_arg( 'lang', fr_lang(), $price_url );
 		}
+		wp_localize_script( 'fr-calc', 'FR_CALC_I18N', fr_calc_i18n() );
 		wp_add_inline_script(
 			'fr-calc',
 			'window.FR_PRICING_URL=' . wp_json_encode( $price_url ) . ';',

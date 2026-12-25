@@ -110,6 +110,12 @@ while ( have_posts() ) :
 			<?php endif; ?>
 
 			<aside class="pricebox" data-rev="right">
+				<?php /* Стара ціна лише тоді, коли вона справді інша:
+				         перекреслене число без знижки спантеличує. */
+				$was = fr_course_price_full( $cid );
+				if ( $was ) : ?>
+					<div class="was"><?php echo esc_html( $was ); ?></div>
+				<?php endif; ?>
 				<div class="sum"><?php echo esc_html( fr_course_price( $cid ) ); ?></div>
 				<p class="sum-note">
 					<?php
@@ -123,6 +129,7 @@ while ( have_posts() ) :
 					/* translators: %s — перелік категорій, наприклад «А та А1». */
 					echo $doctxt ? ' · ' . esc_html( sprintf( __( 'документи %s включені', 'freeride' ), $doctxt ) ) : ''; ?>
 				</p>
+				<?php get_template_part( 'parts/promo-plate', null, [ 'class' => 'is-box' ] ); ?>
 				<a class="btn btn-go" href="<?php echo $bookable ? '#booking' : '#final'; ?>">
 					<?php echo fr_icon( 'i-cal', 19 ); ?><?php echo esc_html( $bookable ? __( 'Вибрати час', 'freeride' ) : __( 'Записатися на курс', 'freeride' ) ); ?>
 				</a>
@@ -273,7 +280,7 @@ while ( have_posts() ) :
 						<tr>
 							<th scope="row"><?php esc_html_e( 'Вартість', 'freeride' ); ?></th>
 							<?php foreach ( $all as $c ) : ?>
-								<td class="sum<?php echo $c->ID === $cid ? ' now' : ''; ?>"><?php echo esc_html( number_format_i18n( (int) get_field( 'price', $c->ID ) ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></td>
+								<td class="sum<?php echo $c->ID === $cid ? ' now' : ''; ?>"><?php echo esc_html( number_format_i18n( fr_price_due( (int) get_field( 'price', $c->ID ) ) ) ); ?> <?php esc_html_e( 'грн', 'freeride' ); ?></td>
 							<?php endforeach; ?>
 						</tr>
 					</tbody>

@@ -30,6 +30,13 @@ function fr_promos( ?int $fid = null ): array {
 		return [];
 	}
 
+	// Ціни питають про знижку на кожній картці, а на архіві курсів їх
+	// десяток. Поля однакові весь запит — читаємо раз.
+	static $memo = [];
+	if ( isset( $memo[ $fid ] ) ) {
+		return $memo[ $fid ];
+	}
+
 	$today = (int) current_time( 'Ymd' );
 	$live  = [];
 
@@ -41,6 +48,7 @@ function fr_promos( ?int $fid = null ): array {
 		$live[] = $p;
 	}
 
+	$memo[ $fid ] = $live;
 	return $live;
 }
 
@@ -60,6 +68,12 @@ function fr_promos( ?int $fid = null ): array {
  * перевіряє, без окремого прапорця.
  */
 function fr_promo_auto( ?int $fid = null ): array {
+	static $memo = [];
+	$key = (string) ( $fid ?: 'front' );
+	if ( isset( $memo[ $key ] ) ) {
+		return $memo[ $key ];
+	}
+
 	$percent = 0;
 	$titles  = [];
 	$until   = '';
@@ -80,12 +94,40 @@ function fr_promo_auto( ?int $fid = null ): array {
 		}
 	}
 
-	if ( $percent <= 0 ) {
-		return [];
+	// Понад сто відсотків — помилка в полі, а не подарунок.
+	$memo[ $key ] = $percent > 0
+		? [ 'percent' => min( $percent, 100 ), 'titles' => $titles, 'until' => $until ]
+		: [];
+
+	return $memo[ $key ];
+}
+
+/**
+ * Крок, до якого округлюють знижену ціну.
+ *
+ * Умова замовника, а не властивість коду, тож лежить окремо: її читає
+ * і сайт, і прайс для калькулятора, і міняється вона в одному місці.
+ */
+const FR_PRICE_ROUND = 10;
+
+/**
+ * Ціна з урахуванням знижки, яку дають усім.
+ *
+ * Округлюємо кінцеву суму, а не знижку: округлена знижка дає до сплати
+ * число, яке не ділиться, і в чеку рядки перестають сходитися.
+ *
+ * Знижка за документом сюди не входить — її не можна перевірити, а
+ * показана всім вона стає обіцянкою, якої школа не давала.
+ */
+function fr_price_due( int $sum, ?int $fid = null ): int {
+	$auto = fr_promo_auto( $fid );
+	if ( ! $auto || $sum <= 0 ) {
+		return $sum;
 	}
 
-	// Понад сто відсотків — помилка в полі, а не подарунок.
-	$percent = min( $percent, 100 );
+	$due = (int) ( round( $sum * ( 100 - $auto['percent'] ) / 100 / FR_PRICE_ROUND ) * FR_PRICE_ROUND );
 
-	return [ 'percent' => $percent, 'titles' => $titles, 'until' => $until ];
+	// Знижка, що робить ціну більшою або нульовою, — помилка в полях.
+	// Краще показати звичайну ціну, ніж дивну.
+	return ( $due > 0 && $due < $sum ) ? $due : $sum;
 }

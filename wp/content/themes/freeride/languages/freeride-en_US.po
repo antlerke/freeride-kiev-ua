@@ -594,6 +594,74 @@ msgstr "ongoing"
 msgid "діє до %s"
 msgstr "valid until %s"
 
+#: inc/template-tags.php
+msgid "Пакет %1$s · %2$s"
+msgstr "Package %1$s · %2$s"
+
+#: inc/template-tags.php
+msgid "Документи %s"
+msgstr "Documents %s"
+
+#: inc/template-tags.php
+msgid "включено"
+msgstr "included"
+
+#: inc/template-tags.php
+msgid "Менше: %s"
+msgstr "Less: %s"
+
+#: inc/template-tags.php
+msgid "Більше: %s"
+msgstr "More: %s"
+
+#: inc/template-tags.php
+msgid "Розподіл годин у курсах:"
+msgstr "Hours in each course:"
+
+#: inc/template-tags.php
+msgid "Оберіть заняття"
+msgstr "Choose lessons"
+
+#: inc/template-tags.php
+msgid "з них складається програма"
+msgstr "they make up the programme"
+
+#: inc/template-tags.php
+msgid "Обрані заняття"
+msgstr "Chosen lessons"
+
+#: inc/template-tags.php
+msgid "Оберіть години в кроці 2 — вартість зʼявиться тут."
+msgstr "Choose hours in step 2 — the cost will appear here."
+
+#: inc/template-tags.php
+msgid "пакет %1$s  +  додано вручну %2$s"
+msgstr "package %1$s  +  added manually %2$s"
+
+#: inc/template-tags.php
+msgid "Ваша збірка вже дорожча за повний курс <b>%1$s</b> (%2$s) на %3$s."
+msgstr "Your set already costs more than the full <b>%1$s</b> course (%2$s) — by %3$s."
+
+#: inc/template-tags.php
+msgid "треба докупити: %s"
+msgstr "still to buy: %s"
+
+#: inc/template-tags.php
+msgid "докуповувати нічого"
+msgstr "nothing more to buy"
+
+#: inc/template-tags.php
+msgid "Окремими заняттями вийде дешевше на %s"
+msgstr "Separate lessons come out cheaper by %s"
+
+#: inc/template-tags.php
+msgid "У курсі %s — вже включено"
+msgstr "Already included in %s"
+
+#: inc/template-tags.php
+msgid "Не вдалося завантажити прайс (%s). Ціни — на сторінці курсів."
+msgstr "Could not load the price list (%s). Prices are on the courses page."
+
 #: page-reviews.php
 msgid "Усі відгуки в Google"
 msgstr "All reviews on Google"

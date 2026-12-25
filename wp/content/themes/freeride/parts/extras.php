@@ -42,7 +42,7 @@ $fr_book = function_exists( 'fr_booking_url' ) ? fr_booking_url() : home_url( '/
 			<a class="xtra-i" href="<?php echo esc_url( add_query_arg( 'course', $fr_e['slug'], $fr_book ) ); ?>">
 				<?php /* «грн/год» уже є в перекладі — не плодимо ще один рядок на те саме. */ ?>
 				<span class="pill pill-go"><?php
-					echo esc_html( number_format_i18n( (int) $fr_e['rate'] ) );
+					echo esc_html( number_format_i18n( fr_price_due( (int) $fr_e['rate'] ) ) );
 				?>&nbsp;<?php esc_html_e( 'грн/год', 'freeride' ); ?></span>
 				<?php echo fr_icon( (string) $fr_e['icon'], 28 ); ?>
 				<b><?php echo esc_html( (string) $fr_e['label'] ); ?></b>

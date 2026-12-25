@@ -47,6 +47,12 @@ $docs  = (array) ( get_field( 'docs', $cid ) ?: [] );
 
 		<div class="prog-foot">
 			<div class="prog-price">
+				<?php /* `<s>` у цій картці — підпис дрібним, а не
+				         перекреслення: для старої ціни потрібен свій клас. */
+				$was = fr_course_price_full( $cid );
+				if ( $was ) : ?>
+					<span class="was"><?php echo esc_html( $was ); ?></span>
+				<?php endif; ?>
 				<?php echo esc_html( fr_course_price( $cid ) ); ?>
 				<?php if ( $docs ) : ?>
 					<s><?php esc_html_e( 'разом із документами', 'freeride' ); ?><?php echo count( $docs ) > 1 ? esc_html__( ' А та А1', 'freeride' ) : ''; ?></s>

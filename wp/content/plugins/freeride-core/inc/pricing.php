@@ -143,13 +143,12 @@ function fr_pricing_payload( string $lang = '' ): array {
 			'enabled' => (bool) get_field( 'compare_enabled', 'option' ) && $target instanceof WP_Post,
 			'target'  => $target instanceof WP_Post ? $target->post_name : '',
 		],
-		// Крок округлення знижки. Лежить у даних, а не в JS: це умова
-		// замовника, а не властивість калькулятора, і міняється вона
-		// без правки скриптів.
+		// Крок округлення. Віддаємо в даних, щоб JS не тримав у собі
+		// умову замовника; саме число — у FR_PRICE_ROUND.
 		'discount'    => $auto ? [
 			'percent' => (int) $auto['percent'],
 			'label'   => implode( ' + ', $auto['titles'] ),
-			'round'   => 10,
+			'round'   => FR_PRICE_ROUND,
 			'due'     => __( 'До сплати', 'freeride-core' ),
 		] : null,
 		// Знижки, яких калькулятор не віднімає, бо їх дають за

@@ -27,6 +27,12 @@ $intro = fr_t( (string) get_field( 'archive_intro', 'option' ) );
 	</div>
 </section>
 
+<?php /* Акції над каталогом, а не в кожній картці: у списку з
+         десяти курсів та сама плашка десять разів — шум. */ ?>
+<section class="wrap" style="padding: 0 24px">
+	<?php get_template_part( 'parts/promo-plate', null, [ 'class' => 'is-wide' ] ); ?>
+</section>
+
 <section class="wrap" id="levels" style="padding: 0 24px 48px">
 	<?php if ( have_posts() ) : ?>
 		<div class="progs" data-rev-group="up">

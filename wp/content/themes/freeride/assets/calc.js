@@ -7,7 +7,22 @@
   var root = document.getElementById('calc');
   if (!root) return;
 
-  var nf = new Intl.NumberFormat('uk-UA');
+  /* Словник від PHP. Запасні значення лишаються нижче по коду: без
+     словника калькулятор має говорити хоч якось, а не порожнечею. */
+  var T = window.FR_CALC_I18N || {};
+  function txt(key, fallback) {
+    return typeof T[key] === 'string' && T[key] !== '' ? T[key] : fallback;
+  }
+  /* Підстановка %s / %1$s. Нумерація потрібна тому, що інші мови
+     ставлять ті самі слова в іншому порядку. */
+  function fmt(tpl) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return tpl.replace(/%(\d+\$)?s/g, function (m, n) {
+      return String(n ? args[parseInt(n, 10) - 1] : args.shift());
+    });
+  }
+
+  var nf = new Intl.NumberFormat(txt('locale', 'uk-UA'));
   var D = null;                 // дані
   var CUSTOM = null;            // псевдокурс «лише окремі заняття», якщо дозволений
   var state = { course: null, extras: {}, docs: {} };
@@ -62,7 +77,10 @@
     var addLines = [];
     var baseSum = 0, addSum = 0;
     if (!c.custom) {
-      baseLines.push({ label: 'Пакет ' + c.name + ' · ' + hours(courseHours(c)), value: money(c.price) });
+      baseLines.push({
+        label: fmt(txt('pack', 'Пакет %1$s · %2$s'), c.name, hours(courseHours(c))),
+        value: money(c.price)
+      });
       baseSum = c.price;
     }
 
@@ -89,8 +107,10 @@
       });
 
       baseLines.push({
-        label: 'Документи ' + c.docs.map(function (id) { return D.docLabels[id] || id; }).join(' та '),
-        value: 'включено', ok: true
+        label: fmt(txt('docs', 'Документи %s'), c.docs.map(function (id) {
+          return D.docLabels[id] || id;
+        }).join(txt('docsAnd', ' та '))),
+        value: txt('included', 'включено'), ok: true
       });
     }
 
@@ -225,9 +245,9 @@
         '<span class="xrow-ic">' + svg(t ? t.icon : 'i-moto', 24) + '</span>' +
         '<span class="xrow-txt"><b>' + x.label + '</b><span>' + money(x.rate) + '/' + D.unit + '</span></span>' +
         '<span class="stepper">' +
-          '<button type="button" data-extra="' + x.id + '" data-d="-1" aria-label="Менше: ' + x.label + '">−</button>' +
+          '<button type="button" data-extra="' + x.id + '" data-d="-1" aria-label="' + fmt(txt('less', 'Менше: %s'), x.label) + '">−</button>' +
           '<output id="out-' + x.id + '">' + hours(0) + '</output>' +
-          '<button type="button" data-extra="' + x.id + '" data-d="1" aria-label="Більше: ' + x.label + '">+</button>' +
+          '<button type="button" data-extra="' + x.id + '" data-d="1" aria-label="' + fmt(txt('more', 'Більше: %s'), x.label) + '">+</button>' +
         '</span></div>';
     }).join('');
 
@@ -239,7 +259,7 @@
         '<span class="doc-note" hidden></span></span></label>';
     }).join('');
 
-    el('#mix-hint').innerHTML = '<b>Розподіл годин у курсах:</b><br>' + D.courses.map(function (c) {
+    el('#mix-hint').innerHTML = '<b>' + txt('mixHint', 'Розподіл годин у курсах:') + '</b><br>' + D.courses.map(function (c) {
       var parts = D.lessonTypes.filter(function (t) { return c.mix[t.id]; }).map(function (t) {
         return hours(c.mix[t.id]) + ' (' + t.label.toLowerCase() + ')';
       });
@@ -254,8 +274,8 @@
     el('#sum-badge').textContent = isC ? (r.course.badge || r.course.name) : r.course.name;
     el('#step-docs').hidden = isC;
     /* Без пакета ці заняття нічим не «додаткові» — вони і є вся програма */
-    el('#step2-head').textContent = isC ? 'Оберіть заняття' : 'Додайте додаткові заняття';
-    el('#step2-note').textContent = isC ? 'з них складається програма' : 'за потреби';
+    el('#step2-head').textContent = isC ? txt('pickLessons', 'Оберіть заняття') : txt('addLessons', 'Додайте додаткові заняття');
+    el('#step2-note').textContent = isC ? txt('pickNote', 'з них складається програма') : txt('addNote', 'за потреби');
 
     el('#mix').innerHTML = D.lessonTypes.filter(function (t) { return r.mix[t.id]; }).map(function (t) {
       return '<div class="mix-row"><span>' + svg(t.icon, 22) + t.label + '</span><b>' + hours(r.mix[t.id]) + '</b></div>';
@@ -275,7 +295,7 @@
     el('#cost-add').innerHTML = rows(r.addLines, isC ? '' : 'is-add');
     el('#cost-add-wrap').hidden = r.addLines.length === 0;
     var addCap = el('#cost-add-cap');
-    addCap.textContent = isC ? 'Обрані заняття' : 'Додано вручну';
+    addCap.textContent = isC ? txt('chosenCap', 'Обрані заняття') : txt('manualCap', 'Додано вручну');
     addCap.classList.toggle('is-add', !isC);
 
     /* Порівняння пакетів і підказка про перебір рахуються з повних
@@ -294,12 +314,14 @@
     var split = el('#total-split');
     if (r.empty) {
       split.hidden = false;
-      split.textContent = 'Оберіть години в кроці 2 — вартість зʼявиться тут.';
+      split.textContent = txt('emptyHint', 'Оберіть години в кроці 2 — вартість зʼявиться тут.');
     } else if (isC) {
       split.hidden = true;
     } else {
       split.hidden = r.addSum === 0;
-      if (r.addSum) split.textContent = 'пакет ' + money(r.baseSum) + '  +  додано вручну ' + money(r.addSum);
+      if (r.addSum) {
+        split.textContent = fmt(txt('split', 'пакет %1$s  +  додано вручну %2$s'), money(r.baseSum), money(r.addSum));
+      }
     }
 
     /* Кнопка «записатися» на порожню програму нікуди не веде */
@@ -308,8 +330,8 @@
     cta.setAttribute('aria-disabled', r.empty ? 'true' : 'false');
     if (r.empty) cta.setAttribute('tabindex', '-1'); else cta.removeAttribute('tabindex');
     el('#cta-label').textContent = isC
-      ? (r.course.cta || 'Записатися на заняття')
-      : 'Записатися на курс';
+      ? (r.course.cta || txt('bookLesson', 'Записатися на заняття'))
+      : txt('bookCourse', 'Записатися на курс');
 
     /* Несемо обрану програму у форму запису. Для власної збірки курсу
        немає — тоді просто сторінка запису, там людина обере сама. */
@@ -323,8 +345,10 @@
     var up = el('#upsell');
     up.hidden = !r.upsell;
     if (r.upsell) {
-      up.innerHTML = 'Ваша збірка вже дорожча за повний курс <b>' + r.upsell.target.name +
-        '</b> (' + money(r.upsell.target.price) + ') на ' + money(r.upsell.diff) + '.';
+      up.innerHTML = fmt(
+        txt('upsell', 'Ваша збірка вже дорожча за повний курс <b>%1$s</b> (%2$s) на %3$s.'),
+        r.upsell.target.name, money(r.upsell.target.price), money(r.upsell.diff)
+      );
     }
 
     var box = el('#vs');
@@ -333,8 +357,8 @@
       box.hidden = false;
       el('#vs-a-name').textContent = cp.base.name;
       el('#vs-a-note').textContent = cp.added.length
-        ? 'треба докупити: ' + cp.added.join(', ')
-        : 'докуповувати нічого';
+        ? fmt(txt('needBuy', 'треба докупити: %s'), cp.added.join(', '))
+        : txt('needNothing', 'докуповувати нічого');
       el('#vs-a-sum').textContent = money(cp.altTotal);
       el('#vs-b-name').textContent = cp.target.name;
       el('#vs-b-sum').textContent = money(cp.target.price);
@@ -344,8 +368,8 @@
       save.hidden = cp.save <= 0;
       eq.hidden = cp.save > 0;
       if (cp.save > 0) el('#save-sum').textContent = money(cp.save);
-      else if (cp.save === 0) eq.textContent = 'Різниці у вартості немає';
-      else eq.textContent = 'Окремими заняттями вийде дешевше на ' + money(-cp.save);
+      else if (cp.save === 0) eq.textContent = txt('noDiff', 'Різниці у вартості немає');
+      else eq.textContent = fmt(txt('cheaperApart', 'Окремими заняттями вийде дешевше на %s'), money(-cp.save));
     }
 
     /* А1 всередині обраного курсу — чекбокс вимикаємо, а не ігноруємо мовчки */
@@ -358,7 +382,7 @@
       row.classList.toggle('is-off', inCourse);
       var note = row.querySelector('.doc-note');
       note.hidden = !inCourse;
-      note.textContent = 'У курсі ' + r.course.name + ' — вже включено';
+      note.textContent = fmt(txt('inCourse', 'У курсі %s — вже включено'), r.course.name);
     });
 
     D.extras.forEach(function (x) {
@@ -430,7 +454,7 @@
       var box = el('#calc-error');
       if (box) {
         box.hidden = false;
-        box.textContent = 'Не вдалося завантажити прайс (' + err.message + '). Ціни — на сторінці курсів.';
+        box.textContent = fmt(txt('loadFailed', 'Не вдалося завантажити прайс (%s). Ціни — на сторінці курсів.'), err.message);
       }
     });
 })();

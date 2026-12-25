@@ -751,6 +751,74 @@ msgstr ""
 msgid "діє до %s"
 msgstr ""
 
+#: inc/template-tags.php
+msgid "Пакет %1$s · %2$s"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Документи %s"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "включено"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Менше: %s"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Більше: %s"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Розподіл годин у курсах:"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Оберіть заняття"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "з них складається програма"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Обрані заняття"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Оберіть години в кроці 2 — вартість зʼявиться тут."
+msgstr ""
+
+#: inc/template-tags.php
+msgid "пакет %1$s  +  додано вручну %2$s"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Ваша збірка вже дорожча за повний курс <b>%1$s</b> (%2$s) на %3$s."
+msgstr ""
+
+#: inc/template-tags.php
+msgid "треба докупити: %s"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "докуповувати нічого"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Окремими заняттями вийде дешевше на %s"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "У курсі %s — вже включено"
+msgstr ""
+
+#: inc/template-tags.php
+msgid "Не вдалося завантажити прайс (%s). Ціни — на сторінці курсів."
+msgstr ""
+
 #: page-reviews.php
 msgid "Усі відгуки в Google"
 msgstr ""

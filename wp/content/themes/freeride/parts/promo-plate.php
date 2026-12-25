@@ -1,0 +1,45 @@
+<?php
+/**
+ * Плашка з чинними акціями.
+ *
+ * Той самий перелік, що й на головній, але вузьким рядком: тут вона
+ * стоїть поруч із ціною й має пояснити, чому число саме таке, а не
+ * продати знижку вдруге.
+ *
+ * Показує всі чинні акції, і ті, що вже враховані в ціні, і ті, що
+ * дають за документом. Інакше людина бачила б знижену ціну й не
+ * знала, звідки вона, — або навпаки, не дізналася б, що їй належить
+ * ще одна.
+ *
+ * Аргумент `class` дозволяє підсунути місцеві відступи, не плодячи
+ * варіантів самої плашки.
+ */
+
+declare( strict_types = 1 );
+
+$fr_pl = function_exists( 'fr_promos' ) ? fr_promos() : [];
+if ( ! $fr_pl ) {
+	return;
+}
+?>
+<div class="promo-plate <?php echo esc_attr( (string) ( $args['class'] ?? '' ) ); ?>">
+	<?php foreach ( $fr_pl as $fr_p ) :
+		$fr_until = fr_promo_until( (string) ( $fr_p['until'] ?? '' ) );
+		?>
+		<p>
+			<?php echo fr_icon( (string) ( $fr_p['icon'] ?: 'i-piggy' ), 18 ); ?>
+			<span>
+				<b><?php echo esc_html( trim( $fr_p['value'] . ' ' . $fr_p['title'] ) ); ?></b>
+				<?php /* Тире перед умовою і дужки навколо строку — щоб
+				         рядок читався незалежно від того, якою крапкою
+				         закінчив речення редактор і якою мовою пише. */ ?>
+				<?php if ( $fr_t = trim( (string) ( $fr_p['text'] ?? '' ) ) ) : ?>
+					&mdash; <?php echo esc_html( $fr_t ); ?>
+				<?php endif; ?>
+				<?php if ( $fr_until ) : ?>
+					<em>(<?php echo esc_html( $fr_until ); ?>)</em>
+				<?php endif; ?>
+			</span>
+		</p>
+	<?php endforeach; ?>
+</div>

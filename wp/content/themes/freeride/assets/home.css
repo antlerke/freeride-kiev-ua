@@ -92,6 +92,38 @@
   .promo-val { font-size: 30px; }
 }
 
+/* ── Плашка з акціями ──────────────────────────────────────── */
+/* Вузький варіант блока вище: стоїть поруч із ціною на сторінці курсу
+   й над каталогом. Її робота — пояснити, звідки взялося число, а не
+   продати знижку вдруге, тому ні великих цифр, ні зеленої заливки
+   на всю ширину. */
+.promo-plate { display: grid; gap: 8px; }
+.promo-plate p {
+  display: flex; gap: 9px; align-items: flex-start; margin: 0;
+  font-size: 13.5px; line-height: 1.45; color: var(--ink-2);
+}
+.promo-plate svg { flex: none; color: var(--accent-mid); margin-top: 1px; }
+.promo-plate b { color: var(--ink); font-weight: 700; }
+/* Строк дії — окремим тоном: це умова, а не частина пропозиції */
+.promo-plate em { font-style: normal; color: var(--ink-3); white-space: nowrap; }
+
+/* У ціновому блоці на сторінці курсу плашка відбита рискою зверху */
+.promo-plate.is-box {
+  border-top: 1px solid var(--line); margin: 14px 0 16px; padding-top: 14px;
+}
+/* Над каталогом — світлою смугою на всю ширину */
+.promo-plate.is-wide {
+  background: var(--accent-soft); border-radius: 16px;
+  padding: 14px 18px; margin-bottom: 26px;
+}
+
+/* Ціна до знижки. Окремий клас, бо `<s>` у картках курсів уже зайнято
+   під дрібний підпис — там воно не перекреслює. */
+.was {
+  display: block; font-size: 15px; line-height: 1.3;
+  color: var(--ink-3); text-decoration: line-through;
+}
+
 /* ── Рівні навчання ────────────────────────────────────────── */
 .levels { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
 /* Спеціальних програм три, і в сітці на чотири колонки четверта
