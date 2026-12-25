@@ -149,11 +149,12 @@ add_action( 'acf/init', static function (): void {
 					[
 						'key' => 'field_fr_fp_pr_sc', 'name' => 'scope', 'label' => 'На що діє', 'type' => 'radio',
 						'choices' => [
-							'all'  => 'На всі курси й заняття',
-							'pick' => 'Лише на обрані нижче',
+							'courses' => 'На всі курси',
+							'all'     => 'На все: курси, разові заняття й документи',
+							'pick'    => 'Лише на обрані нижче',
 						],
-						'default_value' => 'all', 'layout' => 'horizontal',
-						'instructions' => 'Якщо знижка не для всього — оберіть, для чого саме. Усе інше коштуватиме повну ціну, і калькулятор рахуватиме так само.',
+						'default_value' => 'courses', 'layout' => 'vertical',
+						'instructions' => 'Усе, що не потрапило під акцію, коштуватиме повну ціну — і на сторінках, і в калькуляторі. Курс із галочкою «Знижки не діють» не дістає акцій за жодного варіанта.',
 					],
 					[
 						'key' => 'field_fr_fp_pr_sc_c', 'name' => 'scope_courses', 'label' => 'Курси', 'type' => 'post_object',

@@ -148,6 +148,7 @@ foreach ( $pages as $uk_slug => [ $en_slug, $title ] ) {
 // одному місці: змінили українською, англійська підхопила сама.
 $copy_raw = [
 	'code', 'legacy', 'icon', 'field_fr_price', 'hourly', 'docs', 'in_calculator', 'kind', 'mix',
+	'no_promo',
 	'field_fr_vurl', 'video_poster', 'video_length', 'field_fr_fimg',
 ];
 
@@ -667,7 +668,7 @@ update_field( 'perks', [
 update_field( 'promos_title', 'Deals and discounts', $fp );
 $uk_promos = (array) ( get_field( 'promos', $fp_uk ) ?: [] );
 $en_promos = [
-	[ 'title' => 'Winter discount',   'text' => 'On all courses and lessons.' ],
+	[ 'title' => 'Winter discount',   'text' => 'On all courses.' ],
 	[ 'title' => 'For service members','text' => 'On presenting a combat veteran certificate.' ],
 ];
 foreach ( $uk_promos as $i => $row ) {
@@ -677,7 +678,7 @@ foreach ( $uk_promos as $i => $row ) {
 	}
 }
 update_field( 'field_fr_fp_prs', $uk_promos, $fp );
-update_field( 'promos_note', 'The discounts stack: service members get −20% on any course or lesson for as long as the winter offer runs.', $fp );
+update_field( 'promos_note', 'The discounts stack: service members get −20% on any course for as long as the winter offer runs.', $fp );
 update_field( 'rider_lede', 'Your progress in training', $fp );
 update_field( 'rider_points', array_map(
 	static fn( $t ) => [ 'text' => $t ],

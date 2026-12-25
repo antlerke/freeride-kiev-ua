@@ -137,8 +137,21 @@ function fr_post_base_lang( int $id ): int {
  * можна, ніж відняти там, де не можна.
  */
 function fr_promo_covers( array $promo, $target = null ): bool {
-	if ( 'pick' !== ( $promo['scope'] ?? 'all' ) ) {
+	// Курс може відмовитися від знижок зовсім: у пробного уроку та
+	// програм із закладеною знижкою своя ціна, і акції її не чіпають.
+	if ( is_int( $target ) && $target && get_field( 'no_promo', $target ) ) {
+		return false;
+	}
+
+	$scope = $promo['scope'] ?? 'all';
+
+	if ( 'all' === $scope ) {
 		return true;
+	}
+	// «На всі курси» — це курси й ніщо більше: ні разові заняття,
+	// ні оформлення документів.
+	if ( 'courses' === $scope ) {
+		return is_int( $target );
 	}
 	if ( null === $target ) {
 		return false;

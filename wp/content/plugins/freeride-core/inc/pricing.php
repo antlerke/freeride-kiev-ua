@@ -45,6 +45,9 @@ function fr_pricing_payload( string $lang = '' ): array {
 	}
 
 	$courses = [];
+	// Слаг → запис: за слагом курс знають і прайс, і браузер, а права
+	// на знижку питаються в запису.
+	$course_ids = [];
 	foreach ( fr_courses( true, $lang ) as $post ) {
 		$mix = [];
 		foreach ( (array) get_field( 'mix', $post->ID ) as $row ) {
@@ -54,6 +57,7 @@ function fr_pricing_payload( string $lang = '' ): array {
 			// Один тип може трапитися двічі — підсумовуємо, а не затираємо
 			$mix[ $row['type'] ] = ( $mix[ $row['type'] ] ?? 0 ) + (int) ( $row['hours'] ?? 0 );
 		}
+		$course_ids[ $post->post_name ] = (int) $post->ID;
 		$courses[] = [
 			'id'     => $post->post_name,
 			'name'   => (string) ( get_field( 'code', $post->ID ) ?: $post->post_title ),
@@ -117,42 +121,42 @@ function fr_pricing_payload( string $lang = '' ): array {
 	}
 	$auto = function_exists( 'fr_promo_auto' ) ? fr_promo_auto( $fp_id ) : [];
 
-	// Курси в прайсі названі слагом, і слаг у кожної мови свій. Акція
-	// вказує на запис — переводимо його в ту мову, якою віддаємо прайс.
-	$slug_for = static function ( $c ) use ( $lang ): string {
-		$id = is_object( $c ) ? (int) $c->ID : (int) $c;
-		if ( ! $id ) {
-			return '';
-		}
-		if ( $lang && function_exists( 'pll_get_post' ) ) {
-			$id = (int) ( pll_get_post( $id, $lang ) ?: $id );
-		}
-		$post = get_post( $id );
-		return $post ? (string) $post->post_name : '';
-	};
-
+	// Хто під яку акцію підпадає, вирішує PHP і віддає готовим
+	// переліком. Інакше ті самі правила довелося б повторити в
+	// браузері — і одного дня вони розійшлися б.
 	$items  = [];
 	$manual = [];
 	foreach ( function_exists( 'fr_promos' ) ? fr_promos( $fp_id ) : [] as $p ) {
-		if ( (int) ( $p['percent'] ?? 0 ) > 0 ) {
-			$pick    = 'pick' === ( $p['scope'] ?? 'all' );
-			$items[] = [
-				'percent' => (int) $p['percent'],
-				'label'   => (string) $p['title'],
-				'all'     => ! $pick,
-				'courses' => $pick
-					? array_values( array_filter( array_map( $slug_for, (array) ( $p['scope_courses'] ?: [] ) ) ) )
-					: [],
-				'extras'  => $pick
-					? array_values( array_map( 'strval', (array) ( $p['scope_extras'] ?: [] ) ) )
-					: [],
+		if ( (int) ( $p['percent'] ?? 0 ) <= 0 ) {
+			$manual[] = [
+				'title' => (string) $p['title'],
+				'value' => (string) $p['value'],
+				'text'  => (string) ( $p['text'] ?? '' ),
 			];
 			continue;
 		}
-		$manual[] = [
-			'title' => (string) $p['title'],
-			'value' => (string) $p['value'],
-			'text'  => (string) ( $p['text'] ?? '' ),
+
+		$hit_c = [];
+		foreach ( $courses as $c ) {
+			if ( fr_promo_covers( $p, (int) ( $course_ids[ $c['id'] ] ?? 0 ) ) ) {
+				$hit_c[] = $c['id'];
+			}
+		}
+		$hit_x = [];
+		foreach ( $extras as $x ) {
+			if ( fr_promo_covers( $p, (string) $x['id'] ) ) {
+				$hit_x[] = $x['id'];
+			}
+		}
+
+		$items[] = [
+			'percent' => (int) $p['percent'],
+			'label'   => (string) $p['title'],
+			'courses' => $hit_c,
+			'extras'  => $hit_x,
+			// Оформлення документів — не курс і не заняття, тож його
+			// дістає лише знижка «на все».
+			'docs'    => 'all' === ( $p['scope'] ?? 'all' ),
 		];
 	}
 

@@ -183,6 +183,11 @@ add_action( 'acf/init', static function (): void {
 			],
 			[ 'key' => 'field_fr_ftxt', 'name' => 'final_text', 'label' => 'Текст у фінальному заклику', 'type' => 'text' ],
 			[
+				'key' => 'field_fr_nopromo', 'name' => 'no_promo', 'label' => 'Знижки не діють',
+				'type' => 'true_false', 'default_value' => 0, 'ui' => 1,
+				'instructions' => 'Ціну цього курсу акції не чіпають — ні вибіркові, ні «на все». Для пробного уроку та програм, де знижка вже закладена в ціну.',
+			],
+			[
 				'key' => 'field_fr_in_calc', 'name' => 'in_calculator', 'label' => 'Показувати в калькуляторі',
 				'type' => 'true_false', 'default_value' => 1, 'ui' => 1,
 				'instructions' => 'Пробний урок, наприклад, у калькуляторі не потрібен.',
