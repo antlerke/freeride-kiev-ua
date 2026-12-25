@@ -669,7 +669,7 @@ update_field( 'promos_title', 'Deals and discounts', $fp );
 $uk_promos = (array) ( get_field( 'promos', $fp_uk ) ?: [] );
 $en_promos = [
 	[ 'title' => 'Winter discount',   'text' => 'On all courses.' ],
-	[ 'title' => 'For service members','text' => 'On presenting a combat veteran certificate.' ],
+	[ 'title' => 'Military, veterans and rescue service','text' => 'On any service, on presenting a certificate.' ],
 ];
 foreach ( $uk_promos as $i => $row ) {
 	if ( isset( $en_promos[ $i ] ) ) {
@@ -678,7 +678,7 @@ foreach ( $uk_promos as $i => $row ) {
 	}
 }
 update_field( 'field_fr_fp_prs', $uk_promos, $fp );
-update_field( 'promos_note', 'The discounts stack: service members get −20% on any course for as long as the winter offer runs.', $fp );
+update_field( 'promos_note', 'The discounts stack: with a certificate that is −20% on any course until 1 March 2027.', $fp );
 update_field( 'rider_lede', 'Your progress in training', $fp );
 update_field( 'rider_points', array_map(
 	static fn( $t ) => [ 'text' => $t ],

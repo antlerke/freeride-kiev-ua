@@ -40,10 +40,14 @@ while ( have_posts() ) :
 			?>
 			<div class="certrow-txt">
 				<h2><?php esc_html_e( 'Що можна подарувати', 'freeride' ); ?></h2>
+				<?php $gift_ids = []; ?>
 				<?php if ( $gifts ) : ?>
 					<div class="gifts">
 						<?php foreach ( $gifts as $g ) :
 							$cid   = (int) ( $g['course'] ?? 0 );
+							if ( $cid ) {
+								$gift_ids[] = $cid;
+							}
 							$price = $cid ? fr_price_due( (int) get_field( 'price', $cid ), $cid ) : 0;
 							$href  = $cid ? get_permalink( $cid ) : '';
 							?>
@@ -66,6 +70,14 @@ while ( have_posts() ) :
 							</div>
 						<?php endforeach; ?>
 					</div>
+					<?php
+					/* Сертифікат купують на конкретну програму, тож акції
+					   на неї тут так само доречні, як на сторінці курсу. */
+					get_template_part( 'parts/promo-plate', null, [
+						'class'  => 'is-box',
+						'target' => $gift_ids,
+					] );
+					?>
 				<?php endif; ?>
 				<?php $calc = get_post( fr_translated_id( (int) ( get_page_by_path( 'kalkulyator' )->ID ?? 0 ) ) ); ?>
 				<?php if ( $calc ) : ?>

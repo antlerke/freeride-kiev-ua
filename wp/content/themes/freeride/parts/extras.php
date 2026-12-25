@@ -53,4 +53,12 @@ $fr_book = function_exists( 'fr_booking_url' ) ? fr_booking_url() : home_url( '/
 			</a>
 		<?php endforeach; ?>
 	</div>
+	<?php
+	/* Знижка за документом діє й на разові заняття, тож згадати про
+	   неї треба там, де стоять їхні ціни, а не лише біля курсів. */
+	get_template_part( 'parts/promo-plate', null, [
+		'class'  => 'is-wide',
+		'target' => array_values( array_column( $fr_extras, 'id' ) ),
+	] );
+	?>
 </section>

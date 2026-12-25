@@ -12,8 +12,9 @@
  * ще одна.
  *
  * Аргумент `target` звужує перелік до тих акцій, що справді діють на
- * цю позицію: ID курсу числом або код заняття рядком. Без нього
- * показуємо всі — так потрібно над каталогом, де курсів багато.
+ * цю позицію: ID курсу числом або код заняття рядком. Масив означає
+ * «будь-що з цього» — так потрібно над блоком разових занять, де
+ * послуг кілька. Без аргументу показуємо всі: так над каталогом.
  *
  * Аргумент `class` дозволяє підсунути місцеві відступи, не плодячи
  * варіантів самої плашки.
@@ -29,9 +30,17 @@ $fr_target = $args['target'] ?? null;
 $fr_pl     = fr_promos();
 
 if ( null !== $fr_target ) {
-	$fr_pl = array_values( array_filter(
+	$fr_list = is_array( $fr_target ) ? $fr_target : [ $fr_target ];
+	$fr_pl   = array_values( array_filter(
 		$fr_pl,
-		static fn( $p ) => fr_promo_covers( $p, $fr_target )
+		static function ( $p ) use ( $fr_list ) {
+			foreach ( $fr_list as $t ) {
+				if ( fr_promo_covers( $p, $t ) ) {
+					return true;
+				}
+			}
+			return false;
+		}
 	) );
 }
 
@@ -59,7 +68,7 @@ if ( ! $fr_pl ) {
 				   дивиться на те, на що знижка діє. Над каталогом —
 				   навпаки, без переліку акція виглядала б загальною. */
 				$fr_notes = array_filter( [
-					null === $fr_target ? fr_promo_scope_text( $fr_p ) : '',
+					null === $fr_target || is_array( $fr_target ) ? fr_promo_scope_text( $fr_p ) : '',
 					$fr_until,
 				] );
 				if ( $fr_notes ) :
