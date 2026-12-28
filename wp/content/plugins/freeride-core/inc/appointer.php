@@ -405,12 +405,39 @@ function fr_ap_customer( string $phone, string $name, string $email = '' ): int|
 }
 
 /**
+ * Коментар до запису в CRM.
+ *
+ * Єдине місце, де джерело переходу видно в Appointer: власних полів
+ * під нього CRM не має, а чат і адмінка — це вже інші вікна. Менеджер
+ * відкриває картку запису й одразу бачить, звідки людина прийшла.
+ *
+ * Джерело стоїть перед текстом людини навмисно: коментар буває на
+ * кілька рядків, і мітка, дописана після нього, в картці просто не
+ * видно без розгортання.
+ */
+function fr_ap_comment( string $note = '', string $ref = '' ): string {
+	$parts = [ 'Запис із сайту.' ];
+
+	$ref = trim( $ref );
+	if ( '' !== $ref ) {
+		$parts[] = 'Джерело: ' . $ref . '.';
+	}
+
+	$note = trim( $note );
+	if ( '' !== $note ) {
+		$parts[] = $note;
+	}
+
+	return implode( ' ', $parts );
+}
+
+/**
  * Створення запису.
  *
  * `customColor` передаємо завжди: без нього API падає з внутрішньою
  * помилкою assertCustomColor() — це баг на їхньому боці.
  */
-function fr_ap_event( int $customer, int $instructor, string $date, string $time, array $service, string $note = '' ): array|WP_Error {
+function fr_ap_event( int $customer, int $instructor, string $date, string $time, array $service, string $note = '', string $ref = '' ): array|WP_Error {
 	$start = new DateTimeImmutable( $date . ' ' . $time, fr_ap_tz() );
 	$end   = $start->modify( '+' . $service['duration'] . ' minutes' );
 
@@ -422,7 +449,7 @@ function fr_ap_event( int $customer, int $instructor, string $date, string $time
 		'productInEvent'     => [ [ 'productSelect' => $service['id'], 'quantity' => 1 ] ],
 		'status'             => 'waiting',
 		'customColor'        => 'default',
-		'comment'            => trim( 'Запис із сайту. ' . $note ),
+		'comment'            => fr_ap_comment( $note, $ref ),
 		'isFeedbackEnabled'  => 1,
 		// Повідомлення клієнту лишаємо за Appointer: поки не під'єднано
 		// Telegram-бота, це все одно нічого не надсилає, а SMS платні.

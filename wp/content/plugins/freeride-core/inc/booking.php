@@ -65,6 +65,7 @@ add_filter( 'manage_' . FR_BOOKING . '_posts_columns', static function (): array
 		'fr_phone'  => 'Телефон',
 		'fr_event'  => 'У CRM',
 		'fr_status' => 'Статус',
+		'fr_ref'    => 'Джерело',
 		'date'      => 'Записався',
 	];
 } );
@@ -86,6 +87,9 @@ add_action( 'manage_' . FR_BOOKING . '_posts_custom_column', static function ( s
 			break;
 		case 'fr_status':
 			echo esc_html( (string) get_post_meta( $id, 'status', true ) ?: '—' );
+			break;
+		case 'fr_ref':
+			fr_ref_cell( $id );
 			break;
 	}
 }, 10, 2 );
@@ -420,7 +424,7 @@ function fr_booking_create_route( WP_REST_Request $req ): WP_REST_Response {
 			return fr_booking_err( 'crm', __( 'Не вдалося зберегти запис. Зателефонуйте нам, будь ласка.', 'freeride-core' ), 502 );
 		}
 
-		$event = fr_ap_event( $customer, $uid, $date, $time, $service, $note );
+		$event = fr_ap_event( $customer, $uid, $date, $time, $service, $note, $ref );
 		if ( is_wp_error( $event ) ) {
 			fr_booking_store( $name, $phone, $email, $date, $time, $uid, $service, $note, 0, $customer, 'помилка CRM', $ref );
 			return fr_booking_err( 'crm', __( 'Не вдалося зберегти запис. Зателефонуйте нам, будь ласка.', 'freeride-core' ), 502 );

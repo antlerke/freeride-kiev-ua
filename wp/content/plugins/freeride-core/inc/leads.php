@@ -71,6 +71,7 @@ add_filter( 'manage_' . FR_LEAD . '_posts_columns', static function ( array $c )
 		'fr_phone' => 'Телефон',
 		'fr_topic' => 'Тема',
 		'fr_msg'   => 'Повідомлення',
+		'fr_ref'   => 'Джерело',
 		'fr_sent'  => 'Пошта',
 		'date'     => 'Коли',
 	];
@@ -99,6 +100,9 @@ add_action( 'manage_' . FR_LEAD . '_posts_custom_column', static function ( stri
 			echo get_post_meta( $id, 'sent', true )
 				? '<span title="У чат школи надіслано">✓</span>'
 				: '<span style="color:#b32d2e" title="У Telegram не пішло — заявку видно лише тут">не пішла</span>';
+			break;
+		case 'fr_ref':
+			fr_ref_cell( $id );
 			break;
 	}
 }, 10, 2 );
